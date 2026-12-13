@@ -15,6 +15,7 @@
     "approve": "tsx src/cli-approve.ts",
     "voice:sheet": "tsx src/cli-voice-sheet.ts",
     "voice:accept": "tsx src/cli-voice-accept.ts",
+    "quran": "tsx src/cli-quran.ts",
     "voice:board": "tsx src/cli-voice-board.ts"
   },
   "dependencies": {

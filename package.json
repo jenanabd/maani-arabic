@@ -9,6 +9,7 @@
   "scripts": {
     "content:check": "npm -w @maani-arabic/content run check",
     "content:build": "npm -w @maani-arabic/content run build",
+    "content:quran": "npm -w @maani-arabic/content run quran",
     "dev": "npm run content:build && npm -w @maani-arabic/app run dev",
     "build": "npm run content:check && npm run content:build && npm -w @maani-arabic/app run build",
     "typecheck": "npm -ws --if-present run typecheck",

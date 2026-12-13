@@ -3,9 +3,9 @@
 For the founder to read while recording. Record on your phone's screen recorder, or on a laptop with the browser window narrow (phone-sized).
 
 **Before you record**
-- Use a fresh browser profile or a private window, so the app starts at "How do you like to learn?". Sign in to claude.ai first, so the tutor shows.
+- Use a fresh browser profile or a private window, so the app starts at "How do you like to learn?". Record on https://maani-arabic.vercel.app (the tutor works there for everyone; no sign-in).
 - Turn the sound on: Lesson 1 has your teacher's voice.
-- Timings are a guide. If you run long, cut the 2:45 part first.
+- Timings are a guide. If you run long, cut the 2:45 part and the optional 3:20 part first.
 
 | Time | On screen | What you say |
 |---|---|---|
@@ -17,9 +17,9 @@ For the founder to read while recording. Record on your phone's screen recorder,
 | 1:35 | "Listen to the endings" | Tap the words. "The ending tells you each word's job." |
 | 1:50 | The compare card | Reveal it. "*I praise* is one person, at one moment. *The praise* is all praise, always. That's the classical scholar al-ʿUkbarī's point, in a 3-minute lesson." |
 | 2:10 | Tap **Listen** to switch to **Read** | "Some people prefer to read: one tap, and the full explanation is on the card." |
-| 2:20 | **Ask the tutor**, then "Why does this matter in my salah?" | "Stuck? Ask about this card, in any language. The tutor only uses this card's content, says it's AI, and never makes up Quranic text." |
+| 2:20 | **Ask the tutor**, then "Why does this matter in my salah?" | "Stuck? Ask about this card, in any language. The tutor only uses this card's content, says it's AI, and is told never to make up Quranic text." |
 | 2:45 | Finish the lesson, then go back to the path | "Every lesson ends with a line to take into your next prayer." |
-| 3:00 | The path screen: the salah meter | "Progress isn't points. It's your salah: Al-Fātiḥah's 29 words light up as you learn to explain them." Scroll through Modules 1 and 2. "11 lessons so far, from naming words to linking words." |
+| 3:00 | The path screen: the salah meter | "Progress isn't points. It's your salah: Al-Fātiḥah's 29 words light up as you learn to explain them." Scroll through Modules 1 and 2. "11 lessons so far, from naming words to linking words." Scroll to the footer: "Every ayah comes from Quran Foundation, through its MCP server, and we check our copy letter for letter." |
 | 3:20 | Optional: Lesson 4's bismillāh split | "Your first grammar term, *ism*, is hiding inside bismillāh: bi-ism-illāh, in the name of Allah." |
 | 3:35 | A slide or text: the pilot results | "We tested it with our pioneers in two rounds. Round 1, seven testers, said it was too much text, so we rebuilt it. In round 2, 8 out of 9 liked it: one called it 'night and day'." |
 | 3:50 | The app icon or the path screen | "Next: the action word, endings, and lessons in Bangla, Indonesian, Malay, Urdu and Farsi. Maani Arabic: understand the Quran you pray." |
