@@ -1,0 +1,18 @@
+research/
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+# Built from content/ by `npm run content:build`
+apps/app/public/content/
+apps/app/e2e-results/
+apps/app/review-results/
+# Raw AI Studio downloads; voice:accept converts them to mp3
+content/audio/**/*.wav
+# Voice-over tracker page, made by `npm run voice:board` and published as a private artifact
+content/voice/board.html
+# Private notes, kept off the public repo: correspondence with Bayyinah and the competitor teardown
+bayyinah-permission-email.md
+bayyinah-teardown.md
