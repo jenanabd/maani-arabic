@@ -1,10 +1,10 @@
 # Maani Arabic: BuildGood submission (Quran track)
 
-**Live app:** https://claude.ai/artifact/8ThHaCvSTF3foxD3mCncFE
+**Live app:** https://maani-arabic.vercel.app
 **Code and history:** https://github.com/jenanabd/maani-arabic
 **Demo video:** [add the link]
 
-No sign-in is needed. Open the link on a phone or a laptop. Your progress is saved in your browser.
+No sign-in is needed. Open the link on a phone or a laptop. Your progress is saved in your browser (there are no accounts and no database, so we collect no personal data).
 
 ## The short note
 
@@ -38,7 +38,7 @@ You say *al-ḥamdu lillāhi rabbi l-ʿālamīn* at least 17 times a day. A word
 - **quran.ai:** Quran text, the Sahih International translation and word-by-word grammar. The text and translation come from quran.com (Quran Foundation); the grammar data is from the Quranic Arabic Corpus.
 - **Classical public-domain sources, via al-Maktaba al-Shamela:** Ibn Ājurrūm's al-Ājurrūmiyya and al-ʿUkbarī's at-Tibyān fī Iʿrāb al-Qurʾān.
 - **Building and testing:** React, TypeScript, Vite, Tailwind, zod, Vitest and Playwright. Playwright walks every lesson on phone sizes as three test learners.
-- **Hosting:** a Claude artifact page.
+- **Hosting:** Vercel: the static app, plus one small server function for the tutor that keeps the AI key off the device.
 - **Research:** Google Forms and Apps Script for the discovery form, and WhatsApp for the pilot groups.
 
 ## What existed before the event (declared, as the rules ask)

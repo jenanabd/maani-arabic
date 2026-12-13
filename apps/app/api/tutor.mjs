@@ -9,7 +9,7 @@
  */
 const MODEL = process.env.TUTOR_MODEL || "gemini-3.8-flash";
 const PER_HOUR = 20;
-const PER_DAY = Number(process.env.TUTOR_DAILY_CAP || 1500);
+const PER_DAY = Number(process.env.TUTOR_DAILY_CAP || 300);
 
 const RULES = `You are the tutor inside Maani Arabic, an app that teaches the grammar of the Quran (nahw, sarf, balagha) to non-Arab Muslims in 3-minute lessons built on the ayahs they pray. A learner is looking at one card of a lesson and has a question.
 
