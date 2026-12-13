@@ -1,0 +1,307 @@
+{
+  "id": "lesson-01",
+  "language": "en",
+  "course": {
+    "stage": 1,
+    "module": 0,
+    "lesson": 1,
+    "kind": "learn"
+  },
+  "title": "The importance of learning Arabic",
+  "hook": "An ayah you already say, and what a word list can't show you",
+  "goal": "Notice three things in 1:2 that a translation hides: no word for 'is' or 'of', endings that signal each word's job, and why it opens with 'the praise' rather than 'I praise'",
+  "minutes": 4,
+  "terms": [],
+  "stages": [
+    "Notice",
+    "Listen and compare",
+    "Check"
+  ],
+  "cards": [
+    {
+      "stage": 0,
+      "type": "intro",
+      "title": "What this lesson is about",
+      "teach": "Assalamu alaikum, and welcome. This lesson shows why, and how, we should actually learn the Arabic of the Quran: not by memorising word lists, but by seeing how the words work together, in an ayah you already say every day.",
+      "points": [
+        "Find the words Arabic doesn't need to say",
+        "Hear how a word's ending tells you its job",
+        "See why the ayah says “the praise”, not “I praise”"
+      ],
+      "reviewer": "[F, 2026-12-14] Every lesson opens with what it is about. Founder's line: 'This lesson will demonstrate why and how we should actually learn Quranic Arabic'. The greeting moved here from the tap card."
+    },
+    {
+      "stage": 0,
+      "type": "tap",
+      "title": "You already say this",
+      "teach": "Here's an ayah you already know: ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ. You say it at least 17 times a day, once in every rakʿah. Under each word is its meaning. That's where a word list stops. Now let's go one step further: *how* the words work together.",
+      "ayah": "1:2",
+      "role": "plain",
+      "prompt": "Tap each word as you say it, right to left.",
+      "targets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reveal": "That's *what* the words mean. Now for what a word list can't show you: *how* they work.",
+      "label": "17 times a day, at least",
+      "sources": [
+        "qf-1-2"
+      ],
+      "reviewer": "The only card about meanings [F, 2026-12-14: Lesson 1 must not look like a vocabulary app]. role 'plain' so no word is coloured as ism or ḥarf before those are taught."
+    },
+    {
+      "stage": 0,
+      "type": "missing",
+      "title": "Notice what's missing",
+      "teach": "Here is the ayah in English: *The praise is for Allah, Lord of the worlds.* Some of these English words have nothing behind them in the Arabic. Find them. Arabic still says them, just without a word, and you'll learn how.",
+      "prompt": "Tap the English words with no Arabic word behind them.",
+      "ayah": "1:2",
+      "tokens": [
+        {
+          "t": "The",
+          "from": "ٱلْحَمْدُ"
+        },
+        {
+          "t": "praise",
+          "from": "ٱلْحَمْدُ"
+        },
+        {
+          "t": "is"
+        },
+        {
+          "t": "for",
+          "from": "لِلَّهِ"
+        },
+        {
+          "t": "Allah",
+          "from": "لِلَّهِ"
+        },
+        {
+          "t": "Lord",
+          "from": "رَبِّ"
+        },
+        {
+          "t": "of"
+        },
+        {
+          "t": "the",
+          "from": "ٱلْعَـٰلَمِينَ"
+        },
+        {
+          "t": "worlds",
+          "from": "ٱلْعَـٰلَمِينَ"
+        }
+      ],
+      "reveal": "No word for “==is==” or “==of==”. Arabic says them by how the words sit side by side. Word for word, the ayah is only “the praise · for Allah · Lord · the worlds”. The grammar is what makes it a sentence.",
+      "takeaway": "Some meaning lives *between* the words, where a word list can't see it.",
+      "sources": [
+        "ajurrumiyya",
+        "corpus-1-2"
+      ],
+      "reviewer": "'The praise is for Allah, Lord of the worlds' is Maani's literal rendering for this card (Sahih International: '[All] praise is [due] to Allah, Lord of the worlds'). 'is': mubtadaʾ + khabar with no copula. 'of': iḍāfa (rabbi l-ʿālamīn). Both are named later (Modules 9 and 11); here only noticed. 'The' comes from al- and 'for' from li-, so they do have Arabic behind them."
+    },
+    {
+      "stage": 1,
+      "type": "spot",
+      "title": "Listen to the endings",
+      "teach": "Now listen to how each word ends. ٱلْحَمْدُ ends with a ==‘u’== sound. لِلَّهِ ends with an ==‘i’== sound, and so does رَبِّ. These endings aren't decoration. Each one is a signal of the word's job in the sentence, and soon you'll read them at a glance.",
+      "prompt": "Tap each word.",
+      "words": [
+        {
+          "ar": "ٱلْحَمْدُ",
+          "part": "ـدُ",
+          "label": "-u",
+          "gloss": "the praise"
+        },
+        {
+          "ar": "لِلَّهِ",
+          "part": "ـهِ",
+          "label": "-i",
+          "gloss": "for Allah"
+        },
+        {
+          "ar": "رَبِّ",
+          "part": "ـبِّ",
+          "label": "-i",
+          "gloss": "Lord"
+        }
+      ],
+      "reveal": "A word list tells you ٱلْحَمْدُ means *praise*. It can't tell you why it's al-ḥamd==u== here, not al-ḥamd==a== or al-ḥamd==i==: only grammar can (the next card shows why the ==‘u’== matters). Without it, you lean on a translation, or memorise one, and that won't carry you in salah or through an Arabic book. You'll learn to read the endings in Module 4.",
+      "takeaway": "Endings show each word's job, so you can follow the ayah itself, not just its translation.",
+      "sources": [
+        "ajurrumiyya",
+        "corpus-1-2"
+      ],
+      "reviewer": "Al-Ājurrūmiyya defines iʿrāb as the change at the ends of words for the factors acting on them. No terms yet (iʿrāb, rafʿ, jarr come in Module 4). rabbi's -i is jarr as a follower of Allāh (naʿt or badal); not explained here. [F, 2026-12-14] Founder: the old takeaway ('A word's ending signals its job') read as 'so what?'. The reveal now says why it matters: a word list can't say why al-ḥamdu and not al-ḥamda / al-ḥamdi, so you depend on a translation. al-ḥamda is a reported reading that al-ʿUkbarī weighs against al-ḥamdu (card 4); al-ḥamdi is reported too (by vowel harmony with lillāhi). The learner text only asks why it's -u, which grammar answers: it's the subject of the sentence. CHECK both readings with a teacher before naming them anywhere."
+    },
+    {
+      "stage": 1,
+      "type": "compare",
+      "title": "Why not just say \"I praise\"?",
+      "teach": "Here's something beautiful. Allah could have been praised with an action: أَحْمَدُ ٱللَّهَ, “I praise Allah”. But that's one person, at one moment. Instead, the ayah opens with ٱلْحَمْدُ, *the praise*, ending in ==‘u’==. The scholar al-ʿUkbarī says this ==‘u’== ending is better, because it makes the meaning general: not only your praise, but all praise, at every moment, belongs to Allah.",
+      "first": {
+        "label": "An action (not the Quran's wording)",
+        "ar": "أَحْمَدُ ٱللَّهَ",
+        "en": "I praise Allah",
+        "note": "One person, one moment."
+      },
+      "button": "Now see the Quran's wording",
+      "second": {
+        "label": "The Quran's wording",
+        "ar": "ٱلْحَمْدُ لِلَّهِ",
+        "en": "The praise is for Allah",
+        "note": "A fact, true always."
+      },
+      "takeaway": "Opening with **the praise** makes it a fact: all praise, always.",
+      "quote": {
+        "ar": "وَالرَّفْعُ أَجْوَدُ؛ لِأَنَّ فِيهِ عُمُومًا فِي الْمَعْنَى",
+        "en": "The -u ending [al-ḥamdu] is better, because it carries generality in meaning.",
+        "source": "ukbari"
+      },
+      "sources": [
+        "ukbari"
+      ],
+      "reviewer": "Reused from v2 Lesson 1, card 7 (voice approved by ear on 2026-12-09), with 'ism' taken out of the takeaway: Lesson 1 has no terms. أَحْمَدُ ٱللَّهَ is our own contrast, labelled. CHECK as in v2: al-ʿUkbarī compares with the reading al-ḥamda. [F, 2026-12-14] Reveal added at the founder's request: knowing ḥamd = praise doesn't let you tell al-ḥamdu (the praise) from aḥmadu (I praise), and memorising every form isn't feasible. The a- of aḥmadu is the muḍāriʿ prefix for 'I' (a sarf preview, not named). Muḥammad: muḥammad, form II passive participle of ḥ-m-d, 'the much-praised'.",
+      "reveal": "Both come from the same three letters: ح م د. A word list tells you حَمْد means *praise*. It won't tell you that ٱلْحَمْدُ is “the praise” but أَحْمَدُ is “I praise”: the ==a-== at the start means “I”. Those three letters make many more words, even the name مُحَمَّد ﷺ. You can't memorise every form, and you don't need to: grammar shows you the pattern."
+    },
+    {
+      "stage": 1,
+      "type": "sort",
+      "title": "Is a word list enough?",
+      "teach": "So, is a word list enough? It can tell you ٱلْحَمْدُ means *praise*. But look at everything else you just found in this one ayah. Sort each one: did a word list show you that, or the grammar?",
+      "prompt": "Which one shows you this?",
+      "buckets": [
+        [
+          "words",
+          "Word list"
+        ],
+        [
+          "grammar",
+          "Grammar"
+        ]
+      ],
+      "items": [
+        {
+          "ar": "ٱلْحَمْدُ لِلَّهِ",
+          "gloss": "says “==is==” with no word for it",
+          "ans": "grammar",
+          "fb": "That comes from how the two parts sit side by side."
+        },
+        {
+          "ar": "ٱلْحَمْدُ",
+          "gloss": "means “praise”",
+          "ans": "words",
+          "fb": "That's a word meaning: what a word list gives you."
+        },
+        {
+          "ar": "ٱلْحَمْدُ",
+          "gloss": "ends in ==-u==, a signal of its job",
+          "ans": "grammar",
+          "fb": "Endings are grammar. A word list gives you only the word."
+        },
+        {
+          "ar": "ٱلْحَمْدُ لِلَّهِ",
+          "gloss": "a fact, not one person's act",
+          "ans": "grammar",
+          "fb": "That comes from opening with **the praise**, not *I praise*."
+        },
+        {
+          "ar": "رَبِّ",
+          "gloss": "means “Lord”",
+          "ans": "words",
+          "fb": "A word meaning: a word list has it."
+        }
+      ],
+      "reveal": "Only 2 of 5 came from a word list. The rest, what makes it a sentence and gives it its meaning, came from grammar.",
+      "takeaway": "With word meanings alone, you still need a translation.",
+      "sources": [
+        "ajurrumiyya",
+        "ukbari"
+      ],
+      "reviewer": "[F, 2026-12-14] Founder asked for a card after the compare card: knowing what ḥamd means doesn't give you the grammar or the deeper meaning, so you still depend on a translation. Made it a sort so the learner sees it by doing: 3 of the 5 things in this lesson came from grammar. Plain buckets, so no colour gives the answer away."
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Quick check",
+      "teach": "Last step: three quick questions. Not about what the words mean, but about *how* and *why*. Take your time.",
+      "qs": [
+        {
+          "q": "How does the ayah say “==is==”, with no word for it?",
+          "options": [
+            {
+              "t": "By setting the two parts side by side",
+              "ok": true,
+              "fb": "Yes. ٱلْحَمْدُ, then لِلَّهِ: *the praise is for Allah*."
+            },
+            {
+              "t": "With the little word li-",
+              "ok": false,
+              "fb": "li- means “==for==”. “==is==” comes from the two parts side by side."
+            }
+          ]
+        },
+        {
+          "q": "What does a word's ending signal?",
+          "options": [
+            {
+              "t": "Who is speaking",
+              "ok": false,
+              "fb": "Not who is speaking. The ending signals the word's job in the sentence."
+            },
+            {
+              "t": "Its job in the sentence",
+              "ok": true,
+              "fb": "Yes. You'll learn to read each ending soon."
+            }
+          ]
+        },
+        {
+          "q": "Why does the ayah say ٱلْحَمْدُ لِلَّهِ, not أَحْمَدُ ٱللَّهَ?",
+          "options": [
+            {
+              "t": "Because it's shorter",
+              "ok": false,
+              "fb": "Both are two words. The difference is the meaning: all praise, always."
+            },
+            {
+              "t": "So it isn't only my praise: all praise is His, always",
+              "ok": true,
+              "fb": "Exactly: al-ʿUkbarī's point. Not one person, one moment."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "ukbari",
+        "ajurrumiyya"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "You found three things a word list can't show. Here you'll learn **why** the Quran says it this way: the classical grammar, one ayah at a time.",
+      "prayer": "Say **al-ḥamdu lillāh** knowing: not only your praise. All praise, always.",
+      "next": "Next: naming words, on the way to every word of Al-Fātiḥah.",
+      "voice": "Well done! You found three things a word list can't show you. Here, you'll learn why the Quran says things the way it does: the classical grammar, نَحْو, صَرْف and بَلَاغَة, one ayah at a time. Next time you say ٱلْحَمْدُ لِلَّهِ, remember: it isn't only your praise. All praise belongs to Allah, always. In the next lesson, we'll meet naming words. See you there!"
+    }
+  ],
+  "sources": {
+    "qf-1-2": "Al-Fātiḥah 1:2, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered, except that the closing dash is left off (the sentence carries on into the next ayah).",
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah: Bāb al-iʿrāb (iʿrāb is the change at the ends of words, by the factors acting on them), Bāb al-mubtadaʾ wa-l-khabar (a sentence with no verb), and Bāb makhfūḍāt al-asmāʾ (a noun ending in -i by iḍāfa). Shamela book 11371. Public domain.",
+    "ukbari": "Abū al-Baqāʾ al-ʿUkbarī (d. 616 AH), at-Tibyān fī Iʿrāb al-Qurʾān, on Al-Fātiḥah 1:2. Shamela book 22928, page 6. Public domain.",
+    "corpus-1-2": "Word-by-word grammar of 1:2 (the endings, the prefixed li-, rabbi joined to al-ʿālamīn). From the Quranic Arabic Corpus data, via quran.ai."
+  },
+  "say": {
+    "rakʿah": "رَكْعَة",
+    "al-ḥamdu lillāh": "ٱلْحَمْدُ لِلَّهِ",
+    "Al-ʿUkbarī": "الْعُكْبَرِيّ",
+    "li-": "لِ",
+    "al-ʿUkbarī": "الْعُكْبَرِيّ"
+  },
+  "status": "AI draft (Claude) for the founder to edit and approve, per syllabus.md 'Lesson 1'. Not approved: no voice-over until it is.",
+  "reviewer": "Lesson 1 [F, 2026-12-14]: not a vocabulary app. 1 of 8 cards is about meanings (after the intro), and card 5 shows what meanings alone miss; the check asks how and why. No Arabic terms (ism, ḥarf, iʿrāb come later). Title in familiar words [F, 2026-12-14]. Exercise types: tap, missing words, spot the ending, compare, sort, challenge. [F, 2026-12-14] Read mode is descriptive: each card's reading text is the same full explanation the voice gives (no separate voice scripts except the done card), and each reveal says why the point matters."
+}

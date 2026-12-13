@@ -1,0 +1,160 @@
+{
+  "id": "demo-exercises",
+  "language": "en",
+  "course": null,
+  "title": "Preview: new ways to practise",
+  "hook": "Match, fill the gap, find the root, build the ayah",
+  "minutes": 3,
+  "terms": [],
+  "stages": [
+    "Match and fill",
+    "Find the pattern",
+    "Build the ayah"
+  ],
+  "cards": [
+    {
+      "stage": 0,
+      "type": "match",
+      "title": "Who is doing it?",
+      "teach": "The first letter of a present-tense **fiʿl** tells you who. Same action, four people. Tap an Arabic word, then its meaning.",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "a": "أَعْبُدُ",
+          "b": "I worship"
+        },
+        {
+          "a": "نَعْبُدُ",
+          "b": "we worship"
+        },
+        {
+          "a": "يَعْبُدُ",
+          "b": "he worships"
+        },
+        {
+          "a": "تَعْبُدُ",
+          "b": "you worship"
+        }
+      ],
+      "takeaway": "a- *I* · na- *we* · ya- *he* · ta- *you*",
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "reviewer": "ta- is also 'she' (taʿbudu, she worships); left out here to keep one meaning per item, and said in the muḍāriʿ lesson. The four prefixes are the ones al-Ājurrūmiyya gathers in 'anaytu'."
+    },
+    {
+      "stage": 0,
+      "type": "fill",
+      "title": "Fill the gap",
+      "teach": "One word is missing from the ayah. Its first letter decides who is speaking. Who is speaking here?",
+      "prompt": "Which word completes the ayah?",
+      "text": "إِيَّاكَ ___ وَإِيَّاكَ نَسْتَعِينُ",
+      "en": "Al-Fātiḥah 1:5",
+      "options": [
+        {
+          "t": "aʿbudu",
+          "ar": "أَعْبُدُ",
+          "ok": false,
+          "fb": "a- means *I*. The ayah says *we*, like nastaʿīnu next to it."
+        },
+        {
+          "t": "naʿbudu",
+          "ar": "نَعْبُدُ",
+          "ok": true,
+          "fb": "Yes: na-, *we*, matching nastaʿīnu. You speak for every believer with you."
+        },
+        {
+          "t": "yaʿbudu",
+          "ar": "يَعْبُدُ",
+          "ok": false,
+          "fb": "ya- means *he*. In this ayah, *we* are speaking to Allah."
+        }
+      ],
+      "takeaway": "The first letter of **naʿbudu** tells you who: *we*.",
+      "sources": [
+        "qf-1-5",
+        "corpus-1-5"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "pattern",
+      "title": "Find the root",
+      "teach": "A preview, no need to memorise: most Arabic words are 3 root letters poured into a pattern. Tap the 3 letters that carry the meaning.",
+      "prompt": "Tap the 3 root letters.",
+      "word": "رَحِيم",
+      "en": "raḥīm, merciful (Al-Fātiḥah 1:1)",
+      "letters": [
+        {
+          "ar": "رَ",
+          "root": true
+        },
+        {
+          "ar": "حِ",
+          "root": true
+        },
+        {
+          "ar": "ي",
+          "root": false,
+          "fb": "ي belongs to the pattern, not the root. Look again."
+        },
+        {
+          "ar": "م",
+          "root": true
+        }
+      ],
+      "pattern": {
+        "name": "فَعِيل",
+        "letters": [
+          "فَ",
+          "عِ",
+          "ي",
+          "ل"
+        ]
+      },
+      "reveal": "Root **r-ḥ-m**: mercy. Pattern **faʿīl**: karīm and ʿalīm follow it too.",
+      "takeaway": "The root carries the meaning; the pattern shapes it.",
+      "sources": [
+        "shadha",
+        "corpus-1-1"
+      ],
+      "reviewer": "Scale letters fāʾ-ʿayn-lām as in Shadhā al-ʿUrf (al-mīzān al-ṣarfī). raḥīm, karīm, ʿalīm are all on faʿīl. In the muṣḥaf 1:1 reads ٱلرَّحِيمِ (with al- and -i); the bare word is shown here."
+    },
+    {
+      "stage": 2,
+      "type": "order",
+      "title": "Build the ayah",
+      "teach": "Put the ayah back together. Start from the right, as you recite it in salah.",
+      "prompt": "Tap the words in order, right to left.",
+      "words": [
+        "إِيَّاكَ",
+        "نَعْبُدُ",
+        "وَإِيَّاكَ",
+        "نَسْتَعِينُ"
+      ],
+      "en": "It is You we worship and You we ask for help.",
+      "ayah": "1:5",
+      "takeaway": "You rebuilt the ayah you say in every rakʿah.",
+      "sources": [
+        "qf-1-5"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Preview complete!",
+      "body": "These are a few of the new ways to practise. Each lesson uses the ones that fit its idea.",
+      "prayer": "Notice the **na-** of naʿbudu: *we*, together.",
+      "next": "Coming next: listening for endings, spotting parts of a word, and more."
+    }
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, Bāb al-afʿāl: the present-tense verb begins with one of four added letters, gathered in the word anaytu (a-, na-, ya-, ta-). Public domain.",
+    "shadha": "Aḥmad al-Ḥamalāwī (d. 1351 AH), Shadhā al-ʿUrf fī Fann al-Ṣarf: the scale fāʾ-ʿayn-lām for root letters. Public domain.",
+    "qf-1-5": "Al-Fātiḥah 1:5, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered.",
+    "corpus-1-5": "Word-by-word grammar of 1:5 (naʿbudu, nastaʿīnu: present-tense verbs, 1st person plural). From the Quranic Arabic Corpus data, via quran.ai.",
+    "corpus-1-1": "Word-by-word grammar of 1:1 (al-raḥīm: root r-ḥ-m). From the Quranic Arabic Corpus data, via quran.ai."
+  },
+  "status": "AI draft (Claude), a showcase of the new exercise types for the founder; not a Stage 1 lesson.",
+  "reviewer": "Each card shows one new type. CHECK the Ājurrūmiyya wording on the muḍāriʿ prefixes against Shamela 11371 before reusing in Lesson 67."
+}

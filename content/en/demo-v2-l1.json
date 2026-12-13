@@ -1,0 +1,371 @@
+{
+  "id": "demo-v2-l1",
+  "language": "en",
+  "course": null,
+  "title": "Ism and ḥarf: naming words and linking words",
+  "hook": "Two kinds of words, then the ayah you say 17 times a day",
+  "goal": "Spot an ism by its signs (al-, the -i ending after a ḥarf) and a ḥarf as a linking word, then find them in Al-Fātiḥah 1:2",
+  "minutes": 5,
+  "terms": [
+    "ism",
+    "ḥarf"
+  ],
+  "stages": [
+    "Learn it",
+    "Find it in the ayah",
+    "Quick practice"
+  ],
+  "cards": [
+    {
+      "stage": 0,
+      "type": "tiles",
+      "title": "Two kinds of words to start",
+      "teach": "Every Arabic word is one of just three kinds. Today, two of them: the **ism** names a person, thing, place or idea; the **ḥarf** only links other words.",
+      "prompt": "Tap each one.",
+      "tiles": [
+        {
+          "role": "ism",
+          "name": "Ism",
+          "mean": "a naming word",
+          "ar": "كِتَاب",
+          "en": "kitāb, a book",
+          "note": ""
+        },
+        {
+          "role": "harf",
+          "name": "Ḥarf",
+          "mean": "a linking word",
+          "ar": "فِي",
+          "en": "fī, in",
+          "note": ""
+        }
+      ],
+      "takeaway": "An **ism** names. A **ḥarf** links.",
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "reviewer": "The full definition of the ism also covers describing words (e.g. raḥīm). Left out here to keep the card short; it can come with the ṣifa lesson.",
+      "voice": "Assalamu alaikum! Let's start simple. Every word in Arabic is one of just three kinds. Today, we'll meet two of them. The first is the اِسْم, a naming word. It names a person, a thing, a place or an idea, like كِتَاب, a book. The second is the حَرْف, a linking word. On its own it means nothing. It just links other words, like فِي, which means 'in'. Go ahead, tap each card to open it."
+    },
+    {
+      "stage": 0,
+      "type": "build",
+      "title": "Sign 1: only an ism can take al-",
+      "teach": "Add al- (*the*) to kitāb. Only an **ism** can take al-, so a word that starts with al- is always an **ism**.",
+      "from": {
+        "parts": [
+          {
+            "ar": "كِتَاب",
+            "role": "ism"
+          }
+        ],
+        "en": "kitāb, a book"
+      },
+      "button": "Add al- (the)",
+      "to": {
+        "parts": [
+          {
+            "ar": "ٱلْكِتَاب",
+            "role": "ism"
+          }
+        ],
+        "en": "al-kitāb, the book"
+      },
+      "reveal": "**al-** means *the*. It never goes on a linking word.",
+      "takeaway": "Starts with al- → **ism**.",
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "reviewer": "ٱلْكِتَاب is written with hamzat al-waṣl (ٱ) on purpose, so it looks like the al- the learner will meet in the ayah.",
+      "voice": "Here's the first sign of an اِسْم. Look at كِتَاب, a book. Now add أَلْ, which means 'the'. It becomes ٱلْكِتَاب, the book. Only a naming word can take أَلْ. You'll never see أَلْ on a linking word. So whenever a word starts with أَلْ, you know straight away: it's an اِسْم."
+    },
+    {
+      "stage": 0,
+      "type": "build",
+      "title": "Sign 2: after a ḥarf, an ism ends in -i",
+      "teach": "Say al-masjidu. Now put fī (*in*) in front and listen to the end: -u becomes -i. The **ism** changed; the **ḥarf** never does.",
+      "from": {
+        "parts": [
+          {
+            "ar": "ٱلْمَسْجِدُ",
+            "role": "ism"
+          }
+        ],
+        "en": "al-masjidu, the masjid"
+      },
+      "button": "Put فِي (in) in front",
+      "to": {
+        "parts": [
+          {
+            "ar": "فِي",
+            "role": "harf"
+          },
+          {
+            "ar": "ٱلْمَسْجِدِ",
+            "role": "ism"
+          }
+        ],
+        "en": "fil-masjidi, in the masjid"
+      },
+      "reveal": "The end changed: -u became **-i**. fī didn't change.",
+      "takeaway": "After a **ḥarf**, an **ism** ends in **-i**.",
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "reviewer": "The -u ending (rafʿ) is shown only as a sound, without its name; it gets its name in the iʿrāb lesson.",
+      "voice": "The second sign is one you can hear. Say ٱلْمَسْجِدُ, the masjid. Now put فِي, 'in', in front of it, and listen to the end: فِي ٱلْمَسْجِدِ. The ending changed, from 'u' to 'i'. The اِسْم changed, but the حَرْف didn't. A linking word never changes. That's the pattern: after a linking word, a naming word ends in 'i'."
+    },
+    {
+      "stage": 0,
+      "type": "quiz",
+      "title": "Quick check",
+      "teach": "Only one of these words can take al-. That one is the **ism**.",
+      "q": "Which word could take al-?",
+      "options": [
+        {
+          "t": "fī, in",
+          "ar": "فِي",
+          "ok": false,
+          "fb": "fī is a linking word, a ḥarf. A ḥarf never takes al-."
+        },
+        {
+          "t": "masjid",
+          "ar": "مَسْجِد",
+          "ok": true,
+          "fb": "Yes. masjid is a naming word, an ism: al-masjid, the masjid."
+        },
+        {
+          "t": "min, from",
+          "ar": "مِنْ",
+          "ok": false,
+          "fb": "min is a linking word, a ḥarf. A ḥarf never takes al-."
+        }
+      ],
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "voice": "Quick check. Only one of these words can take أَلْ. Which one is the naming word? Take your pick."
+    },
+    {
+      "stage": 1,
+      "type": "tap",
+      "title": "Now, the ayah you say 17 times a day",
+      "teach": "You say this ayah at least 17 times a day. Reading right to left, find the two words that start with al-.",
+      "ayah": "1:2",
+      "prompt": "Two words start with al-. Tap both.",
+      "targets": [
+        0,
+        3
+      ],
+      "fb": {
+        "1": "Good eye: Allāh is an ism too. But here li- sits in front of it. Next card!",
+        "2": "No al- on this one. Look at the others."
+      },
+      "reveal": "**al-ḥamdu**, *the* praise. **al-ʿālamīn**, *the* worlds.",
+      "takeaway": "Both start with al- → **isms**.",
+      "label": "ism · naming word",
+      "sources": [
+        "qf-1-2",
+        "corpus-1-2"
+      ],
+      "reviewer": "The '17 times' counts the rakʿahs of the five fard prayers (2+4+4+3+4). For ٱلْعَـٰلَمِينَ we use only al- on purpose: its -i ending is shown by a yāʾ, not a kasra, which comes much later.",
+      "voice": "Now for the best part. This is the ayah you say at least seventeen times a day: ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ. Two words in it start with أَلْ. Can you find them both? Remember, Arabic reads from right to left."
+    },
+    {
+      "stage": 1,
+      "type": "split",
+      "title": "لِلَّهِ is really two words",
+      "teach": "lillāhi is two words joined: li- (*for*), a **ḥarf**, then the name of Allah, an **ism** ending in -i, just like fī l-masjidi.",
+      "whole": "لِلَّهِ",
+      "button": "Tap to split it",
+      "parts": [
+        {
+          "ar": "لِـ",
+          "label": "li- · for",
+          "role": "harf"
+        },
+        {
+          "ar": "ٱللَّهِ",
+          "label": "Allāh",
+          "role": "ism"
+        }
+      ],
+      "reveal": "**li-**, for, is a ḥarf. Hear the end: lillāh**i**, like fil-masjid**i**.",
+      "takeaway": "**Ḥarf**, then **ism** ending in -i.",
+      "sources": [
+        "ajurrumiyya",
+        "corpus-1-2"
+      ],
+      "reviewer": "We split one written word into لِ + ٱللَّهِ for teaching, and label which part is which.",
+      "voice": "Now look closely at لِلَّهِ. It's really two words joined together. First, لِ, meaning 'for'. That's a linking word, a حَرْف. Then comes the name of Allah. And listen to the ending: لِلَّهِ. It ends in 'i', exactly like فِي ٱلْمَسْجِدِ. A حَرْف, then an اِسْم ending in 'i'. You've just found the pattern inside the Quran."
+    },
+    {
+      "stage": 1,
+      "type": "compare",
+      "title": "Why not just say \"I praise\"?",
+      "teach": "The ayah could have used an action: “I praise Allah”, one person at one moment. Instead it opens with a naming word, al-ḥamdu. Al-ʿUkbarī: it is general. All praise, always.",
+      "first": {
+        "label": "An action word (not the Quran's wording)",
+        "ar": "أَحْمَدُ ٱللَّهَ",
+        "en": "I praise Allah",
+        "note": "One person, one moment."
+      },
+      "button": "Now see the Quran's wording",
+      "second": {
+        "label": "The Quran's wording",
+        "ar": "ٱلْحَمْدُ لِلَّهِ",
+        "en": "The praise is for Allah",
+        "note": "A fact, true always."
+      },
+      "takeaway": "Starting with an **ism** makes it a fact: all praise, always.",
+      "quote": {
+        "ar": "وَالرَّفْعُ أَجْوَدُ؛ لِأَنَّ فِيهِ عُمُومًا فِي الْمَعْنَى",
+        "en": "The -u ending [al-ḥamdu] is better, because it carries generality in meaning.",
+        "source": "ukbari"
+      },
+      "sources": [
+        "ukbari"
+      ],
+      "reviewer": "أَحْمَدُ ٱللَّهَ is our own contrast sentence, labelled as not the Quran's wording. CHECK: al-ʿUkbarī's comparison is with the reading al-ḥamda (aḥmadu al-ḥamda); 'established' comes from his wājib/thābit on li-llāh. 'Action word' is used in plain words, without naming the fiʿl (2-term rule).",
+      "voice": "Here's something beautiful. Allah could have been praised with an action: أَحْمَدُ ٱللَّهَ, 'I praise Allah'. But that's one person, praising at one moment. Instead, the ayah begins with a naming word: ٱلْحَمْدُ, the praise. The scholar الْعُكْبَرِيّ explains that this carries generality in meaning. It isn't only you praising. All praise, at every moment, belongs to Allah."
+    },
+    {
+      "stage": 2,
+      "type": "sort",
+      "title": "Sort the words",
+      "teach": "One word at a time: naming or linking? Use the signs: al- at the start, or an -i ending after a linking word.",
+      "prompt": "Naming word or linking word?",
+      "items": [
+        {
+          "ar": "ٱلْحَمْدُ",
+          "gloss": "the praise",
+          "ans": "ism",
+          "fb": "It takes al-."
+        },
+        {
+          "ar": "لِـ",
+          "gloss": "for",
+          "ans": "harf",
+          "fb": "It only links words."
+        },
+        {
+          "ar": "رَبِّ",
+          "gloss": "Lord",
+          "ans": "ism",
+          "fb": "Its ending changed to -i."
+        },
+        {
+          "ar": "وَ",
+          "gloss": "and (from 1:5)",
+          "ans": "harf",
+          "fb": "'And' only links words."
+        },
+        {
+          "ar": "ٱلْعَـٰلَمِينَ",
+          "gloss": "the worlds",
+          "ans": "ism",
+          "fb": "It takes al-."
+        },
+        {
+          "ar": "بِـ",
+          "gloss": "with (from بِسْمِ ٱللَّهِ)",
+          "ans": "harf",
+          "fb": "Like li-, it only links."
+        }
+      ],
+      "sources": [
+        "corpus-1-2",
+        "corpus-1-5",
+        "ajurrumiyya"
+      ],
+      "reviewer": "وَ (1:5) and بِـ (1:1) are new words, but each comes with its meaning and needs no new term. Al-Ājurrūmiyya lists al-bāʾ and al-lām among the ḥurūf al-khafḍ.",
+      "voice": "Time to practise. I'll show you one word at a time. Is it a naming word, an اِسْم, or a linking word, a حَرْف? Use the signs: أَلْ at the start, or an 'i' ending after a linking word."
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Quick challenge",
+      "teach": "Three quick questions. Take your time.",
+      "qs": [
+        {
+          "q": "How can you tell ٱلْعَـٰلَمِينَ is an ism?",
+          "options": [
+            {
+              "t": "It's a long word",
+              "ok": false,
+              "fb": "Length doesn't tell you. Look at the start: al-."
+            },
+            {
+              "t": "It starts with al-",
+              "ok": true,
+              "fb": "Exactly. Only an ism takes al-."
+            },
+            {
+              "t": "It ends in -n",
+              "ok": false,
+              "fb": "Not that. Look at the start: al-."
+            }
+          ]
+        },
+        {
+          "q": "In لِلَّهِ, which part is the ḥarf?",
+          "options": [
+            {
+              "t": "Allāh",
+              "ar": "ٱللَّهِ",
+              "ok": false,
+              "fb": "Allāh is a naming word, an ism. The linking part is li-."
+            },
+            {
+              "t": "li-, for",
+              "ar": "لِـ",
+              "ok": true,
+              "fb": "Yes. li- only links."
+            }
+          ]
+        },
+        {
+          "q": "A word's ending changed to -i after li-. What kind of word is it?",
+          "options": [
+            {
+              "t": "Ism",
+              "role": "ism",
+              "ok": true,
+              "fb": "Right. Only an ism's ending changes like that."
+            },
+            {
+              "t": "Ḥarf",
+              "role": "harf",
+              "ok": false,
+              "fb": "A ḥarf's ending never changes. It's an ism."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "voice": "Last step: three quick questions. Take your time. There's no rush."
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "You can now spot an **ism** and a **ḥarf**.",
+      "prayer": "Say **al-ḥamdu lillāh** knowing: all praise belongs to Allah, always.",
+      "next": "This ayah has no **action word**. That's the third kind of word, and it's next.",
+      "reviewer": "CHECK the curriculum order: this teaser promises the action word (fiʿl) next.",
+      "voice": "Well done! You can now tell an اِسْم from a حَرْف, and you found them in the ayah you say every day. Next time you pray and say ٱلْحَمْدُ لِلَّهِ, remember: it isn't only you praising. All praise belongs to Allah, always. In the next lesson, we'll meet the third kind of word: the action word. See you there!"
+    }
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām' (signs of the ism, the ḥurūf al-khafḍ including fī, min, al-bāʾ and al-lām, and the ḥarf as a word that takes none of the ism's or fiʿl's signs). Shamela book 11371, page 1. Public domain.",
+    "ukbari": "Abū al-Baqāʾ al-ʿUkbarī (d. 616 AH), at-Tibyān fī Iʿrāb al-Qurʾān, on Al-Fātiḥah 1:2. Shamela book 22928, page 6. Public domain.",
+    "qf-1-2": "Al-Fātiḥah 1:2, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered, except that the closing dash is left off (the sentence carries on into the next ayah).",
+    "corpus-1-2": "Word-by-word grammar of 1:2 (nouns, the -i ending, the prefixed li-). From the Quranic Arabic Corpus data, via quran.ai.",
+    "corpus-1-5": "Word-by-word grammar of 1:5 (wa: a joining word). From the Quranic Arabic Corpus data, via quran.ai."
+  },
+  "audioDir": "v2/audio",
+  "status": "AI draft v2 (format redesign after pilot round 1, concept-first order chosen by the founder), not yet checked by the founder. Migrated from lessons/en/lesson-01-v2.json (the frozen buildathon v2) for building the app player; not a Stage 1 lesson.",
+  "reviewer": "v2 follows the Lesson screen rules [F, 2026-12-09] with the founder's concept-first order (2026-12-09): learn the idea, find it in the ayah, practise. 10 cards, something to do on every card, at most 2 new terms. The fiʿl moves out of Lesson 1 to meet the 2-term rule and is teased at the end as 'the action word' (CHECK: the curriculum map must teach the fiʿl next)."
+}

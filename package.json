@@ -1,0 +1,26 @@
+{
+  "name": "maani-arabic",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "content:check": "npm -w @maani-arabic/content run check",
+    "content:build": "npm -w @maani-arabic/content run build",
+    "dev": "npm run content:build && npm -w @maani-arabic/app run dev",
+    "build": "npm run content:check && npm run content:build && npm -w @maani-arabic/app run build",
+    "typecheck": "npm -ws --if-present run typecheck",
+    "test": "npm -ws --if-present run test",
+    "approve": "npm -w @maani-arabic/content run approve --",
+    "voice:sheet": "npm -w @maani-arabic/content run voice:sheet --",
+    "voice:accept": "npm -w @maani-arabic/content run voice:accept --",
+    "voice:board": "npm -w @maani-arabic/content run voice:board --",
+    "e2e": "npm run build && npm -w @maani-arabic/app run e2e",
+    "review": "npm run build && npm -w @maani-arabic/app run review"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
