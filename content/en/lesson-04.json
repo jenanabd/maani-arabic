@@ -1,0 +1,234 @@
+{
+  "id": "lesson-04",
+  "language": "en",
+  "course": {
+    "stage": 1,
+    "module": 1,
+    "lesson": 4,
+    "kind": "learn"
+  },
+  "title": "Their Arabic name: ism",
+  "hook": "Your first grammar term, hidden in a word you say every day",
+  "goal": "Learn the term ism (a naming word, literally 'a name') through bismillāh, then use it",
+  "minutes": 3,
+  "terms": [
+    "ism"
+  ],
+  "stages": [
+    "Learn the word",
+    "Use it",
+    "Check"
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām' (signs of the ism, the ḥurūf al-khafḍ including fī, min, al-bāʾ and al-lām, and the ḥarf as a word that takes none of the ism's or fiʿl's signs). Shamela book 11371, page 1. Public domain.",
+    "corpus-1-1": "Word-by-word grammar of 1:1: bismi is the prefixed preposition bi- plus the noun ism (lemma اسْم, root س م و); ar-raḥmān and ar-raḥīm carry the determiner al-. Quranic Arabic Corpus data, via quran.ai.",
+    "qf-1-1": "Al-Fātiḥah 1:1, Uthmani (Ḥafṣ) text via quran.ai, and Sahih International translation via quran.com."
+  },
+  "say": {
+    "bismillāh": "بِسْمِ ٱللَّهِ",
+    "bi-": "بِ",
+    "Al-Fātiḥah": "الْفَاتِحَة"
+  },
+  "status": "AI draft (Claude) for the founder to edit and approve, per syllabus.md Stage 1. Not approved: no voice-over until it is.",
+  "reviewer": "Stage 1, Module 1, Lesson 4. One term: ism. Exercise types: split, match, sort, tap in the ayah, plus quizzes. The bismillāh link is our own teaching hook, grounded in the Corpus segmentation.",
+  "cards": [
+    {
+      "stage": 0,
+      "type": "intro",
+      "title": "What this lesson is about",
+      "teach": "Arabic grammar has a name for a naming word. You'll learn very few terms in this course, one at a time, and only when they help. This one helps a lot, and you've been saying it every day without knowing it.",
+      "points": [
+        "Find the word hiding inside bismillāh",
+        "Learn your first grammar term",
+        "Use it on the ayahs you pray"
+      ]
+    },
+    {
+      "stage": 0,
+      "type": "split",
+      "title": "Hidden in bismillāh",
+      "teach": "Look at the first word of bismillāh: بِسْمِ, *in the name*. It's really two words joined. First بِ, *in* or *with*. Then the word اِسْم: *a name*. When the two join, its first letter drops out of the writing, but it's the same word.",
+      "whole": "بِسْمِ",
+      "button": "Tap to split it",
+      "parts": [
+        {
+          "ar": "بِـ",
+          "label": "bi- · in, with",
+          "role": "harf"
+        },
+        {
+          "ar": "سْمِ",
+          "label": "ism · name",
+          "role": "ism"
+        }
+      ],
+      "reveal": "**bi-** + **ism**: *in the name*. And **ism** is what Arabic grammar calls a naming word. It literally means *a name*.",
+      "takeaway": "A naming word is called an **ism**: *a name*.",
+      "sources": [
+        "corpus-1-1",
+        "ajurrumiyya"
+      ],
+      "reviewer": "Corpus: bismi = prefixed preposition bi + noun ism (lemma اسْم). The alif of ism is not written in the basmala. The ism/ḥarf colours on the split are visual only; ḥarf is named in Lesson 9."
+    },
+    {
+      "stage": 0,
+      "type": "match",
+      "title": "Every one is an ism",
+      "teach": "So now you have a word for it. An **ism** is any word that names a person, a thing, a place or an idea. Match each ism to what it names.",
+      "prompt": "Match each ism to what it names.",
+      "pairs": [
+        {
+          "a": "رَسُول",
+          "b": "a person"
+        },
+        {
+          "a": "كِتَاب",
+          "b": "a thing"
+        },
+        {
+          "a": "مَسْجِد",
+          "b": "a place"
+        },
+        {
+          "a": "رَحْمَة",
+          "b": "an idea"
+        }
+      ],
+      "takeaway": "Person, thing, place or idea: each one is an **ism**.",
+      "sources": [
+        "ajurrumiyya"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "sort",
+      "title": "Ism or not?",
+      "teach": "Now sort with your new word. Some of these come from Al-Fātiḥah. For each one, ask: does it name something? Then it's an **ism**.",
+      "prompt": "Is it an ism?",
+      "buckets": [
+        [
+          "yes",
+          "Ism"
+        ],
+        [
+          "no",
+          "Not an ism"
+        ]
+      ],
+      "items": [
+        {
+          "ar": "ٱللَّهِ",
+          "gloss": "Allah",
+          "ans": "yes",
+          "fb": "His name, so an ism."
+        },
+        {
+          "ar": "فِي",
+          "gloss": "in",
+          "ans": "no",
+          "fb": "It names nothing; it connects."
+        },
+        {
+          "ar": "رَبِّ",
+          "gloss": "Lord",
+          "ans": "yes",
+          "fb": "It names Allah: an ism."
+        },
+        {
+          "ar": "مِنْ",
+          "gloss": "from",
+          "ans": "no",
+          "fb": "It names nothing; it connects."
+        },
+        {
+          "ar": "ٱلرَّحِيمِ",
+          "gloss": "the Especially Merciful",
+          "ans": "yes",
+          "fb": "It names Allah by His mercy: an ism."
+        }
+      ],
+      "takeaway": "Names something → **ism**.",
+      "sources": [
+        "ajurrumiyya",
+        "corpus-1-1"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "tap",
+      "title": "Every ism in bismillāh",
+      "teach": "Here's bismillāh again. Use your new word: tap every word that is, or holds, an **ism**. Careful with the first word: it holds an ism, joined to bi-.",
+      "ayah": "1:1",
+      "role": "ism",
+      "prompt": "Tap every word that holds an ism.",
+      "targets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reveal": "All four: *name*, *Allah*, *the Entirely Merciful*, *the Especially Merciful*.",
+      "takeaway": "With one word, **ism**, you can describe bismillāh the way classical grammar books do, and follow any teacher or tafsir that uses it.",
+      "label": "ism",
+      "sources": [
+        "qf-1-1",
+        "corpus-1-1"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Quick check",
+      "teach": "Two quick questions about your first grammar term.",
+      "qs": [
+        {
+          "q": "What does the word **ism** literally mean?",
+          "options": [
+            {
+              "t": "A name",
+              "ok": true,
+              "fb": "Yes. That's why a naming word is called an ism."
+            },
+            {
+              "t": "A word",
+              "ok": false,
+              "fb": "Close, but ism means *a name*, as in bismillāh: *in the name*."
+            },
+            {
+              "t": "An action",
+              "ok": false,
+              "fb": "No: ism means *a name*. Actions are a different kind of word, coming in Module 3."
+            }
+          ]
+        },
+        {
+          "q": "Where do you already say the word ism?",
+          "options": [
+            {
+              "t": "In bismillāh",
+              "ok": true,
+              "fb": "Right: bi + ism + Allāh, *in the name of Allah*."
+            },
+            {
+              "t": "In al-ḥamdu",
+              "ok": false,
+              "fb": "al-ḥamdu is an ism, but the word *ism* itself is in bismillāh."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "corpus-1-1"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "You know your first grammar term: **ism**, a naming word, literally *a name*.",
+      "prayer": "When you say **bismillāh**, hear it: *bi-ism-illāh*, in the name of Allah.",
+      "next": "Next: the clearest sign of an ism, a piece you've seen in almost every ayah: al-.",
+      "voice": "Well done! You know your first grammar term: اِسْم, a naming word. It literally means 'a name', and you say it every time you say بِسْمِ ٱللَّهِ, in the name of Allah. Next, the clearest sign of an اِسْم: a small piece you've seen in almost every ayah."
+    }
+  ]
+}

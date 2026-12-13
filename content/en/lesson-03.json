@@ -1,0 +1,194 @@
+{
+  "id": "lesson-03",
+  "language": "en",
+  "course": {
+    "stage": 1,
+    "module": 1,
+    "lesson": 3,
+    "kind": "ayah"
+  },
+  "title": "Spot them in Al-Fātiḥah",
+  "hook": "The first three ayahs, and what's missing from them",
+  "goal": "Find the naming words in 1:1-1:3 and notice that Al-Fātiḥah opens with no action word",
+  "minutes": 3,
+  "terms": [],
+  "stages": [
+    "Find them",
+    "Build the ayah",
+    "Check"
+  ],
+  "sources": {
+    "corpus-1-1": "Word-by-word grammar of 1:1: bismi is the prefixed preposition bi- plus the noun ism (lemma اسْم, root س م و); ar-raḥmān and ar-raḥīm carry the determiner al-. Quranic Arabic Corpus data, via quran.ai.",
+    "corpus-1-5": "Word-by-word grammar of 1:5 (wa: a joining word). From the Quranic Arabic Corpus data, via quran.ai.",
+    "qf-1-1": "Al-Fātiḥah 1:1, Uthmani (Ḥafṣ) text via quran.ai, and Sahih International translation via quran.com.",
+    "qf-1-2": "Al-Fātiḥah 1:2, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered, except that the closing dash is left off (the sentence carries on into the next ayah).",
+    "qf-1-3": "Al-Fātiḥah 1:3, Uthmani (Ḥafṣ) text via quran.ai, and Sahih International translation via quran.com."
+  },
+  "say": {
+    "rakʿah": "رَكْعَة",
+    "Al-Fātiḥah": "الْفَاتِحَة"
+  },
+  "status": "AI draft (Claude) for the founder to edit and approve, per syllabus.md Stage 1. Not approved: no voice-over until it is.",
+  "reviewer": "Stage 1, Module 1, Lesson 3 (ayah lesson). No terms. Exercise types: tap in the ayah (1:1, 1:3), build the ayah, plus quizzes.",
+  "cards": [
+    {
+      "stage": 0,
+      "type": "intro",
+      "title": "What this lesson is about",
+      "teach": "Now that you can recognise a naming word, let's go looking for them in the first ayahs of Al-Fātiḥah, the surah you recite in every rakʿah. By the end, you'll notice something about how Al-Fātiḥah begins that a translation easily hides.",
+      "points": [
+        "Find Allah's names in bismillāh",
+        "Rebuild the ayah you say 17 times a day",
+        "Notice what Al-Fātiḥah opens without"
+      ]
+    },
+    {
+      "stage": 0,
+      "type": "tap",
+      "title": "In bismillāh",
+      "teach": "You say this before almost everything: بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ, *in the name of Allah, the Entirely Merciful, the Especially Merciful*. Look at the meanings under the words. Three of them name Allah: His name, and two that name Him by His mercy. Find all three.",
+      "ayah": "1:1",
+      "role": "ism",
+      "prompt": "Tap the three words that name Allah.",
+      "targets": [
+        1,
+        2,
+        3
+      ],
+      "fb": {
+        "0": "bismi means *in the name*. It names something too, but not Allah. Look at the other three."
+      },
+      "reveal": "**Allāh**, His name. **ar-Raḥmān** and **ar-Raḥīm**: both name Him by His mercy.",
+      "takeaway": "Allah's names are **naming words**.",
+      "label": "naming word",
+      "sources": [
+        "qf-1-1",
+        "corpus-1-1"
+      ],
+      "reviewer": "ar-raḥmān and ar-raḥīm are adjectives in the Corpus (ṣifa); in Arabic grammar they are still isms. 'Name Him by His mercy' rests on the shared root r-ḥ-m (Corpus)."
+    },
+    {
+      "stage": 0,
+      "type": "tap",
+      "title": "Two names, again",
+      "teach": "Skip to the ayah after next. The same two names come back, this time as an ayah of their own: ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ. Tap both.",
+      "ayah": "1:3",
+      "role": "ism",
+      "prompt": "Tap both naming words.",
+      "targets": [
+        0,
+        1
+      ],
+      "reveal": "The same two names, now standing alone: *the Entirely Merciful, the Especially Merciful*.",
+      "takeaway": "In just three ayahs, Allah is named by His mercy twice.",
+      "label": "naming word",
+      "sources": [
+        "qf-1-3"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "order",
+      "title": "Build the ayah",
+      "teach": "Now rebuild 1:2, ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ, the way you say it in salah: start from the right. As you place each word, notice that every one is a naming word.",
+      "prompt": "Tap the words in order, right to left.",
+      "words": [
+        "ٱلْحَمْدُ",
+        "لِلَّهِ",
+        "رَبِّ",
+        "ٱلْعَـٰلَمِينَ"
+      ],
+      "en": "The praise is for Allah, Lord of the worlds.",
+      "ayah": "1:2",
+      "takeaway": "You rebuilt an ayah you say at least 17 times a day.",
+      "sources": [
+        "qf-1-2"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "quiz",
+      "title": "What's missing?",
+      "teach": "Here's something a translation hides. Think about the first three ayahs you just explored. Every word you tapped named someone or something. So how many words in them show an *action*, something being done?",
+      "q": "How many action words are in 1:1 to 1:3?",
+      "options": [
+        {
+          "t": "None",
+          "ok": true,
+          "fb": "None at all. Al-Fātiḥah opens by naming Allah: who He is. The first action words come in 1:5, when you speak to Him: *we worship*, *we ask for help*."
+        },
+        {
+          "t": "Two",
+          "ok": false,
+          "fb": "Look again: *name*, *Allah*, *the praise*, *Lord*, *the worlds*... each one names. There are none."
+        },
+        {
+          "t": "Four",
+          "ok": false,
+          "fb": "Every word in these ayahs names someone or something. There are no action words at all."
+        }
+      ],
+      "takeaway": "Al-Fātiḥah begins with **who Allah is**, before anything we do.",
+      "sources": [
+        "qf-1-1",
+        "qf-1-2",
+        "qf-1-3",
+        "corpus-1-5"
+      ],
+      "reviewer": "Factual: the Corpus tags no verb in 1:1-1:4; the first verbs are naʿbudu and nastaʿīnu in 1:5. The takeaway is an observation on the order of the text, not a tafsir claim. CHECK the wording with the founder."
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Quick check",
+      "teach": "Two quick questions about the ayahs you just explored.",
+      "qs": [
+        {
+          "q": "In بِسْمِ ٱللَّهِ, which word is Allah's name?",
+          "options": [
+            {
+              "t": "ٱللَّهِ",
+              "ar": "ٱللَّهِ",
+              "ok": true,
+              "fb": "Yes. بِسْمِ means *in the name*; ٱللَّهِ is His name."
+            },
+            {
+              "t": "بِسْمِ",
+              "ar": "بِسْمِ",
+              "ok": false,
+              "fb": "بِسْمِ means *in the name*. His name comes next: ٱللَّهِ."
+            }
+          ]
+        },
+        {
+          "q": "Where does Al-Fātiḥah's first action word come?",
+          "options": [
+            {
+              "t": "In 1:1, bismillāh",
+              "ok": false,
+              "fb": "1:1 is all naming words. The first action is in 1:5."
+            },
+            {
+              "t": "In 1:5, *we worship*",
+              "ok": true,
+              "fb": "Right: نَعْبُدُ, *we worship*. You'll study it in Module 3."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "qf-1-1",
+        "corpus-1-5"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "You found the naming words in the first ayahs of Al-Fātiḥah, and saw it opens with no action at all.",
+      "prayer": "When you say **bismillāhi r-raḥmāni r-raḥīm**, you begin with His name, and His mercy, twice.",
+      "next": "Next: the Arabic name for a naming word. You already say it, inside bismillāh.",
+      "voice": "Well done! You found the naming words in the first three ayahs of الْفَاتِحَة, and noticed something a translation hides: it opens with no action word at all, only who Allah is. Next, the Arabic name for a naming word. You already say it, every time you say بِسْمِ ٱللَّهِ."
+    }
+  ]
+}

@@ -1,4 +1,16 @@
 {
+  "1:1": {
+    "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+    "name": "Al-Fātiḥah",
+    "en": "In the name of Allāh, the Entirely Merciful, the Especially Merciful.",
+    "wbw": [
+      "in the name",
+      "of Allah",
+      "the Entirely Merciful",
+      "the Especially Merciful"
+    ],
+    "source": "Uthmani (Ḥafṣ) text via quran.ai; translation: Sahih International via quran.com; meanings under the words in Maani's own wording, checked against quran.com's word-by-word."
+  },
   "1:2": {
     "ar": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
     "name": "Al-Fātiḥah",
@@ -8,6 +20,16 @@
       "for Allah",
       "Lord",
       "the worlds"
+    ],
+    "source": "Uthmani (Ḥafṣ) text via quran.ai; translation: Sahih International via quran.com; meanings under the words in Maani's own wording, checked against quran.com's word-by-word."
+  },
+  "1:3": {
+    "ar": "ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+    "name": "Al-Fātiḥah",
+    "en": "The Entirely Merciful, the Especially Merciful,",
+    "wbw": [
+      "the Entirely Merciful",
+      "the Especially Merciful"
     ],
     "source": "Uthmani (Ḥafṣ) text via quran.ai; translation: Sahih International via quran.com; meanings under the words in Maani's own wording, checked against quran.com's word-by-word."
   },

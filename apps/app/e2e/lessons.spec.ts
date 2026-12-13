@@ -10,7 +10,8 @@
 import { expect, test } from "@playwright/test";
 import { brokenInline, feedbackHidden, go, load, manifest, sideways, solve } from "./walk";
 
-for (const entry of manifest.lessons) {
+// Course lessons only: previews outside the course are hidden from learners in the built app.
+for (const entry of manifest.lessons.filter((e) => e.course)) {
   test(`walk ${entry.id}`, async ({ page }, info) => {
     const L = load(entry.id);
     // Read mode is the tallest layout (the teacher's text is on screen), so it is the one that must fit. No sounds in tests.

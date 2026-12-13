@@ -1,0 +1,225 @@
+{
+  "id": "lesson-07",
+  "language": "en",
+  "course": {
+    "stage": 1,
+    "module": 2,
+    "lesson": 7,
+    "kind": "learn"
+  },
+  "title": "Little words that link",
+  "hook": "Tiny words a word list skips, and the meaning they carry",
+  "goal": "Recognise linking words (in, from, for, and) as words that name nothing and connect other words",
+  "minutes": 3,
+  "terms": [],
+  "stages": [
+    "Meet them",
+    "See why they matter",
+    "Sort"
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām' (signs of the ism, the ḥurūf al-khafḍ including fī, min, al-bāʾ and al-lām, and the ḥarf as a word that takes none of the ism's or fiʿl's signs). Shamela book 11371, page 1. Public domain.",
+    "corpus-1-2": "Word-by-word grammar of 1:2 (nouns, the -i ending, the prefixed li-). From the Quranic Arabic Corpus data, via quran.ai.",
+    "qf-1-2": "Al-Fātiḥah 1:2, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered, except that the closing dash is left off (the sentence carries on into the next ayah)."
+  },
+  "say": {
+    "li-": "لِ"
+  },
+  "status": "AI draft (Claude) for the founder to edit and approve, per syllabus.md Stage 1. Not approved: no voice-over until it is.",
+  "reviewer": "Stage 1, Module 2, Lesson 7. No terms (idea first). Exercise types: tiles, compare, sort, plus a challenge.",
+  "cards": [
+    {
+      "stage": 0,
+      "type": "intro",
+      "title": "What this lesson is about",
+      "teach": "So far, every word you've met names something. But some words don't name anything at all. On their own they mean almost nothing; their whole job is to link other words. They're tiny, they're everywhere in the Quran, and a word list usually skips them.",
+      "points": [
+        "Meet four linking words: in, from, for, and",
+        "See how one tiny word carries a whole meaning",
+        "Sort naming words from linking words"
+      ]
+    },
+    {
+      "stage": 0,
+      "type": "tiles",
+      "title": "Four little linking words",
+      "teach": "Meet four linking words: فِي, *in*; مِنْ, *from*; لِ, *for*; and وَ, *and*. Try picturing one on its own. *In*... in what? It needs other words around it. That's what makes it a linking word: it names nothing; it connects.",
+      "prompt": "Tap each one.",
+      "tiles": [
+        {
+          "role": "harf",
+          "name": "fī",
+          "mean": "a linking word",
+          "ar": "فِي",
+          "en": "in",
+          "note": ""
+        },
+        {
+          "role": "harf",
+          "name": "min",
+          "mean": "a linking word",
+          "ar": "مِنْ",
+          "en": "from",
+          "note": ""
+        },
+        {
+          "role": "harf",
+          "name": "li-",
+          "mean": "a linking word",
+          "ar": "لِـ",
+          "en": "for",
+          "note": "Written joined to the next word"
+        },
+        {
+          "role": "harf",
+          "name": "wa-",
+          "mean": "a linking word",
+          "ar": "وَ",
+          "en": "and",
+          "note": "Written joined to the next word"
+        }
+      ],
+      "takeaway": "A **linking word** names nothing. It connects the words around it.",
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "reviewer": "Idea first; the term ḥarf comes in Lesson 9. fī, min, li- and bi- are among al-Ājurrūmiyya's ḥurūf al-khafḍ; wa- here is the conjunction."
+    },
+    {
+      "stage": 0,
+      "type": "compare",
+      "title": "One letter, a different meaning",
+      "teach": "A word list would call li- *just a small word*. Watch what happens if you swap it. ٱلْحَمْدُ مِنَ ٱللَّهِ would mean *the praise is from Allah*. But the ayah says ٱلْحَمْدُ لِلَّهِ: *the praise is for Allah*, belonging to Him. One letter, a different meaning.",
+      "first": {
+        "label": "With min, from (not the Quran's wording)",
+        "ar": "ٱلْحَمْدُ مِنَ ٱللَّهِ",
+        "en": "The praise is from Allah",
+        "note": "Where praise comes from."
+      },
+      "button": "Now see the Quran's wording",
+      "second": {
+        "label": "The Quran's wording",
+        "ar": "ٱلْحَمْدُ لِلَّهِ",
+        "en": "The praise is for Allah",
+        "note": "Who praise belongs to."
+      },
+      "reveal": "Skip li- and you lose the point of the ayah: all praise **belongs to** Allah. The smallest words often carry the meaning.",
+      "takeaway": "Linking words are tiny, but they carry meaning a word list misses.",
+      "sources": [
+        "qf-1-2",
+        "corpus-1-2"
+      ],
+      "reviewer": "ٱلْحَمْدُ مِنَ ٱللَّهِ is our own contrast, labelled as not the Quran's wording. 'Belongs to' reflects li- of possession/entitlement (al-istiḥqāq); CHECK the wording."
+    },
+    {
+      "stage": 1,
+      "type": "sort",
+      "title": "Naming or linking?",
+      "teach": "One word at a time. Ask: does it name something? Then it's a naming word. Does it only connect other words? Then it's a linking word.",
+      "prompt": "Naming word or linking word?",
+      "buckets": [
+        [
+          "ism",
+          "Naming word"
+        ],
+        [
+          "harf",
+          "Linking word"
+        ]
+      ],
+      "items": [
+        {
+          "ar": "كِتَاب",
+          "gloss": "a book",
+          "ans": "ism",
+          "fb": "It names a thing."
+        },
+        {
+          "ar": "فِي",
+          "gloss": "in",
+          "ans": "harf",
+          "fb": "It only connects."
+        },
+        {
+          "ar": "رَحْمَة",
+          "gloss": "mercy",
+          "ans": "ism",
+          "fb": "It names an idea."
+        },
+        {
+          "ar": "مِنْ",
+          "gloss": "from",
+          "ans": "harf",
+          "fb": "It only connects."
+        },
+        {
+          "ar": "عَلَى",
+          "gloss": "on",
+          "ans": "harf",
+          "fb": "*On* what? It only connects."
+        },
+        {
+          "ar": "مَسْجِد",
+          "gloss": "a masjid",
+          "ans": "ism",
+          "fb": "It names a place."
+        }
+      ],
+      "takeaway": "Names something → naming word. Only connects → **linking word**.",
+      "sources": [
+        "ajurrumiyya"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Quick check",
+      "teach": "Two quick questions. Take your time.",
+      "qs": [
+        {
+          "q": "Why is فِي (*in*) a linking word?",
+          "options": [
+            {
+              "t": "It names nothing; it connects",
+              "ok": true,
+              "fb": "Exactly. *In* needs other words: in the masjid."
+            },
+            {
+              "t": "It's short",
+              "ok": false,
+              "fb": "Length doesn't decide it. It names nothing; it connects."
+            }
+          ]
+        },
+        {
+          "q": "In ٱلْحَمْدُ لِلَّهِ, what does li- add?",
+          "options": [
+            {
+              "t": "*for*: the praise belongs to Allah",
+              "ok": true,
+              "fb": "Yes. One letter tells you who the praise is for."
+            },
+            {
+              "t": "Nothing: it's just a small word",
+              "ok": false,
+              "fb": "Without li-, the ayah loses its point: the praise is *for* Allah."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "ajurrumiyya",
+        "qf-1-2"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "You can spot a **linking word**: it names nothing and connects the words around it.",
+      "prayer": "In **al-ḥamdu lillāh**, the little li- says it: all praise is *for* Allah.",
+      "next": "Next: linking words so small they're written joined to the next word.",
+      "voice": "Well done! You can now spot a linking word: it names nothing, it connects. And you saw how one tiny letter, لِ, carries the meaning of ٱلْحَمْدُ لِلَّهِ: all praise is for Allah. Next, linking words so small they're written joined to the next word."
+    }
+  ]
+}

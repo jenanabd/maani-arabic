@@ -1,0 +1,219 @@
+{
+  "id": "lesson-05",
+  "language": "en",
+  "course": {
+    "stage": 1,
+    "module": 1,
+    "lesson": 5,
+    "kind": "learn"
+  },
+  "title": "Sign: al- (the)",
+  "hook": "Spot an ism even when you don't know the word",
+  "goal": "Use al- as a sign of the ism, including when its l blends into the next sound (ar-Raḥmān)",
+  "minutes": 3,
+  "terms": [],
+  "stages": [
+    "Learn the sign",
+    "Find it in the ayah",
+    "Check"
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām' (signs of the ism, the ḥurūf al-khafḍ including fī, min, al-bāʾ and al-lām, and the ḥarf as a word that takes none of the ism's or fiʿl's signs). Shamela book 11371, page 1. Public domain.",
+    "corpus-1-1": "Word-by-word grammar of 1:1: bismi is the prefixed preposition bi- plus the noun ism (lemma اسْم, root س م و); ar-raḥmān and ar-raḥīm carry the determiner al-. Quranic Arabic Corpus data, via quran.ai.",
+    "corpus-1-2": "Word-by-word grammar of 1:2 (nouns, the -i ending, the prefixed li-). From the Quranic Arabic Corpus data, via quran.ai.",
+    "qf-1-2": "Al-Fātiḥah 1:2, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered, except that the closing dash is left off (the sentence carries on into the next ayah)."
+  },
+  "say": {
+    "bismillāh": "بِسْمِ ٱللَّهِ"
+  },
+  "status": "AI draft (Claude) for the founder to edit and approve, per syllabus.md Stage 1. Not approved: no voice-over until it is.",
+  "reviewer": "Stage 1, Module 1, Lesson 5. No new term (al- is a sign, not a term). Exercise types: build, tap in the ayah, spot the part, plus quizzes.",
+  "cards": [
+    {
+      "stage": 0,
+      "type": "intro",
+      "title": "What this lesson is about",
+      "teach": "How can you tell a word is an ism when you don't even know what it means? Arabic gives you signs. Today, the clearest one, and you've seen it in almost every ayah: al-, which means *the*.",
+      "points": [
+        "Add al- to a word and see what changes",
+        "Find al- in the ayah",
+        "Spot it even when you can't hear it"
+      ]
+    },
+    {
+      "stage": 0,
+      "type": "build",
+      "title": "Only an ism can take al-",
+      "teach": "Take كِتَاب, *a book*. Add al-, *the*, and it becomes ٱلْكِتَاب, *the book*. Here's the useful part: al- only ever goes on an **ism**. You'll never see it on any other kind of word. So a word that starts with al- is always an ism, even if you've never met it before.",
+      "from": {
+        "parts": [
+          {
+            "ar": "كِتَاب",
+            "role": "ism"
+          }
+        ],
+        "en": "kitāb, a book"
+      },
+      "button": "Add al- (the)",
+      "to": {
+        "parts": [
+          {
+            "ar": "ٱلْكِتَاب",
+            "role": "ism"
+          }
+        ],
+        "en": "al-kitāb, the book"
+      },
+      "reveal": "**al-** means *the*. It never goes on a linking word or an action word.",
+      "takeaway": "Starts with al- → **ism**, even if you don't know the word yet.",
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "reviewer": "From v2 Lesson 1. ٱلْكِتَاب is written with hamzat al-waṣl (ٱ) on purpose, as in the muṣḥaf."
+    },
+    {
+      "stage": 1,
+      "type": "tap",
+      "title": "al- in the ayah",
+      "teach": "Back to the ayah you say at least 17 times a day: ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ. Two of its words start with al-. Reading right to left, find them both.",
+      "ayah": "1:2",
+      "role": "ism",
+      "prompt": "Two words start with al-. Tap both.",
+      "targets": [
+        0,
+        3
+      ],
+      "fb": {
+        "1": "Good eye: Allāh is an ism too. But here li- sits in front of it. Look for al- at the very start.",
+        "2": "No al- on this one. Look at the others."
+      },
+      "reveal": "**al-ḥamdu**, *the* praise. **al-ʿālamīn**, *the* worlds. Both are isms; al- told you so.",
+      "takeaway": "You can label a word you've never studied, just from its first letters.",
+      "label": "ism · takes al-",
+      "sources": [
+        "qf-1-2",
+        "corpus-1-2"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "spot",
+      "title": "Seen, even when not heard",
+      "teach": "Listen to bismillāh: we say *ar*-Raḥmān, not *al*-Raḥmān. The l blends into the next sound. But look at the writing: ٱل is still there, at the start of the word. So you can always *see* al-, even when you can't hear it. Tap each word to find it.",
+      "prompt": "Tap each word to find its al-.",
+      "words": [
+        {
+          "ar": "ٱلْحَمْدُ",
+          "part": "ٱلْ",
+          "label": "al-",
+          "gloss": "the praise"
+        },
+        {
+          "ar": "ٱلرَّحْمَـٰنِ",
+          "part": "ٱل",
+          "label": "ar-",
+          "gloss": "the Entirely Merciful"
+        },
+        {
+          "ar": "ٱلرَّحِيمِ",
+          "part": "ٱل",
+          "label": "ar-",
+          "gloss": "the Especially Merciful"
+        }
+      ],
+      "reveal": "Heard as al- or as ar-, it's written the same: ٱل. **ar-Raḥmān** is really al-Raḥmān, and it's an **ism**.",
+      "takeaway": "Look for ٱل at the start of a word, even when you can't hear the l.",
+      "sources": [
+        "corpus-1-1",
+        "corpus-1-2"
+      ],
+      "reviewer": "The blending (idghām of the lām before 'sun letters') is shown without its name or the sun/moon letter list. Corpus marks al- (DET) on ar-raḥmān and ar-raḥīm."
+    },
+    {
+      "stage": 2,
+      "type": "quiz",
+      "title": "Which word could take al-?",
+      "teach": "Only one of these words can take al-. That's the ism.",
+      "q": "Which word could take al-?",
+      "options": [
+        {
+          "t": "fī, in",
+          "ar": "فِي",
+          "ok": false,
+          "fb": "fī only connects words. It never takes al-."
+        },
+        {
+          "t": "masjid",
+          "ar": "مَسْجِد",
+          "ok": true,
+          "fb": "Yes. masjid names a place, so it's an ism: al-masjid, *the* masjid."
+        },
+        {
+          "t": "min, from",
+          "ar": "مِنْ",
+          "ok": false,
+          "fb": "min only connects words. It never takes al-."
+        }
+      ],
+      "sources": [
+        "ajurrumiyya"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Quick challenge",
+      "teach": "Two quick questions. Take your time.",
+      "qs": [
+        {
+          "q": "How can you tell ٱلْعَـٰلَمِينَ is an ism?",
+          "options": [
+            {
+              "t": "It's a long word",
+              "ok": false,
+              "fb": "Length doesn't tell you. Look at the start: al-."
+            },
+            {
+              "t": "It starts with al-",
+              "ok": true,
+              "fb": "Exactly. Only an ism takes al-."
+            },
+            {
+              "t": "It ends in -n",
+              "ok": false,
+              "fb": "Not that. Look at the start: al-."
+            }
+          ]
+        },
+        {
+          "q": "You hear *ar*-Raḥīm. Is al- there?",
+          "options": [
+            {
+              "t": "Yes, it's written ٱل",
+              "ok": true,
+              "fb": "Right. The l blends into the r, but it's written."
+            },
+            {
+              "t": "No, there's no l",
+              "ok": false,
+              "fb": "Look at the writing: ٱلرَّحِيمِ. The l blends into the r when you say it."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "ajurrumiyya",
+        "corpus-1-1"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "You can spot an **ism** by its first sign: **al-**, even when it blends into the next sound.",
+      "prayer": "When you say **ar-raḥmāni r-raḥīm**, know the al- is there: *the* Entirely Merciful.",
+      "next": "Next: a practice round for Module 1.",
+      "voice": "Well done! You can now spot an اِسْم by its first sign, أَلْ, which means 'the'. And you know it's there even when you can't hear it, as in ٱلرَّحْمَـٰن. Next, a short practice round."
+    }
+  ]
+}

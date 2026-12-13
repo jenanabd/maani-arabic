@@ -1,0 +1,218 @@
+{
+  "id": "lesson-11",
+  "language": "en",
+  "course": {
+    "stage": 1,
+    "module": 2,
+    "lesson": 11,
+    "kind": "checkpoint"
+  },
+  "title": "Checkpoint: naming or linking?",
+  "hook": "See how far you've come in ten short lessons",
+  "goal": "Show you can tell ism from ḥarf across 1:1, 1:2 and 1:5, and explain why it matters",
+  "minutes": 3,
+  "terms": [],
+  "stages": [
+    "Find",
+    "Sort",
+    "Explain"
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām' (signs of the ism, the ḥurūf al-khafḍ including fī, min, al-bāʾ and al-lām, and the ḥarf as a word that takes none of the ism's or fiʿl's signs). Shamela book 11371, page 1. Public domain.",
+    "corpus-1-1": "Word-by-word grammar of 1:1: bismi is the prefixed preposition bi- plus the noun ism (lemma اسْم, root س م و); ar-raḥmān and ar-raḥīm carry the determiner al-. Quranic Arabic Corpus data, via quran.ai.",
+    "corpus-1-2": "Word-by-word grammar of 1:2 (nouns, the -i ending, the prefixed li-). From the Quranic Arabic Corpus data, via quran.ai.",
+    "corpus-1-5": "Word-by-word grammar of 1:5 (wa: a joining word). From the Quranic Arabic Corpus data, via quran.ai.",
+    "qf-1-1": "Al-Fātiḥah 1:1, Uthmani (Ḥafṣ) text via quran.ai, and Sahih International translation via quran.com.",
+    "qf-1-2": "Al-Fātiḥah 1:2, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered, except that the closing dash is left off (the sentence carries on into the next ayah).",
+    "ukbari": "Abū al-Baqāʾ al-ʿUkbarī (d. 616 AH), at-Tibyān fī Iʿrāb al-Qurʾān, on Al-Fātiḥah 1:2. Shamela book 22928, page 6. Public domain."
+  },
+  "say": {
+    "bismillāh": "بِسْمِ ٱللَّهِ",
+    "ḥarfs": "حُرُوف",
+    "isms": "أَسْمَاء",
+    "Al-Fātiḥah": "الْفَاتِحَة"
+  },
+  "status": "AI draft (Claude) for the founder to edit and approve, per syllabus.md Stage 1. Not approved: no voice-over until it is.",
+  "reviewer": "Stage 1, Module 2, Lesson 11 (checkpoint). No new terms. Exercise types: tap in the ayah, sort, plus quizzes.",
+  "cards": [
+    {
+      "stage": 0,
+      "type": "intro",
+      "title": "What this lesson is about",
+      "teach": "Checkpoint. This is where you see how much you've built in ten short lessons. A few mixed questions on isms and ḥarfs, all from Al-Fātiḥah. Nothing new: if something feels shaky, the feedback will remind you.",
+      "points": [
+        "Find the ḥarf in bismillāh",
+        "Sort words from three ayahs",
+        "Explain why it all matters"
+      ]
+    },
+    {
+      "stage": 0,
+      "type": "tap",
+      "title": "The ḥarf in bismillāh",
+      "teach": "Here's bismillāh. One of its words has a ḥarf joined to the front. Find it.",
+      "ayah": "1:1",
+      "role": "harf",
+      "prompt": "Tap the word with a ḥarf joined to it.",
+      "targets": [
+        0
+      ],
+      "fb": {
+        "1": "ٱللَّهِ is His name, an ism. Look at the word before it.",
+        "2": "It starts with al-: an ism. Look at the first word.",
+        "3": "It starts with al-: an ism. Look at the first word."
+      },
+      "reveal": "**bi-smi**: the ḥarf **bi-**, *in*, joined to the ism **ism**, *name*.",
+      "takeaway": "Every word you say before eating, reading or starting your day: three isms and a ḥarf.",
+      "label": "ḥarf joined",
+      "sources": [
+        "qf-1-1",
+        "corpus-1-1"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "sort",
+      "title": "Ism or ḥarf?",
+      "teach": "Words from three ayahs you pray: 1:1, 1:2 and 1:5. Sort each one.",
+      "prompt": "Ism or ḥarf?",
+      "items": [
+        {
+          "ar": "بِـ",
+          "gloss": "in (from bismillāh)",
+          "ans": "harf",
+          "fb": "It only links."
+        },
+        {
+          "ar": "ٱللَّهِ",
+          "gloss": "Allah",
+          "ans": "ism",
+          "fb": "His name: an ism."
+        },
+        {
+          "ar": "ٱلرَّحِيمِ",
+          "gloss": "the Especially Merciful",
+          "ans": "ism",
+          "fb": "It starts with al-."
+        },
+        {
+          "ar": "لِـ",
+          "gloss": "for (from lillāh)",
+          "ans": "harf",
+          "fb": "It only links."
+        },
+        {
+          "ar": "رَبِّ",
+          "gloss": "Lord",
+          "ans": "ism",
+          "fb": "It names Allah."
+        },
+        {
+          "ar": "وَ",
+          "gloss": "and (from wa-iyyāka)",
+          "ans": "harf",
+          "fb": "It only links."
+        }
+      ],
+      "takeaway": "You can now label most of the words in the ayahs you pray.",
+      "sources": [
+        "corpus-1-1",
+        "corpus-1-2",
+        "corpus-1-5"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "quiz",
+      "title": "Back to Lesson 1",
+      "teach": "In Lesson 1 you saw the ayah open with ٱلْحَمْدُ, *the praise*, and not أَحْمَدُ, *I praise*. Now you have the words to say what kind of word ٱلْحَمْدُ is, and the sign that proves it.",
+      "q": "What is ٱلْحَمْدُ, and how do you know?",
+      "options": [
+        {
+          "t": "An ism: it starts with al-",
+          "ok": true,
+          "fb": "Yes. A naming word, not an action: so the ayah states a fact, all praise is for Allah, always."
+        },
+        {
+          "t": "A ḥarf: it links",
+          "ok": false,
+          "fb": "ٱلْحَمْدُ names something: *the praise*. And it starts with al-, so it's an ism."
+        }
+      ],
+      "takeaway": "Grammar lets you see *why* the ayah reads as a fact, not just what it means.",
+      "sources": [
+        "qf-1-2",
+        "ukbari"
+      ],
+      "reviewer": "Callback to Lesson 1's al-ʿUkbarī card (generality of the rafʿ reading)."
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Final questions",
+      "teach": "Three last questions. Take your time.",
+      "qs": [
+        {
+          "q": "Which word could take al-?",
+          "options": [
+            {
+              "t": "raḥmah, mercy",
+              "ar": "رَحْمَة",
+              "ok": true,
+              "fb": "Yes: ar-raḥmah, *the* mercy. It's an ism."
+            },
+            {
+              "t": "fī, in",
+              "ar": "فِي",
+              "ok": false,
+              "fb": "fī is a ḥarf. A ḥarf never takes al-."
+            }
+          ]
+        },
+        {
+          "q": "What does the word *ism* literally mean?",
+          "options": [
+            {
+              "t": "A name",
+              "ok": true,
+              "fb": "Right, as in bismillāh, *in the name*."
+            },
+            {
+              "t": "A link",
+              "ok": false,
+              "fb": "ism means *a name*. The linking word is the ḥarf."
+            }
+          ]
+        },
+        {
+          "q": "Why learn ism and ḥarf at all?",
+          "options": [
+            {
+              "t": "To see how an ayah is built, not just what it means",
+              "ok": true,
+              "fb": "Exactly. That's the first step to following the ayah itself, in salah, without a translation."
+            },
+            {
+              "t": "To memorise more words",
+              "ok": false,
+              "fb": "Not quite: these are about how words work together, which a word list can't show."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "ajurrumiyya",
+        "corpus-1-1"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "Checkpoint passed: you can tell an **ism** from a **ḥarf** in the ayahs you pray, and say why it matters.",
+      "prayer": "In every rakʿah, you now know what kind of word each word of **1:1** and **1:2** is.",
+      "next": "Next, Module 3: the third kind of word, the action, in the ayah where you speak to Allah.",
+      "voice": "Well done! Checkpoint passed. You can tell an اِسْم from a حَرْف in the ayahs you pray, and you know why it matters. Next, the third and last kind of word: the action word, in the ayah where you speak to Allah directly."
+    }
+  ]
+}

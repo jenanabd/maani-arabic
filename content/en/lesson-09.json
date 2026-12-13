@@ -1,0 +1,226 @@
+{
+  "id": "lesson-09",
+  "language": "en",
+  "course": {
+    "stage": 1,
+    "module": 2,
+    "lesson": 9,
+    "kind": "learn"
+  },
+  "title": "Their Arabic name: ḥarf",
+  "hook": "Your second grammar term, and an ayah you can now describe",
+  "goal": "Learn the term ḥarf (a linking word) and label every word of 1:2 as ism or ḥarf",
+  "minutes": 3,
+  "terms": [
+    "ḥarf"
+  ],
+  "stages": [
+    "Learn the word",
+    "Use it",
+    "Check"
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām' (signs of the ism, the ḥurūf al-khafḍ including fī, min, al-bāʾ and al-lām, and the ḥarf as a word that takes none of the ism's or fiʿl's signs). Shamela book 11371, page 1. Public domain.",
+    "corpus-1-1": "Word-by-word grammar of 1:1: bismi is the prefixed preposition bi- plus the noun ism (lemma اسْم, root س م و); ar-raḥmān and ar-raḥīm carry the determiner al-. Quranic Arabic Corpus data, via quran.ai.",
+    "corpus-1-2": "Word-by-word grammar of 1:2 (nouns, the -i ending, the prefixed li-). From the Quranic Arabic Corpus data, via quran.ai.",
+    "corpus-1-5": "Word-by-word grammar of 1:5 (wa: a joining word). From the Quranic Arabic Corpus data, via quran.ai.",
+    "qf-1-2": "Al-Fātiḥah 1:2, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered, except that the closing dash is left off (the sentence carries on into the next ayah)."
+  },
+  "say": {
+    "li-": "لِ",
+    "bi-": "بِ",
+    "wa-": "وَ",
+    "ḥarfs": "حُرُوف",
+    "isms": "أَسْمَاء",
+    "Al-Fātiḥah": "الْفَاتِحَة"
+  },
+  "status": "AI draft (Claude) for the founder to edit and approve, per syllabus.md Stage 1. Not approved: no voice-over until it is.",
+  "reviewer": "Stage 1, Module 2, Lesson 9. One term: ḥarf. Exercise types: tiles, sort, tap in the ayah, plus a challenge.",
+  "cards": [
+    {
+      "stage": 0,
+      "type": "intro",
+      "title": "What this lesson is about",
+      "teach": "A naming word is called an ism. A linking word has its own name in Arabic grammar too. With these two words, you can already describe most of the opening of Al-Fātiḥah the way classical grammar books do.",
+      "points": [
+        "Learn your second grammar term",
+        "Tell an ism from a ḥarf",
+        "Label every word of 1:2"
+      ]
+    },
+    {
+      "stage": 0,
+      "type": "tiles",
+      "title": "Ism and ḥarf",
+      "teach": "Two kinds of word, now both with their Arabic names. The **ism** names a person, a thing, a place or an idea. The **ḥarf** names nothing; it links. In everyday Arabic, *ḥarf* also means *a letter*, and fittingly, many ḥarfs are just one letter long: li-, bi-, wa-.",
+      "prompt": "Tap each one.",
+      "tiles": [
+        {
+          "role": "ism",
+          "name": "Ism",
+          "mean": "a naming word",
+          "ar": "كِتَاب",
+          "en": "kitāb, a book",
+          "note": ""
+        },
+        {
+          "role": "harf",
+          "name": "Ḥarf",
+          "mean": "a linking word",
+          "ar": "فِي",
+          "en": "fī, in",
+          "note": ""
+        }
+      ],
+      "takeaway": "An **ism** names. A **ḥarf** links.",
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "reviewer": "From v2 Lesson 1 card 1. 'ḥarf also means a letter' is the everyday meaning; li-, bi- and wa- are one-letter ḥurūf."
+    },
+    {
+      "stage": 1,
+      "type": "sort",
+      "title": "Ism or ḥarf?",
+      "teach": "One word at a time: **ism** or **ḥarf**? Use what you know: al- at the start means ism. Naming something means ism. Only connecting means ḥarf.",
+      "prompt": "Ism or ḥarf?",
+      "items": [
+        {
+          "ar": "ٱلْحَمْدُ",
+          "gloss": "the praise",
+          "ans": "ism",
+          "fb": "It takes al-."
+        },
+        {
+          "ar": "لِـ",
+          "gloss": "for",
+          "ans": "harf",
+          "fb": "It only links."
+        },
+        {
+          "ar": "رَبِّ",
+          "gloss": "Lord",
+          "ans": "ism",
+          "fb": "It names Allah."
+        },
+        {
+          "ar": "وَ",
+          "gloss": "and",
+          "ans": "harf",
+          "fb": "It only links."
+        },
+        {
+          "ar": "ٱلْعَـٰلَمِينَ",
+          "gloss": "the worlds",
+          "ans": "ism",
+          "fb": "It takes al-."
+        },
+        {
+          "ar": "بِـ",
+          "gloss": "in, with",
+          "ans": "harf",
+          "fb": "Like li-, it only links."
+        }
+      ],
+      "takeaway": "Names → **ism**. Links → **ḥarf**.",
+      "sources": [
+        "corpus-1-2",
+        "corpus-1-5",
+        "corpus-1-1",
+        "ajurrumiyya"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "tap",
+      "title": "Label the ayah",
+      "teach": "Now describe ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ with your two new words. Three of its words are isms on their own. One holds a ḥarf joined to an ism. Find that one.",
+      "ayah": "1:2",
+      "role": "harf",
+      "prompt": "Tap the word that holds a ḥarf.",
+      "targets": [
+        1
+      ],
+      "fb": {
+        "0": "ٱلْحَمْدُ starts with al-: an ism on its own.",
+        "2": "رَبِّ, *Lord*, is an ism on its own.",
+        "3": "ٱلْعَـٰلَمِينَ starts with al-: an ism on its own."
+      },
+      "reveal": "لِلَّهِ: the ḥarf **li-** joined to **Allāh**. So 1:2 is four isms and one ḥarf. You've just described an ayah's grammar the way a classical teacher would.",
+      "takeaway": "With **ism** and **ḥarf**, you can describe every word of 1:2.",
+      "label": "ḥarf + ism",
+      "sources": [
+        "qf-1-2",
+        "corpus-1-2"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Quick check",
+      "teach": "Three quick questions. Take your time.",
+      "qs": [
+        {
+          "q": "What does a **ḥarf** do?",
+          "options": [
+            {
+              "t": "It links other words",
+              "ok": true,
+              "fb": "Yes. It names nothing; it connects."
+            },
+            {
+              "t": "It names an idea",
+              "ok": false,
+              "fb": "Naming, even an idea, is the ism's job. A ḥarf links."
+            }
+          ]
+        },
+        {
+          "q": "Can a ḥarf take al-?",
+          "options": [
+            {
+              "t": "No, only an ism can",
+              "ok": true,
+              "fb": "Right. al- is a sign of the ism."
+            },
+            {
+              "t": "Yes, sometimes",
+              "ok": false,
+              "fb": "Never. al- only goes on an ism."
+            }
+          ]
+        },
+        {
+          "q": "In لِلَّهِ, which part is the ḥarf?",
+          "options": [
+            {
+              "t": "li-, for",
+              "ar": "لِـ",
+              "ok": true,
+              "fb": "Yes. li- only links."
+            },
+            {
+              "t": "Allāh",
+              "ar": "ٱللَّهِ",
+              "ok": false,
+              "fb": "Allāh is His name, an ism. The linking part is li-."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "ajurrumiyya",
+        "corpus-1-2"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "You know two grammar terms: **ism** names, **ḥarf** links.",
+      "prayer": "Say **al-ḥamdu lillāh** knowing every word in it: ism, ḥarf, ism, ism, ism.",
+      "next": "Next: a practice round for Module 2.",
+      "voice": "Well done! You now know two grammar terms: the اِسْم, which names, and the حَرْف, which links. And you can describe every word of ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ. Next, a practice round."
+    }
+  ]
+}

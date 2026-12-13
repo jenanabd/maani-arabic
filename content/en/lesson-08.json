@@ -1,0 +1,205 @@
+{
+  "id": "lesson-08",
+  "language": "en",
+  "course": {
+    "stage": 1,
+    "module": 2,
+    "lesson": 8,
+    "kind": "learn"
+  },
+  "title": "Linking words joined to the next word",
+  "hook": "Long-looking words that are really two small ones",
+  "goal": "Split li-llāh, bi-smi and wa-iyyāka into a linking word plus the next word",
+  "minutes": 3,
+  "terms": [],
+  "stages": [
+    "Split them",
+    "Find one in the ayah",
+    "Match"
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām' (signs of the ism, the ḥurūf al-khafḍ including fī, min, al-bāʾ and al-lām, and the ḥarf as a word that takes none of the ism's or fiʿl's signs). Shamela book 11371, page 1. Public domain.",
+    "corpus-1-1": "Word-by-word grammar of 1:1: bismi is the prefixed preposition bi- plus the noun ism (lemma اسْم, root س م و); ar-raḥmān and ar-raḥīm carry the determiner al-. Quranic Arabic Corpus data, via quran.ai.",
+    "corpus-1-2": "Word-by-word grammar of 1:2 (nouns, the -i ending, the prefixed li-). From the Quranic Arabic Corpus data, via quran.ai.",
+    "corpus-1-5": "Word-by-word grammar of 1:5 (wa: a joining word). From the Quranic Arabic Corpus data, via quran.ai.",
+    "qf-1-5": "Al-Fātiḥah 1:5, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered."
+  },
+  "say": {
+    "bismillāh": "بِسْمِ ٱللَّهِ",
+    "lillāh": "لِلَّهِ",
+    "Al-Fātiḥah": "الْفَاتِحَة"
+  },
+  "status": "AI draft (Claude) for the founder to edit and approve, per syllabus.md Stage 1. Not approved: no voice-over until it is.",
+  "reviewer": "Stage 1, Module 2, Lesson 8. No new terms. Exercise types: split, tap in the ayah, match, plus a challenge.",
+  "cards": [
+    {
+      "stage": 0,
+      "type": "intro",
+      "title": "What this lesson is about",
+      "teach": "Some linking words are so small that Arabic writes them joined to the next word. You've already met two, inside lillāh and bismillāh. Once you can see them, words that looked long and new turn out to be two small parts you already know.",
+      "points": [
+        "Split two joined words from Al-Fātiḥah",
+        "Find a joined linking word in the ayah",
+        "Match each word to its parts"
+      ]
+    },
+    {
+      "stage": 0,
+      "type": "split",
+      "title": "لِلَّهِ is two words",
+      "teach": "Look closely at لِلَّهِ. It's really two words joined: first لِ, *for*, a linking word. Then the name of Allah, ٱللَّهِ, a naming word. Written together, read together, but two words.",
+      "whole": "لِلَّهِ",
+      "button": "Tap to split it",
+      "parts": [
+        {
+          "ar": "لِـ",
+          "label": "li- · for",
+          "role": "harf"
+        },
+        {
+          "ar": "ٱللَّهِ",
+          "label": "Allāh",
+          "role": "ism"
+        }
+      ],
+      "reveal": "**li-**, *for*, is a linking word, joined to **Allāh**, an ism.",
+      "takeaway": "Linking word + naming word, written as one.",
+      "sources": [
+        "corpus-1-2",
+        "ajurrumiyya"
+      ],
+      "reviewer": "From v2 Lesson 1. We split one written word into لِ + ٱللَّهِ for teaching, and label which part is which. The -i ending after li- is Lesson 20."
+    },
+    {
+      "stage": 0,
+      "type": "split",
+      "title": "وَإِيَّاكَ is two words",
+      "teach": "Now the ayah where you speak to Allah: إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ. Its third word, وَإِيَّاكَ, looks long. Split it: وَ, *and*, a linking word, joined to إِيَّاكَ, *You*.",
+      "whole": "وَإِيَّاكَ",
+      "button": "Tap to split it",
+      "parts": [
+        {
+          "ar": "وَ",
+          "label": "wa- · and",
+          "role": "harf"
+        },
+        {
+          "ar": "إِيَّاكَ",
+          "label": "iyyāka · You",
+          "role": "ism"
+        }
+      ],
+      "reveal": "**wa-**, *and*, joined to **iyyāka**, *You*: *and You*.",
+      "takeaway": "A long-looking word can be a linking word plus a word you already know.",
+      "sources": [
+        "qf-1-5",
+        "corpus-1-5"
+      ],
+      "reviewer": "iyyāka is a detached pronoun (ḍamīr munfaṣil), an ism in Arabic grammar; shown in the ism colour without being classified in the text (pronouns come later)."
+    },
+    {
+      "stage": 1,
+      "type": "tap",
+      "title": "Find it in the ayah",
+      "teach": "Here's the whole ayah. Reading right to left, find the word that has a linking word joined to its front.",
+      "ayah": "1:5",
+      "role": "harf",
+      "prompt": "Tap the word with a linking word joined to it.",
+      "targets": [
+        2
+      ],
+      "fb": {
+        "0": "iyyāka on its own: *You*. Look for the one meaning *and You*.",
+        "1": "naʿbudu means *we worship*. No linking word joined here.",
+        "3": "nastaʿīnu means *we ask for help*. No linking word joined here."
+      },
+      "reveal": "**wa-iyyāka**: *and You*. The *and* is joined to the front.",
+      "takeaway": "Spotting a joined linking word turns one long word into two you know.",
+      "label": "linking word joined",
+      "sources": [
+        "qf-1-5",
+        "corpus-1-5"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "match",
+      "title": "Word and parts",
+      "teach": "Three joined words from Al-Fātiḥah. Match each one to its two parts.",
+      "prompt": "Match each word to its parts.",
+      "pairs": [
+        {
+          "a": "لِلَّهِ",
+          "b": "for + Allah"
+        },
+        {
+          "a": "بِسْمِ",
+          "b": "in + name"
+        },
+        {
+          "a": "وَإِيَّاكَ",
+          "b": "and + You"
+        }
+      ],
+      "takeaway": "li- *for* · bi- *in* · wa- *and*: each joins the next word.",
+      "sources": [
+        "corpus-1-1",
+        "corpus-1-2",
+        "corpus-1-5"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Quick check",
+      "teach": "Two quick questions.",
+      "qs": [
+        {
+          "q": "In بِسْمِ, which part is the linking word?",
+          "options": [
+            {
+              "t": "bi-, in",
+              "ar": "بِـ",
+              "ok": true,
+              "fb": "Yes. bi- connects; ism, *name*, is the naming word."
+            },
+            {
+              "t": "ism, name",
+              "ar": "سْمِ",
+              "ok": false,
+              "fb": "ism names something. The linking part is bi-."
+            }
+          ]
+        },
+        {
+          "q": "Why might a word list leave out the li- in lillāh?",
+          "options": [
+            {
+              "t": "It's written joined, so it's easy to miss",
+              "ok": true,
+              "fb": "Right, and yet it carries the meaning: *for* Allah."
+            },
+            {
+              "t": "It has no meaning",
+              "ok": false,
+              "fb": "It does: li- means *for*. That's why it matters."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "corpus-1-1",
+        "corpus-1-2"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "You can split a joined word into its **linking word** and the word after it.",
+      "prayer": "In **wa-iyyāka nastaʿīn**, hear the *and*: and You alone we ask for help.",
+      "next": "Next: the Arabic name for a linking word.",
+      "voice": "Well done! You can now split joined words like لِلَّهِ and وَإِيَّاكَ into a linking word and the word after it. Next, the Arabic name for a linking word."
+    }
+  ]
+}

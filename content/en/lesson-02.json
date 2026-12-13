@@ -1,0 +1,255 @@
+{
+  "id": "lesson-02",
+  "language": "en",
+  "course": {
+    "stage": 1,
+    "module": 1,
+    "lesson": 2,
+    "kind": "learn"
+  },
+  "title": "Words that name things",
+  "hook": "The first kind of word, and it's everywhere in your salah",
+  "goal": "Recognise a naming word (a person, a thing, a place or an idea), then find them in 1:2",
+  "minutes": 3,
+  "terms": [],
+  "stages": [
+    "Learn it",
+    "Sort it",
+    "Find it in the ayah"
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām' (signs of the ism, the ḥurūf al-khafḍ including fī, min, al-bāʾ and al-lām, and the ḥarf as a word that takes none of the ism's or fiʿl's signs). Shamela book 11371, page 1. Public domain.",
+    "corpus-1-2": "Word-by-word grammar of 1:2 (nouns, the -i ending, the prefixed li-). From the Quranic Arabic Corpus data, via quran.ai.",
+    "qf-1-2": "Al-Fātiḥah 1:2, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered, except that the closing dash is left off (the sentence carries on into the next ayah)."
+  },
+  "status": "AI draft (Claude) for the founder to edit and approve, per syllabus.md Stage 1. Not approved: no voice-over until it is.",
+  "reviewer": "Stage 1, Module 1, Lesson 2. No terms (idea first). Exercise types: tiles, sort, tap in the ayah, plus quizzes.",
+  "cards": [
+    {
+      "stage": 0,
+      "type": "intro",
+      "title": "What this lesson is about",
+      "teach": "In Lesson 1 you saw that grammar, not a word list, shows how an ayah works. Grammar starts with one simple question: *what kind of word is this?* Arabic has only three kinds. Today, the first and most common one: words that name things.",
+      "points": [
+        "Meet words that name a person, a thing, a place or an idea",
+        "Sort naming words from the rest",
+        "Find them in the ayah you say every day"
+      ]
+    },
+    {
+      "stage": 0,
+      "type": "tiles",
+      "title": "Four things a word can name",
+      "teach": "A naming word names something: a person, a thing, a place, or even an idea you can't touch, like mercy. Open each card. There's no need to memorise these words. Just notice what they have in common: each one *names* something.",
+      "calm": "No need to memorise these words.",
+      "prompt": "Tap each one.",
+      "tiles": [
+        {
+          "role": "ism",
+          "name": "A person",
+          "mean": "a naming word",
+          "ar": "رَسُول",
+          "en": "rasūl, a messenger",
+          "note": ""
+        },
+        {
+          "role": "ism",
+          "name": "A thing",
+          "mean": "a naming word",
+          "ar": "كِتَاب",
+          "en": "kitāb, a book",
+          "note": ""
+        },
+        {
+          "role": "ism",
+          "name": "A place",
+          "mean": "a naming word",
+          "ar": "مَسْجِد",
+          "en": "masjid, a place of prostration",
+          "note": ""
+        },
+        {
+          "role": "ism",
+          "name": "An idea",
+          "mean": "a naming word",
+          "ar": "رَحْمَة",
+          "en": "raḥmah, mercy",
+          "note": ""
+        }
+      ],
+      "takeaway": "If it names something, even an idea like mercy, it's a **naming word**.",
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "reviewer": "Idea first, no term yet (the word ism comes in Lesson 4). Tiles use the ism colour so the colour is familiar when the term arrives."
+    },
+    {
+      "stage": 0,
+      "type": "quiz",
+      "title": "Which one names something?",
+      "teach": "Your turn. Of these three words, only one names something. The other two don't name anything at all; they just connect other words. You'll meet those connecting words properly in Module 2.",
+      "q": "Which word names something?",
+      "options": [
+        {
+          "t": "fī, in",
+          "ar": "فِي",
+          "ok": false,
+          "fb": "fī means *in*. In what? It names nothing on its own; it connects words."
+        },
+        {
+          "t": "raḥmah, mercy",
+          "ar": "رَحْمَة",
+          "ok": true,
+          "fb": "Yes. Mercy is an idea, and naming an idea counts."
+        },
+        {
+          "t": "min, from",
+          "ar": "مِنْ",
+          "ok": false,
+          "fb": "min means *from*. It names nothing on its own; it connects words."
+        }
+      ],
+      "sources": [
+        "ajurrumiyya"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "sort",
+      "title": "Naming word or not?",
+      "teach": "One word at a time. For each, ask a single question: does it name a person, a thing, a place or an idea? If it does, it's a naming word. If it only makes sense with other words around it, it isn't.",
+      "prompt": "Does it name something?",
+      "buckets": [
+        [
+          "names",
+          "Names something"
+        ],
+        [
+          "other",
+          "Doesn't name"
+        ]
+      ],
+      "items": [
+        {
+          "ar": "كِتَاب",
+          "gloss": "a book",
+          "ans": "names",
+          "fb": "A thing."
+        },
+        {
+          "ar": "فِي",
+          "gloss": "in",
+          "ans": "other",
+          "fb": "*In*... in what? It needs other words."
+        },
+        {
+          "ar": "نُور",
+          "gloss": "light",
+          "ans": "names",
+          "fb": "Light is a thing you can name."
+        },
+        {
+          "ar": "عَلَى",
+          "gloss": "on",
+          "ans": "other",
+          "fb": "*On*... on what? It needs other words."
+        },
+        {
+          "ar": "يَوْم",
+          "gloss": "a day",
+          "ans": "names",
+          "fb": "Even a time can be named."
+        },
+        {
+          "ar": "وَ",
+          "gloss": "and",
+          "ans": "other",
+          "fb": "*And* only joins words."
+        }
+      ],
+      "reveal": "Naming words are everywhere: people, things, places, ideas, even time, like *a day*.",
+      "takeaway": "Ask \"does it name something?\" and you've found a naming word.",
+      "sources": [
+        "ajurrumiyya"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "tap",
+      "title": "Now, the ayah you say every day",
+      "teach": "Back to ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ. Look at the meaning under each word: *the praise*, *for Allah*, *Lord*, *the worlds*. Which words name something? Tap every one you find. Hint: there may be more than you expect.",
+      "ayah": "1:2",
+      "role": "ism",
+      "prompt": "Tap every word that names something.",
+      "targets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reveal": "All four! Even لِلَّهِ holds a name, Allah, with a little *for* joined to the front. This ayah has no action word at all.",
+      "takeaway": "1:2 is built from naming words, so it reads as a fact: all praise is for Allah, always.",
+      "label": "naming word",
+      "sources": [
+        "qf-1-2",
+        "corpus-1-2"
+      ],
+      "reviewer": "lillāhi counts because it contains the name Allah; li- is split off in Lesson 8. The 'fact' takeaway links back to Lesson 1's al-ʿUkbarī card."
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Quick check",
+      "teach": "Two quick questions. Take your time.",
+      "qs": [
+        {
+          "q": "Is *mercy* a naming word?",
+          "options": [
+            {
+              "t": "Yes: it names an idea",
+              "ok": true,
+              "fb": "Right. A naming word can name something you can't touch."
+            },
+            {
+              "t": "No: you can't touch it",
+              "ok": false,
+              "fb": "You don't need to touch it. Mercy is an idea, and ideas can be named."
+            }
+          ]
+        },
+        {
+          "q": "How did you know رَبِّ (*Lord*) is a naming word?",
+          "options": [
+            {
+              "t": "It names someone",
+              "ok": true,
+              "fb": "Exactly. *Lord* names Allah."
+            },
+            {
+              "t": "It's a short word",
+              "ok": false,
+              "fb": "Length doesn't tell you. Ask: does it name something? *Lord* does."
+            },
+            {
+              "t": "It's in the Quran",
+              "ok": false,
+              "fb": "Every kind of word is in the Quran. Ask: does it name something?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "ajurrumiyya"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "You can spot a **naming word**: it names a person, a thing, a place or an idea.",
+      "prayer": "Next time you say **al-ḥamdu lillāhi rabbi l-ʿālamīn**, notice: every word names something.",
+      "next": "Next: find the naming words in the first ayahs of Al-Fātiḥah.",
+      "voice": "Well done! You can now spot a naming word: it names a person, a thing, a place or an idea. And you found that every word of ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ names something. Next, we'll look for naming words in the very first ayahs of الْفَاتِحَة."
+    }
+  ]
+}

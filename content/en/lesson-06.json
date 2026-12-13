@@ -1,0 +1,226 @@
+{
+  "id": "lesson-06",
+  "language": "en",
+  "course": {
+    "stage": 1,
+    "module": 1,
+    "lesson": 6,
+    "kind": "practice"
+  },
+  "title": "Practice: naming words",
+  "hook": "A quick mixed round on everything in Module 1",
+  "goal": "Practise ism and the al- sign with matching, sorting, filling the gap and building bismillāh",
+  "minutes": 3,
+  "terms": [],
+  "stages": [
+    "Match",
+    "Sort and fill",
+    "Build"
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām' (signs of the ism, the ḥurūf al-khafḍ including fī, min, al-bāʾ and al-lām, and the ḥarf as a word that takes none of the ism's or fiʿl's signs). Shamela book 11371, page 1. Public domain.",
+    "qf-1-1": "Al-Fātiḥah 1:1, Uthmani (Ḥafṣ) text via quran.ai, and Sahih International translation via quran.com.",
+    "qf-1-2": "Al-Fātiḥah 1:2, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered, except that the closing dash is left off (the sentence carries on into the next ayah)."
+  },
+  "say": {
+    "bismillāh": "بِسْمِ ٱللَّهِ",
+    "bi-": "بِ",
+    "isms": "أَسْمَاء"
+  },
+  "status": "AI draft (Claude) for the founder to edit and approve, per syllabus.md Stage 1. Not approved: no voice-over until it is.",
+  "reviewer": "Stage 1, Module 1, Lesson 6 (practice). No new terms. Exercise types: match, sort, fill the gap, build the ayah, plus a challenge.",
+  "cards": [
+    {
+      "stage": 0,
+      "type": "intro",
+      "title": "What this lesson is about",
+      "teach": "Practice time. No new ideas today, just a quick mixed round using everything from this module: what an ism is, and how al- gives it away. Coming back to an idea in different ways is what makes it stick.",
+      "points": [
+        "Match words with and without al-",
+        "Sort isms from other words",
+        "Rebuild bismillāh"
+      ]
+    },
+    {
+      "stage": 0,
+      "type": "match",
+      "title": "With and without al-",
+      "teach": "al- turns *a* into *the*. Match each word to its meaning. Look at the start of each word for ٱلْ.",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "a": "كِتَاب",
+          "b": "a book"
+        },
+        {
+          "a": "ٱلْكِتَاب",
+          "b": "the book"
+        },
+        {
+          "a": "مَسْجِد",
+          "b": "a masjid"
+        },
+        {
+          "a": "ٱلْمَسْجِد",
+          "b": "the masjid"
+        }
+      ],
+      "takeaway": "ٱلْ at the start → *the* → an **ism**.",
+      "sources": [
+        "ajurrumiyya"
+      ]
+    },
+    {
+      "stage": 1,
+      "type": "sort",
+      "title": "Ism or not?",
+      "teach": "Some of these words are new. That's fine: you don't need to know a word to spot an ism. Look for al- at the start, or ask whether it names something.",
+      "prompt": "Is it an ism?",
+      "buckets": [
+        [
+          "yes",
+          "Ism"
+        ],
+        [
+          "no",
+          "Not an ism"
+        ]
+      ],
+      "items": [
+        {
+          "ar": "ٱلنُّور",
+          "gloss": "the light",
+          "ans": "yes",
+          "fb": "It starts with al-."
+        },
+        {
+          "ar": "عَلَى",
+          "gloss": "on",
+          "ans": "no",
+          "fb": "It only connects words."
+        },
+        {
+          "ar": "ٱلدِّينِ",
+          "gloss": "the Recompense (from 1:4)",
+          "ans": "yes",
+          "fb": "It starts with al-: an ism."
+        },
+        {
+          "ar": "وَ",
+          "gloss": "and",
+          "ans": "no",
+          "fb": "It only joins words."
+        },
+        {
+          "ar": "يَوْمِ",
+          "gloss": "the Day (from 1:4)",
+          "ans": "yes",
+          "fb": "It names a time: an ism."
+        }
+      ],
+      "takeaway": "Unknown word? Check for al-, or ask what it names.",
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "reviewer": "1:4 words (yawmi, ad-dīni) appear only as sort items with glosses (Sahih International: 'the Day of Recompense'); 1:4 itself is taught in Module 9 (iḍāfa)."
+    },
+    {
+      "stage": 1,
+      "type": "fill",
+      "title": "Fill the gap",
+      "teach": "One word is missing from the ayah you know so well. Two choices look almost the same; one has al-. Which one does the ayah use, and what does the al- add?",
+      "prompt": "Which word completes the ayah?",
+      "text": "___ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+      "en": "Al-Fātiḥah 1:2",
+      "options": [
+        {
+          "t": "al-ḥamdu, the praise",
+          "ar": "ٱلْحَمْدُ",
+          "ok": true,
+          "fb": "Yes: *the* praise. Not one praise, but praise itself, all of it, is for Allah."
+        },
+        {
+          "t": "ḥamdun, a praise",
+          "ar": "حَمْدٌ",
+          "ok": false,
+          "fb": "That would be *a* praise, just one. The ayah says ٱلْحَمْدُ: *the* praise, all of it."
+        }
+      ],
+      "takeaway": "al- is small, but here it carries meaning: **all** praise, not just one.",
+      "sources": [
+        "qf-1-2"
+      ],
+      "reviewer": "حَمْدٌ is our own contrast option, not the Quran's wording. 'All praise' reflects the common reading of al- here as covering every kind of praise (al-istighrāq); CHECK the wording against a tafsir the founder trusts before release."
+    },
+    {
+      "stage": 2,
+      "type": "order",
+      "title": "Build bismillāh",
+      "teach": "Last one: build bismillāh, right to left. You know every piece now: bi-, *in*, joined to ism, *name*; then ٱللَّهِ; then two isms that start with al-.",
+      "prompt": "Tap the words in order, right to left.",
+      "words": [
+        "بِسْمِ",
+        "ٱللَّهِ",
+        "ٱلرَّحْمَـٰنِ",
+        "ٱلرَّحِيمِ"
+      ],
+      "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+      "ayah": "1:1",
+      "takeaway": "You rebuilt the words you say before almost everything.",
+      "sources": [
+        "qf-1-1"
+      ],
+      "reviewer": "ٱللَّهِ is not counted as an al- word here: the al- is part of the name (Lesson 36 covers names that are already definite)."
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Quick check",
+      "teach": "Two last questions.",
+      "qs": [
+        {
+          "q": "What does al- add to a word?",
+          "options": [
+            {
+              "t": "*the*",
+              "ok": true,
+              "fb": "Yes: كِتَاب, *a book* → ٱلْكِتَاب, *the book*."
+            },
+            {
+              "t": "*and*",
+              "ok": false,
+              "fb": "*And* is وَ, a different word. al- means *the*."
+            }
+          ]
+        },
+        {
+          "q": "A word you've never seen starts with ٱلْ. What do you know?",
+          "options": [
+            {
+              "t": "It's an ism",
+              "ok": true,
+              "fb": "Exactly. al- only goes on an ism."
+            },
+            {
+              "t": "Nothing yet",
+              "ok": false,
+              "fb": "You know one thing for sure: al- only goes on an ism."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "ajurrumiyya"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "Module 1 done: you can recognise an **ism**, and spot one by **al-**, even in words you don't know.",
+      "prayer": "In **al-ḥamdu lillāh**, the al- says it: *all* praise is for Allah.",
+      "next": "Next, Module 2: the little words that link.",
+      "voice": "Well done! That's Module 1 complete. You can recognise an اِسْم, and spot one by أَلْ, even in words you've never seen. Next, Module 2: the little words that link everything together."
+    }
+  ]
+}

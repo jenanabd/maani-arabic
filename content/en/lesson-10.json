@@ -1,0 +1,234 @@
+{
+  "id": "lesson-10",
+  "language": "en",
+  "course": {
+    "stage": 1,
+    "module": 2,
+    "lesson": 10,
+    "kind": "practice"
+  },
+  "title": "Practice: linking words",
+  "hook": "A mixed round on ḥarfs, from Al-Fātiḥah",
+  "goal": "Practise ḥarfs and isms with matching, sorting, filling the gap and building 1:5",
+  "minutes": 3,
+  "terms": [],
+  "stages": [
+    "Match",
+    "Sort and fill",
+    "Build"
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām' (signs of the ism, the ḥurūf al-khafḍ including fī, min, al-bāʾ and al-lām, and the ḥarf as a word that takes none of the ism's or fiʿl's signs). Shamela book 11371, page 1. Public domain.",
+    "corpus-1-1": "Word-by-word grammar of 1:1: bismi is the prefixed preposition bi- plus the noun ism (lemma اسْم, root س م و); ar-raḥmān and ar-raḥīm carry the determiner al-. Quranic Arabic Corpus data, via quran.ai.",
+    "qf-1-2": "Al-Fātiḥah 1:2, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered, except that the closing dash is left off (the sentence carries on into the next ayah).",
+    "qf-1-5": "Al-Fātiḥah 1:5, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered."
+  },
+  "say": {
+    "ḥarfs": "حُرُوف"
+  },
+  "status": "AI draft (Claude) for the founder to edit and approve, per syllabus.md Stage 1. Not approved: no voice-over until it is.",
+  "reviewer": "Stage 1, Module 2, Lesson 10 (practice). No new terms. Exercise types: match, fill the gap, sort, build the ayah, plus a challenge.",
+  "cards": [
+    {
+      "stage": 0,
+      "type": "intro",
+      "title": "What this lesson is about",
+      "teach": "Practice time for Module 2. No new ideas, just a mixed round: the linking words you've met, how they join the next word, and telling a ḥarf from an ism.",
+      "points": [
+        "Match ḥarfs to their meanings",
+        "Fill the gap in 1:2",
+        "Rebuild the ayah where you speak to Allah"
+      ]
+    },
+    {
+      "stage": 0,
+      "type": "match",
+      "title": "Five ḥarfs",
+      "teach": "Five ḥarfs you've met. Match each one to its meaning.",
+      "prompt": "Match each ḥarf to its meaning.",
+      "pairs": [
+        {
+          "a": "فِي",
+          "b": "in"
+        },
+        {
+          "a": "مِنْ",
+          "b": "from"
+        },
+        {
+          "a": "لِـ",
+          "b": "for"
+        },
+        {
+          "a": "وَ",
+          "b": "and"
+        },
+        {
+          "a": "بِـ",
+          "b": "with, in"
+        }
+      ],
+      "takeaway": "Five tiny **ḥarfs**, and you'll meet them all through the Quran.",
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "reviewer": "bi- is given as with, in (bismillāh: in the name)."
+    },
+    {
+      "stage": 1,
+      "type": "fill",
+      "title": "Fill the gap",
+      "teach": "One word is missing from 1:2. All three choices hold Allah's name. Which one has the ḥarf the ayah uses?",
+      "prompt": "Which word completes the ayah?",
+      "text": "ٱلْحَمْدُ ___ رَبِّ ٱلْعَـٰلَمِينَ",
+      "en": "Al-Fātiḥah 1:2",
+      "options": [
+        {
+          "t": "lillāhi, for Allah",
+          "ar": "لِلَّهِ",
+          "ok": true,
+          "fb": "Yes: li-, *for*. All praise belongs to Allah."
+        },
+        {
+          "t": "mina llāhi, from Allah",
+          "ar": "مِنَ ٱللَّهِ",
+          "ok": false,
+          "fb": "That would say *from* Allah. The ayah says li-: *for* Allah."
+        },
+        {
+          "t": "Allāhu, Allah",
+          "ar": "ٱللَّهُ",
+          "ok": false,
+          "fb": "Without a ḥarf, the link is lost. The ayah needs li-, *for*."
+        }
+      ],
+      "takeaway": "The right **ḥarf** is what makes the meaning: *for* Allah.",
+      "sources": [
+        "qf-1-2"
+      ],
+      "reviewer": "The two wrong options are our own, not the Quran's wording."
+    },
+    {
+      "stage": 1,
+      "type": "sort",
+      "title": "Ism or ḥarf?",
+      "teach": "A mix of old and new words. Sort each one: **ism** or **ḥarf**?",
+      "prompt": "Ism or ḥarf?",
+      "items": [
+        {
+          "ar": "عَلَى",
+          "gloss": "on",
+          "ans": "harf",
+          "fb": "It only links."
+        },
+        {
+          "ar": "ٱلرَّحْمَـٰنِ",
+          "gloss": "the Entirely Merciful",
+          "ans": "ism",
+          "fb": "It starts with al-."
+        },
+        {
+          "ar": "فِي",
+          "gloss": "in",
+          "ans": "harf",
+          "fb": "It only links."
+        },
+        {
+          "ar": "نُور",
+          "gloss": "light",
+          "ans": "ism",
+          "fb": "It names a thing."
+        },
+        {
+          "ar": "مِنْ",
+          "gloss": "from",
+          "ans": "harf",
+          "fb": "It only links."
+        },
+        {
+          "ar": "يَوْمِ",
+          "gloss": "the Day",
+          "ans": "ism",
+          "fb": "It names a time."
+        }
+      ],
+      "takeaway": "Names → **ism**. Links → **ḥarf**.",
+      "sources": [
+        "ajurrumiyya",
+        "corpus-1-1"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "order",
+      "title": "Build the ayah",
+      "teach": "Rebuild the ayah where you speak to Allah, right to left. Watch for the word with a ḥarf joined to it.",
+      "prompt": "Tap the words in order, right to left.",
+      "words": [
+        "إِيَّاكَ",
+        "نَعْبُدُ",
+        "وَإِيَّاكَ",
+        "نَسْتَعِينُ"
+      ],
+      "en": "It is You we worship and You we ask for help.",
+      "ayah": "1:5",
+      "takeaway": "wa-, *and*, joins the two halves of the ayah you say in every rakʿah.",
+      "sources": [
+        "qf-1-5"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Quick check",
+      "teach": "Two last questions.",
+      "qs": [
+        {
+          "q": "Which ḥarf means *with* or *in*, as in bismillāh?",
+          "options": [
+            {
+              "t": "bi-",
+              "ar": "بِـ",
+              "ok": true,
+              "fb": "Yes: bi-smi, *in the name*."
+            },
+            {
+              "t": "wa-",
+              "ar": "وَ",
+              "ok": false,
+              "fb": "wa- means *and*. bismillāh starts with bi-."
+            }
+          ]
+        },
+        {
+          "q": "A word names nothing and only connects. What is it?",
+          "options": [
+            {
+              "t": "A ḥarf",
+              "ok": true,
+              "fb": "Right."
+            },
+            {
+              "t": "An ism",
+              "ok": false,
+              "fb": "An ism names something. A word that only connects is a ḥarf."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "ajurrumiyya",
+        "corpus-1-1"
+      ]
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "You can match, spot and sort **ḥarfs**, and see why the right one matters.",
+      "prayer": "In **wa-iyyāka nastaʿīn**, the ḥarf wa- links your worship and your asking for help.",
+      "next": "Next: the Module 2 checkpoint.",
+      "voice": "Well done! You can now spot ḥarfs, split them off, and see why the right one matters. Next, the checkpoint for this module."
+    }
+  ]
+}
