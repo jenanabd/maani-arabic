@@ -170,6 +170,10 @@ export function App() {
                   {m} <small>Coming next</small>
                 </p>
               ))}
+              <p className="credit">
+                Quran data provided by Quran Foundation (quran.com): Uthmani text (Ḥafṣ) and the Sahih International translation. Lessons draw on
+                classical public-domain grammar works; the teacher's voice and the tutor are AI.
+              </p>
             </>
           )}
         </div>

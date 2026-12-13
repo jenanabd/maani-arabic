@@ -316,7 +316,7 @@ function Sources({ L, c }: { L: BundledLesson; c: Card }) {
       <>
         <p>
           A lesson from Maani, written with AI help from the classical sources below and checked by Maani's founder. Quran text: Uthmani
-          script (Ḥafṣ). Translation: Sahih International, via quran.com. The teacher's voice is AI-generated (Gemini).
+          script (Ḥafṣ). Translation: Sahih International. Quran data provided by Quran Foundation (quran.com). The teacher's voice is AI-generated (Gemini).
         </p>
         <ul>
           {Object.entries(L.sources).map(([k, s]) => (
