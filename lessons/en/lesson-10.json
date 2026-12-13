@@ -1,0 +1,477 @@
+{
+  "id": "lesson-10",
+  "variant": "",
+  "approach": "A deeper nahw lesson, written to the 'new term' rule: 4 new terms, each explained simply on first use, always shown with its plain meaning, and repeated through the lesson. Built on Al-Fātiḥah 1:5",
+  "title": "Al-Fāʿil and al-Mafʿūl bihi: the doer and the done-to",
+  "goal": "Find the fāʿil (doer) and the mafʿūl bihi (done-to), even when the doer is inside the verb, and explain why إِيَّاكَ comes first",
+  "minutes": 10,
+  "prerequisites": "Lessons 1–9 of Unit 1 (see curriculum-map.md): ism, fiʿl and ḥarf; the endings -u, -a and -i; pronouns, independent and attached; the present-tense fiʿl",
+  "status": "AI draft v2 (new-term rule applied), not yet checked by the founder or a second reviewer",
+  "steps": [
+    {
+      "type": "ayah",
+      "title": "This ayah starts with “You”",
+      "body": "In Arabic, a sentence about an action usually starts with the action. This one starts with **You**. By the end of this lesson you'll know why, and you'll feel it in every salah.",
+      "ayah": "1:5",
+      "translation": {
+        "text": "It is You we worship and You we ask for help.",
+        "source": "Sahih International"
+      },
+      "sources": [
+        "qf-1-5"
+      ],
+      "reviewer": "New-term rule: only 4 new terms in this lesson (fāʿil, mafʿūl bihi, muttaṣil, munfaṣil). Each always appears with its plain meaning. Other technical names (jumla fiʿliyya, mustatir, maḥall naṣb, iltifāt) are explained in plain words but not named for the learner."
+    },
+    {
+      "type": "concept",
+      "title": "4 new words for today",
+      "body": "You'll meet these four words again and again in this lesson. Don't try to memorise them now. By the end, they'll feel familiar.",
+      "cards": [
+        {
+          "kind": "fail",
+          "label": "fāʿil = the doer",
+          "ar": "فَاعِل",
+          "note": "The one who does the action."
+        },
+        {
+          "kind": "mafool",
+          "label": "mafʿūl bihi = the done-to",
+          "ar": "مَفْعُول بِهِ",
+          "note": "The one the action is done to."
+        },
+        {
+          "kind": "mafool",
+          "label": "muttaṣil = attached",
+          "ar": "مُتَّصِل",
+          "note": "A small pronoun stuck to the end of a word, like -ka (You)."
+        },
+        {
+          "kind": "mafool",
+          "label": "munfaṣil = independent",
+          "ar": "مُنْفَصِل",
+          "note": "A pronoun that is its own word, like iyyāka (You)."
+        }
+      ],
+      "reviewer": "LOCALISE: the plain meanings (doer, done-to, attached, independent) are what translators render in each language. Many Urdu, Malay and Indonesian learners already know fāʿil and mafʿūl from madrasa or pesantren."
+    },
+    {
+      "type": "concept",
+      "title": "The doer and the done-to",
+      "body": "Read it from right to left. Three words, three jobs:\n\n- **yaqraʾu** (reads) is the action, the **fiʿl**.\n- **aṭ-ṭālibu** (the student) is the one reading. He is the **fāʿil**, the doer. The fāʿil always ends in **-u**.\n- **al-kitāba** (the book) is what is being read. It is the **mafʿūl bihi**, the done-to. The mafʿūl bihi always ends in **-a**.",
+      "cards": [
+        {
+          "kind": "fiil",
+          "label": "fiʿl: the action",
+          "ar": "يَقْرَأُ",
+          "note": "yaqraʾu, reads"
+        },
+        {
+          "kind": "fail",
+          "label": "fāʿil: the doer (-u)",
+          "ar": "ٱلطَّالِبُ",
+          "note": "aṭ-ṭālibu, the student"
+        },
+        {
+          "kind": "mafool",
+          "label": "mafʿūl bihi: the done-to (-a)",
+          "ar": "ٱلْكِتَابَ",
+          "note": "al-kitāba, the book"
+        }
+      ],
+      "quote": {
+        "ar": "الفاعل هو: الاسم المرفوعُ المذكورُ قبلَهُ فِعلَهُ … [المفعول به] وهو الاسمُ المنصوب الذي يقَعُ بِهِ الفِعل",
+        "en": "The fāʿil is the ism ending in -u whose fiʿl comes before it … The mafʿūl bihi is the ism ending in -a on which the action falls.",
+        "source": "ajurrumiyya-fail"
+      },
+      "sources": [
+        "ajurrumiyya-fail",
+        "ajurrumiyya-mafool"
+      ],
+      "reviewer": "'Ending in -u' and 'ending in -a' stand for marfūʿ and manṣūb (the learner met these endings in earlier lessons). The example sentence is our own. The English rendering of al-Ājurrūmiyya is a model translation. The example uses the present tense (yaqraʾu), not qaraʾa, because the past tense comes later (Lesson 12 in the curriculum map), and English 'read' is ambiguous.",
+      "example": {
+        "ar": "يَقْرَأُ ٱلطَّالِبُ ٱلْكِتَابَ",
+        "en": "The student reads the book."
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Quick check",
+      "quiz": {
+        "q": "In يَقْرَأُ ٱلطَّالِبُ ٱلْكِتَابَ (the student reads the book), which word is the mafʿūl bihi, the done-to?",
+        "options": [
+          {
+            "ar": "ٱلطَّالِبُ",
+            "t": "aṭ-ṭālibu, the student",
+            "ok": false,
+            "fb": "That's the fāʿil, the doer: the student is the one reading. Notice its -u ending."
+          },
+          {
+            "ar": "ٱلْكِتَابَ",
+            "t": "al-kitāba, the book",
+            "ok": true,
+            "fb": "Yes. The book is what is being read, so it's the mafʿūl bihi, the done-to. Its -a ending confirms it."
+          },
+          {
+            "ar": "يَقْرَأُ",
+            "t": "yaqraʾu, reads",
+            "ok": false,
+            "fb": "That's the fiʿl, the action itself."
+          }
+        ]
+      }
+    },
+    {
+      "type": "focus",
+      "title": "A doer you can't see",
+      "body": "Now look at نَعْبُدُ, *we worship*. Who is the fāʿil, the doer? There's no separate word for “we”.\n\nThe **na-** at the start tells you: the doer is **we**. The fāʿil is inside the verb. You can't see it as a word, but the na- points to it.\n\nSo in نَعْبُدُ: the action is *worship*, and the fāʿil, the doer, is *we*.",
+      "focus": {
+        "ar": "نَعْبُدُ",
+        "kind": "fiil+fail",
+        "gloss": "we worship"
+      },
+      "quote": {
+        "ar": "وهو على قسمين: ظاهِر، ومُضمَر.",
+        "en": "It [the fāʿil] is of two kinds: one you can see, and a pronoun.",
+        "source": "ajurrumiyya-fail"
+      },
+      "sources": [
+        "corpus-1-5",
+        "ajurrumiyya-fail"
+      ],
+      "reviewer": "Technically: the fāʿil of naʿbudu is ḍamīr mustatir wujūban, taqdīruhu naḥnu; the nūn is ḥarf al-muḍāraʿa that signals it. We don't name 'mustatir' for the learner. Is 'inside the verb' a fair simplification?"
+    },
+    {
+      "type": "quiz",
+      "title": "Your turn",
+      "quiz": {
+        "q": "Who is the fāʿil, the doer, of نَسْتَعِينُ (we ask for help)?",
+        "ar": "نَسْتَعِينُ",
+        "options": [
+          {
+            "t": "“We”, inside the verb",
+            "ok": true,
+            "fb": "Yes. The na- at the start points to the fāʿil, the doer: “we”. Just like in naʿbudu."
+          },
+          {
+            "t": "إِيَّاكَ, “You”",
+            "ok": false,
+            "fb": "Not quite. “You” is the one asked for help, so You are the done-to. The doer, the fāʿil, is “we”."
+          },
+          {
+            "t": "There is no doer",
+            "ok": false,
+            "fb": "Every fiʿl has a fāʿil, a doer. Here it's inside the verb: the na- tells you it's “we”."
+          }
+        ]
+      },
+      "sources": [
+        "corpus-1-5"
+      ]
+    },
+    {
+      "type": "concept",
+      "title": "Two ways to say “You” as the done-to",
+      "body": "When the mafʿūl bihi, the done-to, is a pronoun like *You*, Arabic has two ways to write it:\n\n- **Muttaṣil, attached:** a small ending attached to the verb, like **-ka**. *naʿbudu-ka*, we worship You.\n- **Munfaṣil, independent:** its own separate word, like **iyyāka**. *iyyāka naʿbudu*, You we worship.\n\nA muttaṣil pronoun is attached, so it can only sit at the end of its verb. To put *You* **before** the verb, you need the independent one: the munfaṣil, **iyyāka**.",
+      "cards": [
+        {
+          "kind": "mafool",
+          "label": "Muttaṣil (attached): after the verb",
+          "ar": "نَعْبُدُكَ",
+          "note": "naʿbuduka, “we worship You”. A comparison sentence, not the Quran's wording."
+        },
+        {
+          "kind": "mafool",
+          "label": "Munfaṣil (independent): before the verb",
+          "ar": "إِيَّاكَ نَعْبُدُ",
+          "note": "iyyāka naʿbudu, the Quran's wording in 1:5"
+        }
+      ],
+      "quote": {
+        "ar": "والمضمر قسمان: مُتَّصِل، ومُنفَصِل … والمنفصل اثنا عشر، وهي: إيَّاي، وإيَّانا، وإيَّاكَ …",
+        "en": "The pronoun is of two kinds: muttaṣil (attached) and munfaṣil (independent) … The munfaṣil are twelve: iyyāya, iyyānā, iyyāka …",
+        "source": "ajurrumiyya-mafool"
+      },
+      "sources": [
+        "ajurrumiyya-mafool",
+        "kashaf-1-5"
+      ],
+      "reviewer": "نَعْبُدُكَ is a constructed comparison, labelled as not the Quran's wording. Classical commentators compare the same way (Ibn Kathīr contrasts إياك نعبد with 'إياك أعبد'). Is the label enough? 'An attached pronoun can only sit at the end of its verb' is our plain summary; al-Zamakhsharī calls iyyā 'ضمير منفصل للمنصوب'."
+    },
+    {
+      "type": "quiz",
+      "title": "Attached or independent?",
+      "quiz": {
+        "q": "In إِيَّاكَ نَعْبُدُ, is إِيَّاكَ muttaṣil (attached) or munfaṣil (independent)?",
+        "ar": "إِيَّاكَ",
+        "options": [
+          {
+            "t": "Munfaṣil, independent",
+            "ok": true,
+            "fb": "Yes. iyyāka is its own word, so it's munfaṣil, independent. That's what lets it come before the verb."
+          },
+          {
+            "t": "Muttaṣil, attached",
+            "ok": false,
+            "fb": "Not this time. A muttaṣil pronoun is attached to the end of a verb, like -ka in naʿbuduka. iyyāka is independent: munfaṣil."
+          }
+        ]
+      }
+    },
+    {
+      "type": "words",
+      "title": "Now take the whole ayah apart",
+      "body": "Tap each word. What is its job?",
+      "ayah": "1:5",
+      "words": [
+        {
+          "ar": "إِيَّاكَ",
+          "gloss": "You alone",
+          "kind": "mafool",
+          "label": "mafʿūl bihi (done-to), munfaṣil (independent)",
+          "why": "The worship is done to You, so this is the mafʿūl bihi, the done-to. It's munfaṣil, independent, so it can come before the verb."
+        },
+        {
+          "ar": "نَعْبُدُ",
+          "gloss": "we worship",
+          "kind": "fiil",
+          "label": "fiʿl + fāʿil inside it (we)",
+          "why": "The action. Its fāʿil, the doer, “we”, is inside the verb."
+        },
+        {
+          "ar": "وَ",
+          "gloss": "and",
+          "kind": "harf",
+          "label": "ḥarf",
+          "why": "A ḥarf linking the two halves."
+        },
+        {
+          "ar": "إِيَّاكَ",
+          "gloss": "You alone",
+          "kind": "mafool",
+          "label": "mafʿūl bihi (done-to), munfaṣil (independent)",
+          "why": "The mafʿūl bihi, the done-to, again: an independent pronoun, before its verb."
+        },
+        {
+          "ar": "نَسْتَعِينُ",
+          "gloss": "we ask for help",
+          "kind": "fiil",
+          "label": "fiʿl + fāʿil inside it (we)",
+          "why": "The action. Its fāʿil, the doer, “we”, is inside the verb."
+        }
+      ],
+      "quote": {
+        "ar": "وَمَوْضِعُ إِيَّاكَ نَصْبٌ بِـ (نَعْبُدُ)",
+        "en": "iyyāka sits in the -a position, as the done-to of naʿbudu.",
+        "source": "ukbari-1-5"
+      },
+      "sources": [
+        "corpus-1-5",
+        "ukbari-1-5"
+      ],
+      "reviewer": "وَ is split from وَإِيَّاكَ for teaching (one written word). Glosses are quran.com word-by-word. The al-ʿUkbarī rendering is a plain model translation of 'موضعه نصب'."
+    },
+    {
+      "type": "quiz",
+      "title": "Its ending never changes",
+      "quiz": {
+        "q": "A mafʿūl bihi, a done-to, usually ends in -a. But إِيَّاكَ never changes its ending. So how do we know it's the done-to?",
+        "options": [
+          {
+            "t": "It's the doer, so it ends in -u",
+            "ok": false,
+            "fb": "The doer, the fāʿil, is “we”, inside the verb. iyyāka is the done-to, the mafʿūl bihi."
+          },
+          {
+            "t": "By its job: the worship is done to You",
+            "ok": true,
+            "fb": "Yes. Pronouns keep the same ending, so we go by the job. Grammarians say iyyāka sits in the -a position, even though you can't see an -a. Al-ʿUkbarī says exactly that."
+          },
+          {
+            "t": "Pronouns don't have a job",
+            "ok": false,
+            "fb": "They do. Its ending can't show it, so we go by its job: the done-to."
+          }
+        ]
+      },
+      "sources": [
+        "ukbari-1-5"
+      ],
+      "reviewer": "'Sits in the -a position' stands for 'fī maḥall naṣb'; we don't name the term for the learner."
+    },
+    {
+      "type": "concept",
+      "title": "The order was chosen",
+      "body": "The usual order is: **action, doer, done-to**. With a muttaṣil (attached) pronoun: نَعْبُدُكَ, “we worship You”.\n\nThe ayah puts the done-to first, using the munfaṣil (independent) iyyāka: إِيَّاكَ نَعْبُدُ.\n\nBoth are correct Arabic. So the grammar didn't force this order. **It was chosen.** Why?",
+      "cards": [
+        {
+          "kind": "fiil",
+          "label": "Usual: action first",
+          "ar": "نَعْبُدُكَ",
+          "note": "A comparison sentence, not the Quran's wording"
+        },
+        {
+          "kind": "mafool",
+          "label": "The ayah: done-to first",
+          "ar": "إِيَّاكَ نَعْبُدُ",
+          "note": "Al-Fātiḥah 1:5"
+        }
+      ],
+      "reviewer": "'Both are correct Arabic' refers to grammaticality only."
+    },
+    {
+      "type": "insight",
+      "title": "“You”, and no one else",
+      "body": "“We worship You” doesn't rule anyone else out. **“You we worship”** does.\n\nAl-Zamakhsharī (d. 538 AH) says the done-to is put first **to single You out**: *we single You out for worship, and single You out when we ask for help.* Ibn Kathīr (d. 774 AH) says it is put first **and repeated** for emphasis and to limit it: *we worship none but You, and rely on none but You.*\n\nThat's why translators write “**It is** You we worship”: they're trying to carry the word order into English.",
+      "quote": {
+        "ar": "وَقَدَّمَ الْمَفْعُولَ وَهُوَ إِيَّاكَ، وَكَرَّرَ؛ لِلِاهْتِمَامِ وَالْحَصْرِ، أَيْ: لَا نَعْبُدُ إِلَّا إِيَّاكَ، وَلَا نَتَوَكَّلُ إِلَّا عَلَيْكَ",
+        "en": "He put the done-to, iyyāka, first and repeated it, for emphasis and to limit it: we worship none but You, and rely on none but You.",
+        "source": "ibnkathir-1-5"
+      },
+      "sources": [
+        "kashaf-1-5",
+        "ibnkathir-1-5"
+      ],
+      "reviewer": "Al-Zamakhsharī's words: 'وتقديم المفعول لقصد الاختصاص … والمعنى نخصك بالعبادة، ونخصك بطلب المعونة'. He was Muʿtazilī in theology, but this point is purely linguistic and Ibn Kathīr says the same. 'Single out' renders ikhtiṣāṣ; 'limit it' renders ḥaṣr. English renderings are model translations."
+    },
+    {
+      "type": "quiz",
+      "title": "Why say iyyāka twice?",
+      "quiz": {
+        "q": "The ayah could have said إِيَّاكَ once and joined both verbs. Why repeat it?",
+        "options": [
+          {
+            "t": "Because the grammar requires it",
+            "ok": false,
+            "fb": "Not required: the grammar would allow saying it once. The repetition is a choice, for emphasis."
+          },
+          {
+            "t": "Only for the rhythm",
+            "ok": false,
+            "fb": "Ibn Kathīr gives a reason of meaning: emphasis, so that each verb gets its own “only You”."
+          },
+          {
+            "t": "So that “only You” covers asking for help too",
+            "ok": true,
+            "fb": "Yes. Ibn Kathīr says it is put first and repeated, for emphasis: we worship none but You, and rely on none but You."
+          }
+        ]
+      },
+      "sources": [
+        "ibnkathir-1-5"
+      ]
+    },
+    {
+      "type": "insight",
+      "title": "From talking about Him to talking to Him",
+      "body": "Read Al-Fātiḥah again. Ayahs 2 to 4 speak **about** Allah: *“[All] praise is [due] to Allāh… Sovereign of the Day of Recompense”* (Sahih International). Then, at iyyāka, the speaker turns and speaks **to** Him: *You*.\n\nIbn Kathīr explains the turn: after praising Allah, it is as if the worshipper has come near and is standing before Him, so he speaks to Him directly. He also reports the hadith in Ṣaḥīḥ Muslim: when the servant says *iyyāka naʿbudu wa iyyāka nastaʿīn*, Allah says: **“This is between Me and My servant, and My servant shall have what he asked for.”**",
+      "quote": {
+        "ar": "وَإِذَا قَالَ: (إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ) قَالَ: هَذَا بَيْنِي وَبَيْنَ عَبْدِي وَلِعَبْدِي مَا سَأَلَ",
+        "en": "And when he says, “It is You we worship and You we ask for help”, He says: “This is between Me and My servant, and My servant shall have what he asked for.”",
+        "source": "ibnkathir-1-5"
+      },
+      "sources": [
+        "ibnkathir-1-5",
+        "kashaf-1-5",
+        "ukbari-1-5"
+      ],
+      "reviewer": "The device is iltifāt (al-Zamakhsharī: 'هذا يسمى الالتفات'; al-ʿUkbarī: 'عادة العرب الرجوع من الغيبة إلى الخطاب'). Not named for the learner. The hadith is quoted as Ibn Kathīr reports it from Ṣaḥīḥ Muslim; not checked in Muslim directly."
+    },
+    {
+      "type": "quiz",
+      "title": "Spot it in another ayah",
+      "quiz": {
+        "q": "Az-Zumar 39:66. Sahih International: “Rather, worship [only] Allāh and be among the grateful.” Which word is the mafʿūl bihi, the done-to, put before its verb?",
+        "ar": "بَلِ ٱللَّهَ فَٱعْبُدْ وَكُن مِّنَ ٱلشَّـٰكِرِينَ",
+        "options": [
+          {
+            "ar": "ٱللَّهَ",
+            "t": "Allāha",
+            "ok": true,
+            "fb": "Yes. It ends in -a, the ending of the done-to, and it comes before its verb fa-ʿbud (worship). Abū Ḥayyān confirms it is the done-to of fa-ʿbud. Notice the translator added “[only]”."
+          },
+          {
+            "ar": "فَٱعْبُدْ",
+            "t": "faʿbud, so worship",
+            "ok": false,
+            "fb": "That's the fiʿl, the action: a command. Look for the done-to ending in -a before it."
+          },
+          {
+            "ar": "بَلِ",
+            "t": "bal, rather",
+            "ok": false,
+            "fb": "That's a ḥarf. Look for the ism ending in -a: the mafʿūl bihi, the done-to."
+          }
+        ]
+      },
+      "sources": [
+        "qf-39-66",
+        "corpus-39-66",
+        "abuhayyan-39-66"
+      ],
+      "reviewer": "Abū Ḥayyān is cited only for the grammar ('والجلالة منصوبة بقوله: (فاعبد)'). The 'only' meaning is shown through the translator's bracket, not claimed from a tafsir. Al-Zamakhsharī's disputed view on this ayah is left out."
+    },
+    {
+      "type": "concept",
+      "title": "One more why: “we”, not “I”",
+      "body": "One person is praying. So why does the fāʿil, the doer, say **we** worship, not **I** worship? Ibn Kathīr reports the scholars' answers:\n\n- The worshipper speaks **for himself and his fellow believers**, especially when praying in congregation or leading it.\n- “We” is **more humble** than “iyyāka aʿbudu” (You I worship), which would make oneself alone seem worthy of worshipping Allah as He deserves.",
+      "quote": {
+        "ar": "فَأَخْبَرَ عَنْ نَفْسِهِ وَعَنْ إِخْوَانِهِ الْمُؤْمِنِينَ بِالْعِبَادَةِ الَّتِي خُلِقُوا لِأَجْلِهَا … وَمِنْهُمْ مَنْ قَالَ: أَلْطَفُ فِي التَّوَاضُعِ مِنْ إِيَّاكَ أَعْبُدُ",
+        "en": "So he speaks for himself and his believing brothers about the worship they were created for … And some said: it is more refined in humility than “iyyāka aʿbudu”.",
+        "source": "ibnkathir-1-5"
+      },
+      "sources": [
+        "ibnkathir-1-5"
+      ],
+      "reviewer": "Ibn Kathīr also reports a third view (the 'we' of honour); left out for length. OK?"
+    },
+    {
+      "type": "quiz",
+      "title": "Remember the 4 words?",
+      "quiz": {
+        "q": "Which one means “independent”?",
+        "options": [
+          {
+            "t": "muttaṣil",
+            "ok": false,
+            "fb": "Muttaṣil is attached, like -ka. Munfaṣil is independent, like iyyāka."
+          },
+          {
+            "t": "fāʿil",
+            "ok": false,
+            "fb": "Fāʿil is the doer. Munfaṣil is independent, like iyyāka."
+          },
+          {
+            "t": "mafʿūl bihi",
+            "ok": false,
+            "fb": "Mafʿūl bihi is the done-to. Munfaṣil is independent, like iyyāka."
+          },
+          {
+            "t": "munfaṣil",
+            "ok": true,
+            "fb": "Yes. Munfaṣil is independent, like iyyāka. Muttaṣil is attached, like -ka. Fāʿil is the doer. Mafʿūl bihi is the done-to."
+          }
+        ]
+      },
+      "reviewer": "In the app this becomes a spaced-review card set for the 4 terms, shown again in the next lessons."
+    },
+    {
+      "type": "wrap",
+      "title": "You can now",
+      "body": "- Find the **fāʿil** (the doer), even when it's inside the verb.\n- Find the **mafʿūl bihi** (the done-to), even when it's a pronoun.\n- Tell a **muttaṣil** (attached) pronoun from a **munfaṣil** (independent) one.\n- Explain why iyyāka comes first: **You, and no one else.**\n\n**In your next salah:** at iyyāka naʿbudu, notice the turn. You've stopped speaking about Allah and started speaking to Him, and you're saying *You, and no one else*.",
+      "reviewer": "Next: Lesson 11, al-amr, the command (ihdinā, 1:6)."
+    }
+  ],
+  "sources": {
+    "ajurrumiyya-fail": "Ibn Ājurrūm (d. 723 AH), al-Ājurrūmiyyah, 'Bāb al-fāʿil'. Shamela book 11371, page 9. Public domain.",
+    "ajurrumiyya-mafool": "Ibn Ājurrūm (d. 723 AH), al-Ājurrūmiyyah, 'Bāb al-mafʿūl bihi'. Shamela book 11371, page 20. Public domain.",
+    "ukbari-1-5": "Al-ʿUkbarī (d. 616 AH), at-Tibyān fī Iʿrāb al-Qurʾān, on 1:5. Shamela book 22928, page 8. Public domain.",
+    "kashaf-1-5": "Al-Zamakhsharī (d. 538 AH), al-Kashshāf, on 1:5. Fetched via quran.ai (tafsir.app/kashaf/1/5). Public domain.",
+    "ibnkathir-1-5": "Ibn Kathīr (d. 774 AH), Tafsīr al-Qurʾān al-ʿAẓīm, on 1:5, including his citation of Ṣaḥīḥ Muslim. Fetched via quran.ai (quran.com/1:5/tafsirs/14). Public domain.",
+    "abuhayyan-39-66": "Abū Ḥayyān (d. 745 AH), al-Baḥr al-Muḥīṭ, on 39:64–66. Fetched via quran.ai (tafsir.app/albahr-almuheet/39/64). Public domain.",
+    "qf-1-5": "Al-Fātiḥah 1:5, Uthmani (Hafs) text, and Sahih International translation. Fetched via quran.ai (quran.com data). In the app: Quran Foundation Content API, shown unaltered.",
+    "qf-39-66": "Az-Zumar 39:66, Uthmani (Hafs) text, and Sahih International translation. Fetched via quran.ai (quran.com data).",
+    "corpus-1-5": "Word-by-word morphology of 1:5 (iyyāka: pronoun; naʿbudu, nastaʿīnu: first-person plural imperfect verbs; wa: conjunction). Fetched via quran.ai fetch_word_morphology.",
+    "corpus-39-66": "Word-by-word morphology of 39:66 (Allāha: accusative proper noun; faʿbud: imperative verb). Fetched via quran.ai fetch_word_morphology."
+  },
+  "hook": "Why إِيَّاكَ comes first"
+}

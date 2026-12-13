@@ -1,0 +1,143 @@
+{
+  "id": "lesson-01",
+  "variant": "A",
+  "approach": "Concept first: learn the three kinds of words, then meet them in Al-Fātiḥah 1:2 within about 5 minutes",
+  "title": "Every word is one of three",
+  "goal": "Tell an ism from a fiʿl from a ḥarf, and spot the ism in Al-Fātiḥah 1:2 by its signs",
+  "minutes": 5,
+  "status": "AI draft, not yet checked by the founder or a second reviewer",
+  "steps": [
+    {
+      "type": "intro",
+      "title": "Five minutes, one ayah",
+      "body": "You recite Al-Fātiḥah at least 17 times a day in the obligatory prayers. In five minutes you'll be able to look at its second ayah and see how it's built, and one thing in it that most people never notice.",
+      "reviewer": "The '17 times' figure counts the rakʿahs of the five fard prayers (2+4+4+3+4)."
+    },
+    {
+      "type": "concept",
+      "title": "Arabic has only three kinds of words",
+      "body": "Every Arabic word is one of these. Learn to tell them apart and you'll start seeing the shape of every ayah.",
+      "cards": [
+        { "kind": "ism", "label": "Ism: a naming word", "ar": "كِتَاب", "note": "A person, thing, place or idea, and also words that describe them, like raḥīm (merciful). Not tied to time. Example: kitāb, a book." },
+        { "kind": "fiil", "label": "Fiʿl: an action word", "ar": "كَتَبَ", "note": "An action tied to a time: past, present or a command. Example: kataba, he wrote. Test: it can take qad (has) or sa- (will): qad kataba, he has written." },
+        { "kind": "harf", "label": "Ḥarf: a linking word", "ar": "فِي", "note": "Has no full meaning on its own; it only works with other words. Example: fī, in." }
+      ],
+      "quote": {
+        "ar": "وأقسامُه ثلاثة: اِسمٌ، وفعلٌ، وحَرفٌ جاءَ لمَعنى.",
+        "en": "Its kinds are three: ism, fiʿl, and a ḥarf that comes for a meaning.",
+        "source": "ajurrumiyya"
+      },
+      "sources": ["ajurrumiyya"],
+      "reviewer": "The definitions of ism and fiʿl (naming word; action tied to time) are our own wording. Al-Ājurrūmiyya itself defines them by their signs. The fiʿl test (qad, sa-) is al-Ājurrūmiyya's: 'والفعلُ يُعرَفُ بقد، والسِّين، وسَوف، وتاء التأنيث الساكنة'. v2: added that describing words are isms, and the fiʿl test."
+    },
+    {
+      "type": "concept",
+      "title": "You already know many isms",
+      "body": "Many Arabic isms live inside your own language: **kitab** (book), **masjid**, **ilm** (knowledge), **rahmat** (mercy), **dunya**. Each of these is an ism in Arabic.",
+      "cards": [
+        { "kind": "ism", "label": "kitāb", "ar": "كِتَاب", "note": "book" },
+        { "kind": "ism", "label": "masjid", "ar": "مَسْجِد", "note": "place of prostration" },
+        { "kind": "ism", "label": "ʿilm", "ar": "عِلْم", "note": "knowledge" }
+      ],
+      "reviewer": "LOCALISE: each language gets its own list of cognates it really uses (Urdu, Bangla, Indonesian, Malay). The native-speaker reviewer picks the words."
+    },
+    {
+      "type": "quiz",
+      "title": "Quick check",
+      "quiz": {
+        "q": "Which one is a fiʿl (an action word)?",
+        "options": [
+          { "ar": "كِتَاب", "t": "kitāb, book", "ok": false, "fb": "Not quite. A book is a thing, so kitāb is an ism." },
+          { "ar": "كَتَبَ", "t": "kataba, he wrote", "ok": true, "fb": "Yes. 'He wrote' is an action in the past, so it's a fiʿl." },
+          { "ar": "فِي", "t": "fī, in", "ok": false, "fb": "Not quite. 'In' only means something with other words, so fī is a ḥarf." }
+        ]
+      }
+    },
+    {
+      "type": "concept",
+      "title": "How to spot an ism: four signs",
+      "body": "The classical grammarians gave a simple test. A word is an ism if it can take any one of these:",
+      "cards": [
+        { "kind": "ism", "label": "1. It starts with al-", "ar": "الْكِتَاب", "note": "al-kitāb, the book. Only an ism can take al- (the)." },
+        { "kind": "ism", "label": "2. It ends with a double vowel (tanwīn)", "ar": "كِتَابٌ", "note": "kitābun, a book. The doubled ending (un, an, in) only goes on an ism." },
+        { "kind": "ism", "label": "3. It comes after a word like fī, min, li", "ar": "فِي الْمَسْجِدِ", "note": "fil-masjidi, in the masjid. Words like these are always followed by an ism." },
+        { "kind": "ism", "label": "4. Its ending changes to -i (khafḍ, the -i ending)", "ar": "الْمَسْجِدِ", "note": "Notice the -i at the end of al-masjidi. That ending only happens to an ism." }
+      ],
+      "quote": {
+        "ar": "فالاسم يُعرَفُ: بالخَفضِ، والتنوينِ، ودخولِ الألف واللام، وحروفِ الخَفضِ",
+        "en": "The ism is known by khafḍ [an -i ending], tanwīn [an extra -n sound at the end, like -un or -in], taking alif-lām [al-, “the”], and the ḥurūf al-khafḍ [little words like bi- and min that bring the -i ending].",
+        "source": "ajurrumiyya"
+      },
+      "sources": ["ajurrumiyya"],
+      "reviewer": "Al-Ājurrūmiyya lists khafḍ first; we put it last because it's the hardest to see. Check: is it OK to explain khafḍ only as 'an -i ending' at this stage? (The full picture of case comes in lesson 3.)"
+    },
+    {
+      "type": "concept",
+      "title": "And the ḥarf?",
+      "body": "A ḥarf takes none of those signs. It can't take al-, it never gets a double vowel, and its ending never changes. Some are so short they're written joined to the next word, like **li** (for) and **wa** (and).",
+      "cards": [
+        { "kind": "harf", "label": "fī, in", "ar": "فِي", "note": "" },
+        { "kind": "harf", "label": "min, from", "ar": "مِنْ", "note": "" },
+        { "kind": "harf", "label": "ʿalā, on", "ar": "عَلَىٰ", "note": "" },
+        { "kind": "harf", "label": "li-, for / belongs to", "ar": "لِـ", "note": "Joined to the next word" }
+      ],
+      "quote": {
+        "ar": "والحرفُ ما لا يَصلُحُ معه دليلُ الاسم ولا دليل الفعل.",
+        "en": "The ḥarf is that which takes neither the signs of the ism nor the signs of the fiʿl.",
+        "source": "ajurrumiyya"
+      },
+      "sources": ["ajurrumiyya"]
+    },
+    {
+      "type": "words",
+      "title": "Now, Al-Fātiḥah 1:2",
+      "body": "Tap each word. Which signs can you find?",
+      "ayah": "1:2",
+      "words": [
+        { "ar": "ٱلْحَمْدُ", "gloss": "All praises and thanks", "kind": "ism", "why": "Starts with al- (sign 1). An ism." },
+        { "ar": "لِ", "gloss": "for / belongs to", "kind": "harf", "why": "Joined to the next word, and means nothing alone. A ḥarf." },
+        { "ar": "ٱللَّهِ", "gloss": "Allah", "kind": "ism", "why": "Comes right after li- (sign 3) and ends in -i (sign 4). An ism." },
+        { "ar": "رَبِّ", "gloss": "the Lord", "kind": "ism", "why": "Ends in -i (sign 4). An ism." },
+        { "ar": "ٱلْعَـٰلَمِينَ", "gloss": "of the universe", "kind": "ism", "why": "Starts with al- (sign 1). An ism." }
+      ],
+      "sources": ["qf-1-2", "corpus-1-2"],
+      "reviewer": "Display note: لِلَّهِ is one written word; we split it into لِ + ٱللَّهِ for teaching. Word glosses are quran.com's word-by-word. For ٱلْعَـٰلَمِينَ we use only sign 1 on purpose: its khafḍ is shown by a yāʾ, not a kasra, and that comes much later."
+    },
+    {
+      "type": "quiz",
+      "title": "Look again",
+      "quiz": {
+        "q": "How many fiʿl (action words) are in ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ?",
+        "options": [
+          { "t": "None", "ok": true, "fb": "Right. Four isms and one ḥarf, and no action word at all. Hold on to that." },
+          { "t": "One", "ok": false, "fb": "Look again: every word took a sign of the ism, except li-, which is a ḥarf." },
+          { "t": "Two", "ok": false, "fb": "Look again: every word took a sign of the ism, except li-, which is a ḥarf." }
+        ]
+      }
+    },
+    {
+      "type": "insight",
+      "title": "Why there's no verb",
+      "body": "Allah could have been praised with an action: **\"I praise\"**, something one person does at one moment. Instead the ayah opens with an ism: **al-ḥamdu**, *the* praise. It isn't describing someone praising. It states a fact: praise belongs to Allah.\n\nAl-ʿUkbarī (d. 616 AH) records that a few read it **al-ḥamda**, which assumes a hidden verb: *aḥmadu al-ḥamda*, \"I praise with praise\". He says the reading of the majority, **al-ḥamdu**, is better because it carries **generality in meaning**. He also explains that li-llāh implies the praise is **established** for Allah.",
+      "quote": {
+        "ar": "وَيُقْرَأُ (الْحَمْدَ) بِالنَّصْبِ، عَلَى أَنَّهُ مَصْدَرُ فِعْلٍ مَحْذُوفٍ؛ أَيْ أَحْمَدُ الْحَمْدَ؛ وَالرَّفْعُ أَجْوَدُ؛ لِأَنَّ فِيهِ عُمُومًا فِي الْمَعْنَى.",
+        "en": "It is also read al-ḥamda, as the verbal noun of an omitted verb, i.e. 'I praise with praise'. The rafʿ [the -u ending, al-ḥamdu] is better, because it carries generality in meaning.",
+        "source": "ukbari"
+      },
+      "sources": ["ukbari"],
+      "reviewer": "CHECK 1: the al-ḥamda (naṣb) reading is, as far as we know, a non-canonical (shādhdh) reading. Should a lesson-1 learner hear about it at all, or only 'Arabic could have said aḥmadu (I praise)'? CHECK 2: the English renderings of al-ʿUkbarī are model translations, not his words. CHECK 3: 'praise is established for Allah' comes from his note that the lām attaches to an omitted 'wājib' or 'thābit'. CHECK 4: 'no verb' means no written verb. Some grammarians assume an omitted verb (istaqarra) as what the lām attaches to; al-ʿUkbarī gives isms (wājib, thābit). Is 'no verb' fine for beginners?"
+    },
+    {
+      "type": "wrap",
+      "title": "You can now",
+      "body": "Name the three kinds of Arabic words, spot an ism by its signs, and see that Al-Fātiḥah 1:2 is built with no verb at all.\n\n**In your next prayer:** when you reach al-ḥamdu, listen for the -u at the end. Next lesson: what that ending means, and why it isn't al-ḥamda.",
+      "reviewer": "The 'next lesson' promise sets up lesson 2 or 3 on iʿrāb (rafʿ). Keep it only if that's the order we choose."
+    }
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, opening chapter 'Anwāʿ al-kalām'. Shamela book 11371, page 1. Public domain.",
+    "ukbari": "Abū al-Baqāʾ al-ʿUkbarī (d. 616 AH), at-Tibyān fī Iʿrāb al-Qurʾān, on Al-Fātiḥah 1:2. Shamela book 22928, page 6. Public domain.",
+    "qf-1-2": "Al-Fātiḥah 1:2, Uthmani (Hafs) text. Fetched via quran.ai (quran.com data). In the app: Quran Foundation Content API, shown unaltered.",
+    "corpus-1-2": "Word-by-word morphology of 1:2 (nouns, genitive case, the prefixed preposition lām). Fetched via quran.ai fetch_word_morphology."
+  }
+}

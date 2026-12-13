@@ -1,0 +1,362 @@
+{
+  "id": "lesson-02",
+  "version": "v2",
+  "title": "Fiʿl: the action word",
+  "hook": "The third kind of word, then the ayah where you speak to Allah",
+  "goal": "Spot a fiʿl by its signs (it comes with a time; it can take sa-, will), see that one fiʿl can carry 'we', then find the two fiʿls in Al-Fātiḥah 1:5",
+  "minutes": 5,
+  "status": "AI draft v2 (same format as Lesson 1 v2), not yet checked by the founder",
+  "reviewer": "Follows the Lesson screen rules [F, 2026-12-09], concept first. One new term only (fiʿl); ism and ḥarf come back through the sort and the challenge. Keeps Lesson 1's promise ('the action word is next'). CHECK: the curriculum map still lists iʿrāb as Lesson 2; v2 split the old Lesson 1 in two, so iʿrāb moves to Lesson 3 (the teaser at the end promises it).",
+  "stages": [
+    "Learn it",
+    "Find it in the ayah",
+    "Quick practice"
+  ],
+  "cards": [
+    {
+      "stage": 0,
+      "type": "tiles",
+      "title": "The third kind: the action word",
+      "calm": "No need to memorise these words. Just notice the pattern.",
+      "prompt": "Tap each one.",
+      "tiles": [
+        {
+          "role": "ism",
+          "name": "Ism",
+          "mean": "a naming word",
+          "ar": "كِتَاب",
+          "en": "kitāb, a book",
+          "note": ""
+        },
+        {
+          "role": "fiil",
+          "name": "Fiʿl",
+          "mean": "an action word",
+          "ar": "كَتَبَ",
+          "en": "kataba, he wrote",
+          "note": ""
+        }
+      ],
+      "takeaway": "An **ism** names. A **fiʿl** tells an action.",
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "reviewer": "kitāb and kataba share the letters k-t-b on purpose (a first taste of roots, without the word 'root').",
+      "voice": "Assalamu alaikum! Last time, we met the اِسْم, a naming word, and the حَرْف, a linking word. Today, the third and last kind: the فِعِل, an action word. Look at these two. كِتَاب, a book, names a thing. كَتَبَ means 'he wrote'. That's an action, so it's a فِعِل. Same letters, different kind of word. And don't worry: you don't need to memorise any of these words. Just notice the pattern. Tap each card to open it."
+    },
+    {
+      "stage": 0,
+      "type": "build",
+      "title": "Sign 1: a fiʿl comes with a time",
+      "from": {
+        "parts": [
+          {
+            "ar": "كَتَبَ",
+            "role": "fiil"
+          }
+        ],
+        "en": "kataba, he wrote (done)"
+      },
+      "button": "Make it happen now",
+      "to": {
+        "parts": [
+          {
+            "ar": "يَكْتُبُ",
+            "role": "fiil"
+          }
+        ],
+        "en": "yaktubu, he writes (now)"
+      },
+      "reveal": "Same action, new time. A naming word like *kitāb* has no time in it.",
+      "takeaway": "Has a time (done or now) → **fiʿl**.",
+      "sources": [
+        "qatr"
+      ],
+      "reviewer": "Qaṭr al-Nadā divides the fiʿl into māḍī, muḍāriʿ and amr. We show the first two as 'done' and 'now' without naming them (2-term rule); they get their names in the māḍī and muḍāriʿ lessons. 'Now' simplifies: the muḍāriʿ can also point to the future.",
+      "voice": "Here's the first sign of a فِعِل: it comes with a time. كَتَبَ means 'he wrote'. It's done, in the past. Now tap the button. يَكْتُبُ, 'he writes'. It's happening now. Same action, new time. A naming word like كِتَاب has no time inside it. Only a فِعِل does. Again, no need to memorise these words. Just notice what changed: the time."
+    },
+    {
+      "stage": 0,
+      "type": "build",
+      "title": "Sign 2: only a fiʿl can take sa- (will)",
+      "from": {
+        "parts": [
+          {
+            "ar": "يَكْتُبُ",
+            "role": "fiil"
+          }
+        ],
+        "en": "yaktubu, he writes"
+      },
+      "button": "Add sa- (will)",
+      "to": {
+        "parts": [
+          {
+            "ar": "سَيَكْتُبُ",
+            "role": "fiil"
+          }
+        ],
+        "en": "sayaktubu, he will write"
+      },
+      "reveal": "**sa-** means *will*. It never goes on a naming word.",
+      "takeaway": "Takes sa- (will) → **fiʿl**.",
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "reviewer": "Al-Ājurrūmiyya lists al-sīn among the signs of the fiʿl (with qad, sawfa and the tāʾ of the feminine). sa- itself is a ḥarf; it is shown joined to the verb, as it is written.",
+      "voice": "The second sign is a tiny sound at the front: سَ, which means 'will'. Take يَكْتُبُ, he writes. Add سَ, and it becomes سَيَكْتُبُ, he will write. سَ only ever goes on an action word. So when you see سَ meaning 'will', you know: it's a فِعِل."
+    },
+    {
+      "stage": 0,
+      "type": "quiz",
+      "title": "Quick check",
+      "q": "Which one is a fiʿl, an action word?",
+      "options": [
+        {
+          "t": "kitāb, a book",
+          "ar": "كِتَاب",
+          "ok": false,
+          "fb": "kitāb names a thing, and it takes al-. It's an ism."
+        },
+        {
+          "t": "yaktubu, he writes",
+          "ar": "يَكْتُبُ",
+          "ok": true,
+          "fb": "Yes. An action, happening now. It can even take sa-: sayaktubu."
+        },
+        {
+          "t": "fī, in",
+          "ar": "فِي",
+          "ok": false,
+          "fb": "fī only links words. It's a ḥarf."
+        }
+      ],
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "voice": "Quick check. Which one of these is the فِعِل, the action word? Look for an action with a time."
+    },
+    {
+      "stage": 1,
+      "type": "tap",
+      "title": "Now, the ayah where you speak to Allah",
+      "ayah": "1:5",
+      "role": "fiil",
+      "prompt": "Two words are actions. Tap both.",
+      "targets": [
+        1,
+        3
+      ],
+      "fb": {
+        "0": "iyyāka means *You*. No action there. Look again.",
+        "2": "wa-iyyāka: *and You*. No action there."
+      },
+      "reveal": "**naʿbudu**, *we worship*. **nastaʿīnu**, *we ask for help*.",
+      "takeaway": "Actions happening now → **fiʿls**.",
+      "label": "fiʿl · action word",
+      "sources": [
+        "qf-1-5",
+        "corpus-1-5"
+      ],
+      "reviewer": "The Corpus tags naʿbudu and nastaʿīnu as imperfect verbs (fiʿl muḍāriʿ), 1st person plural. iyyāka is a pronoun (an ism in Arabic grammar); we don't ask the learner to classify it here, since 'You' as a naming word needs the pronoun lesson.",
+      "voice": "Now for the best part. This is the ayah where you speak to Allah directly: إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ. Two words in it are actions. Can you find them both? Remember, Arabic reads from right to left."
+    },
+    {
+      "stage": 1,
+      "type": "split",
+      "title": "One word, a whole sentence",
+      "whole": "نَعْبُدُ",
+      "button": "Tap to split it",
+      "parts": [
+        {
+          "ar": "نَـ",
+          "label": "na- · we",
+          "role": "fiil"
+        },
+        {
+          "ar": "ـعْبُدُ",
+          "label": "worship",
+          "role": "fiil"
+        }
+      ],
+      "reveal": "The **na-** at the start tells you who: *we*. nastaʿīnu works the same way.",
+      "takeaway": "One **fiʿl** can tell you the action, the time and who.",
+      "sources": [
+        "corpus-1-5"
+      ],
+      "reviewer": "Grammatically the nūn is the ḥarf al-muḍāraʿa and the doer is the hidden pronoun naḥnu (mustatir). The learner text says only that na- 'tells you who', which is true, and does not call the nūn the doer (that comes with the fāʿil lesson). The split is visual only; both halves belong to one fiʿl.",
+      "voice": "Look closely at نَعْبُدُ. In English, that's two words: 'we worship'. In Arabic, it's one. The نَ at the start tells you who is doing it: we. نَسْتَعِينُ works the same way: we ask for help. So one فِعِل can carry a whole sentence: the action, the time, and who."
+    },
+    {
+      "stage": 1,
+      "type": "compare",
+      "title": "Why \"we\", and not \"I\"?",
+      "first": {
+        "label": "Not the Quran's wording",
+        "ar": "إِيَّاكَ أَعْبُدُ",
+        "en": "It is You I worship",
+        "note": "Just me."
+      },
+      "button": "Now see the Quran's wording",
+      "second": {
+        "label": "The Quran's wording",
+        "ar": "إِيَّاكَ نَعْبُدُ",
+        "en": "It is You we worship",
+        "note": "Me, and every believer with me."
+      },
+      "takeaway": "In prayer, you speak for yourself **and** for the believers with you.",
+      "quote": {
+        "ar": "فَأَخْبَرَ عَنْ نَفْسِهِ وَعَنْ إِخْوَانِهِ الْمُؤْمِنِينَ",
+        "en": "So he speaks for himself and for his believing brothers [and sisters].",
+        "source": "ibnkathir"
+      },
+      "sources": [
+        "ibnkathir"
+      ],
+      "reviewer": "إِيَّاكَ أَعْبُدُ is our own contrast, labelled as not the Quran's wording. Ibn Kathīr gives this as an answer he records ('wa-qad ujība'), alongside a second view that 'we' is more humble than 'I' (alṭaf fī al-tawāḍuʿ); the voice mentions both. CHECK the harakāt on the quote (Ibn Kathīr's text via quran.ai is unvowelled).",
+      "voice": "Here's something beautiful. Allah taught us to say نَعْبُدُ, 'we worship', not أَعْبُدُ, 'I worship'. Why? The scholar ابْنُ كَثِير records the answer: the one praying speaks for himself and for his believing brothers and sisters. Some scholars add that 'we' is also more humble than 'I'."
+    },
+    {
+      "stage": 2,
+      "type": "sort",
+      "title": "Sort the words",
+      "prompt": "Ism, fiʿl or ḥarf?",
+      "buckets": [
+        [
+          "ism",
+          "Ism · naming"
+        ],
+        [
+          "fiil",
+          "Fiʿl · action"
+        ],
+        [
+          "harf",
+          "Ḥarf · linking"
+        ]
+      ],
+      "items": [
+        {
+          "ar": "نَعْبُدُ",
+          "gloss": "we worship",
+          "ans": "fiil",
+          "fb": "An action, happening now."
+        },
+        {
+          "ar": "ٱلْحَمْدُ",
+          "gloss": "the praise",
+          "ans": "ism",
+          "fb": "It takes al-."
+        },
+        {
+          "ar": "سَيَكْتُبُ",
+          "gloss": "he will write",
+          "ans": "fiil",
+          "fb": "It takes sa- (will)."
+        },
+        {
+          "ar": "وَ",
+          "gloss": "and",
+          "ans": "harf",
+          "fb": "It only links words."
+        },
+        {
+          "ar": "كِتَاب",
+          "gloss": "a book",
+          "ans": "ism",
+          "fb": "It names a thing, and can take al-."
+        },
+        {
+          "ar": "نَسْتَعِينُ",
+          "gloss": "we ask for help",
+          "ans": "fiil",
+          "fb": "An action, with na- (we) at the start."
+        }
+      ],
+      "sources": [
+        "ajurrumiyya",
+        "corpus-1-2",
+        "corpus-1-5"
+      ],
+      "voice": "Time to practise all three. I'll show you one word at a time. Is it a naming word, an اِسْم? An action word, a فِعِل? Or a linking word, a حَرْف?"
+    },
+    {
+      "stage": 2,
+      "type": "challenge",
+      "title": "Quick challenge",
+      "qs": [
+        {
+          "q": "In نَعْبُدُ, what does the na- tell you?",
+          "options": [
+            {
+              "t": "Who: we",
+              "ok": true,
+              "fb": "Exactly. na- means we: we worship."
+            },
+            {
+              "t": "The time: the past",
+              "ok": false,
+              "fb": "Not the time. na- tells you who: we."
+            }
+          ]
+        },
+        {
+          "q": "Which word can take sa- (will)?",
+          "options": [
+            {
+              "t": "kitāb, a book",
+              "ar": "كِتَاب",
+              "ok": false,
+              "fb": "kitāb is an ism. sa- only goes on a fiʿl."
+            },
+            {
+              "t": "yaktubu, he writes",
+              "ar": "يَكْتُبُ",
+              "ok": true,
+              "fb": "Yes. sayaktubu, he will write."
+            }
+          ]
+        },
+        {
+          "q": "A word starts with al-. What kind of word is it?",
+          "options": [
+            {
+              "t": "Ism",
+              "role": "ism",
+              "ok": true,
+              "fb": "Right. al- only goes on an ism, never on a fiʿl."
+            },
+            {
+              "t": "Fiʿl",
+              "role": "fiil",
+              "ok": false,
+              "fb": "A fiʿl never takes al-. It's an ism."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "ajurrumiyya"
+      ],
+      "voice": "Last step: three quick questions. Take your time. There's no rush."
+    },
+    {
+      "stage": 2,
+      "type": "done",
+      "title": "Lesson complete!",
+      "body": "You know all three now: **ism**, **fiʿl**, **ḥarf**.",
+      "prayer": "Say **iyyāka naʿbudu** for every believer with you.",
+      "next": "Why do word endings change? That's next.",
+      "reviewer": "CHECK the curriculum order: the teaser promises iʿrāb next (it was Lesson 2 in the map).",
+      "voice": "Well done! You now know all three kinds of words: the اِسْم, the فِعِل and the حَرْف. Every word in the Quran is one of these three. Next time you pray and say إِيَّاكَ نَعْبُدُ, remember: you're not alone. You're speaking for yourself and for every believer with you. See you in the next lesson!"
+    }
+  ],
+  "sources": {
+    "ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām': the three kinds of word, and the signs of the fiʿl (qad, al-sīn, sawfa, the tāʾ of the feminine). Shamela book 11371, page 1. Public domain.",
+    "qatr": "Ibn Hishām (d. 761 AH), Sharḥ Qaṭr al-Nadā, 'Aqsām al-fiʿl wa-ʿalāmātuh': the fiʿl is past (māḍī), present (muḍāriʿ) or command (amr). Shamela book 6970, page 14. Public domain.",
+    "ibnkathir": "Ibn Kathīr (d. 774 AH), Tafsīr al-Qurʾān al-ʿAẓīm, on Al-Fātiḥah 1:5 (on the nūn of naʿbudu). Via quran.com. Public domain.",
+    "qf-1-5": "Al-Fātiḥah 1:5, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered.",
+    "corpus-1-2": "Word-by-word grammar of 1:2. From the Quranic Arabic Corpus data, via quran.ai.",
+    "corpus-1-5": "Word-by-word grammar of 1:5 (naʿbudu and nastaʿīnu: present-tense verbs, 1st person plural; wa: a joining word). From the Quranic Arabic Corpus data, via quran.ai."
+  }
+}

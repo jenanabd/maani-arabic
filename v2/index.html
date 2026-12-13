@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maani · Lessons 1–2 v2</title>
+<meta name="claude:search" content="Two short interactive Quranic Arabic lessons. Lesson 1 teaches naming words (ism) and linking words (harf) and finds them in Al-Fatihah 1:2; Lesson 2 teaches action words (fil) and finds them in Al-Fatihah 1:5. The learner opens word cards, adds al- and fi to words to see what changes, taps words in the ayah, splits a word apart, answers quick questions, sorts words, and finishes with a mini-challenge and a small celebration. Looks like a light mobile learning app with orange and blue highlights, in three stages shown in the progress bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Scheherazade+New:wght@400;700&display=swap">
+<style>
+/* VOICE light and warm: a quick, friendly five minutes, never a lecture
+   IDEA a learning app card: one idea, one thing to tap, one takeaway
+   PICTURE the ayah itself, its words as tappable tiles that light up by role
+   COLOUR Maani orange (brand, buttons, ism) + one blue (ḥarf only); fiʿl in plain ink, no third colour, on #f6f5fb / #121013
+   TYPE Lexend (draws ḥ ā ʿ itself) + Scheherazade New for Arabic
+   LAYOUT no scrolling on a phone: title, picture, prompt, takeaway, sticky buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5fb,#121013);--panel:light-dark(#ffffff,#1c191d);--ink:light-dark(#0f0d13,#f4f1f6);--mute:light-dark(#5e5866,#a9a2ac);
+--line:light-dark(#e4e1ec,#2c282e);--desk:light-dark(#eceaf3,#0b0a0c);
+--acc:light-dark(#e86b43,#f37c4a);--onacc:light-dark(#1a0f0a,#16110f);--gtext:light-dark(#b94a26,#f6905f);
+--ism:light-dark(#b94a26,#f6905f);--ismb:light-dark(#e86b43,#f37c4a);--ism2:light-dark(#fdeee8,#2b1b15);
+--harf:light-dark(#2456c7,#93b4ff);--harfb:light-dark(#3b6fe0,#6f97ff);--harf2:light-dark(#e8eefc,#16203a);
+--fiil:light-dark(#1f1b26,#f4f1f6);--fiilb:light-dark(#5e5866,#a9a2ac);--fiil2:light-dark(#efedf3,#26222a);
+--glow:light-dark(rgba(232,107,67,.07),rgba(243,124,74,.12))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,"Noto Sans",system-ui,sans-serif;overflow:hidden}
+.ar{font-family:"Scheherazade New","Noto Naskh Arabic",serif;font-size:1.25em;line-height:1.5}
+b,strong{font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{position:relative;height:100svh;display:flex;flex-direction:column;background:radial-gradient(120% 55% at 50% -10%,var(--glow),transparent 70%),var(--bg)}
+.top{padding:calc(10px + env(safe-area-inset-top)) 18px 6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+.brand{font-weight:600;color:var(--gtext);overflow:hidden;text-overflow:ellipsis;background:none;border:0;padding:0;min-height:36px;font-size:14px;text-align:start}
+.lsn{display:block;width:100%;text-align:start;border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 14px;margin:8px 0;color:var(--ink);font-size:15px}.lsn.cur{border-color:var(--acc)}.lsn small{display:block;color:var(--mute);font-size:13px}.count{color:var(--mute)}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 4px}
+.bar i{height:7px;border-radius:7px;background:var(--line);overflow:hidden;display:block}
+.bar i b{display:block;height:100%;width:0;background:var(--acc);transition:width .35s}
+.stage{font-size:13px;color:var(--mute)}.stage b{color:var(--ink);font-weight:500}
+.screen{flex:1;overflow-y:auto;padding:6px 20px 14px}
+.inner{max-width:560px;margin:0 auto}
+h2{font-size:22px;line-height:1.2;font-weight:600;margin:4px 0 8px;text-wrap:balance}
+p{margin:0 0 10px}
+.aw{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 2px}
+.w{font-family:"Scheherazade New",serif;font-size:31px;line-height:1.35;min-height:58px;padding:2px 12px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);display:inline-flex;flex-direction:column;align-items:center}
+.w .wg{font-family:Lexend,system-ui,sans-serif;font-size:13px;line-height:1.2;color:var(--mute);font-weight:500;white-space:nowrap}.w.r-ism .wg,.w.r-fiil .wg{color:inherit}
+.r-ism{color:var(--ism);border-color:var(--ismb);background:var(--ism2)}
+.r-harf{color:var(--harf);border-color:var(--harfb);background:var(--harf2)}
+.r-fiil{color:var(--fiil);border-color:var(--fiilb);background:var(--fiil2)}
+.tr{font-size:14px;color:var(--mute);text-align:center;margin:4px 0 12px}.ref{display:block;font-size:12px;opacity:.8}
+.prompt{font-weight:500;text-align:center}
+.calm{font-size:14px;line-height:1.4;color:var(--mute);text-align:center;margin:-2px 0 8px;text-wrap:balance}
+.hint{font-size:15px;color:var(--mute);text-align:center}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:6px}
+.chip.r-ism,.chip.r-harf,.chip.r-fiil{border:1px solid}
+.key{border-radius:16px;padding:8px 14px;background:var(--panel);border:2px solid var(--acc);margin:8px 0}
+.key span{display:block;font-size:12px;font-weight:600;color:var(--gtext);letter-spacing:.02em}
+.key p{margin:1px 0 0;font-size:16px;font-weight:500;line-height:1.4}
+.t-ism{color:var(--ism)}.t-harf{color:var(--harf)}.t-fiil{color:var(--fiil);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--fiilb)}
+.big{text-align:center;margin:4px 0 10px}
+.whole{display:inline-block;font-family:"Scheherazade New",serif;font-size:54px;line-height:1.5;padding:4px 26px;border-radius:18px;border:1.5px solid var(--line);background:var(--panel)}
+.parts{display:flex;justify-content:center;gap:14px;direction:rtl}
+.part{text-align:center}.part .whole{font-size:46px;padding:2px 20px}
+.part small{display:block;font-size:14px;font-weight:600;margin-top:4px}
+.act{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 20px;border-radius:99px;border:1.5px solid var(--acc);background:var(--panel);color:var(--gtext);font-weight:600}
+.q{font-weight:500;margin:4px 0 8px}
+.qar{font-family:"Scheherazade New",serif;font-size:44px;text-align:center;line-height:1.5;margin:0 0 6px}
+.opts{display:grid;gap:8px;margin:6px 0}
+.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:1fr 1fr 1fr}.opts.three .opt{flex-direction:column;gap:0;padding:6px 4px;line-height:1.25}.opts.three .opt small{font-size:13px;font-weight:500;opacity:.85}.opts.three .opt.ok::after,.opts.three .opt.no::after{position:absolute;top:4px;right:8px}.opts.three .opt{position:relative}
+.opt{text-align:start;border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:8px 14px;min-height:52px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.opt .ar{font-size:26px}
+.opt.r-ism,.opt.r-harf,.opt.r-fiil,.opt.ctr{justify-content:center;font-weight:600}
+.opt.ok{border-color:var(--acc);background:var(--ism2)}.opt.ok::after{content:"✓";font-weight:600;color:var(--gtext)}
+.opt.no{border-style:dashed;opacity:.75}.opt.no::after{content:"✗";color:var(--mute)}
+.fb{font-size:15px;border-radius:12px;padding:8px 12px;background:var(--panel);margin:6px 0}
+.fb.good{border-inline-start:0;background:var(--ism2)}
+.cmp{border-radius:16px;border:1.5px solid var(--line);background:var(--panel);padding:4px 14px 6px;text-align:center;margin:0 0 6px}
+.cmp small{display:block;font-size:13px;color:var(--mute)}
+.cmp .ar{display:block;font-size:32px;line-height:1.45}
+.cmp .en{font-weight:500}.cmp .nt{font-size:14px;color:var(--mute)}
+.cmp.q2{border-color:var(--ismb)}.cmp.q2 .ar{color:var(--ism)}
+.sortw{text-align:center;margin:4px 0}.sortw .whole{font-size:50px}.sortw small{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.dots{display:flex;justify-content:center;gap:6px;margin:6px 0}.dots i{width:9px;height:9px;border-radius:9px;background:var(--line)}.dots i.y{background:var(--acc)}.dots i.n{background:var(--mute)}
+.src{margin-top:8px;font-size:14px;color:var(--mute)}
+.src summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:500;color:var(--gtext)}
+.src ul{margin:0 0 6px;padding-inline-start:18px}.src .ar{display:block;direction:rtl;color:var(--ink);font-size:20px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.tile{border-radius:16px;padding:8px;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center}
+.tile b{font-size:19px}.tile .ar{font-size:36px;line-height:1.7;color:inherit}
+.tile small{display:block;font-size:14px;color:var(--ink);line-height:1.35}.tile .m{font-weight:600;color:inherit}.tile .nt{color:var(--mute);font-size:13px}
+.phr{display:inline-block;font-family:"Scheherazade New",serif;font-size:44px;line-height:1.5;padding:2px 22px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel)}
+.ben{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+.faded{opacity:.55}.faded .phr{font-size:30px}.faded .big{margin:0}
+.arrow{text-align:center;color:var(--mute);font-size:18px;line-height:1;margin:-2px 0 4px}
+.done{text-align:center;padding-top:8px}
+.medal{position:relative;width:72px;height:72px;margin:4px auto 6px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:34px;font-weight:600}
+.rt{display:flex;align-items:center;gap:6px;flex:none}
+.srcbtn{background:none;border:0;color:var(--gtext);font-size:13px;font-weight:600;min-height:36px;padding:0 8px;text-decoration:underline}.srcbtn[hidden]{display:none}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:5}.sheet[hidden]{display:none}
+.sh{background:var(--panel);width:100%;max-height:80%;overflow:auto;border-radius:18px 18px 0 0;padding:10px 18px 20px;font-size:14px;color:var(--mute)}
+.shh{display:flex;justify-content:space-between;align-items:center;color:var(--ink)}.sh ul{padding-inline-start:18px;margin:6px 0}.sh .qt .ar{display:block;direction:rtl;color:var(--ink);font-size:20px}
+.medal i{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:var(--acc);opacity:0;animation:burst .9s ease-out forwards}
+.medal i:nth-child(even){background:var(--harfb)}
+@keyframes burst{0%{transform:rotate(var(--a)) translateY(0) scale(.6);opacity:1}100%{transform:rotate(var(--a)) translateY(calc(-1*var(--d))) scale(1);opacity:0}}
+.score{font-weight:600;color:var(--gtext)}
+.ask{font-weight:600;margin:8px 0 4px;font-size:15px}
+.link{background:none;border:0;color:var(--gtext);font-weight:600;min-height:44px;text-decoration:underline}
+.nav{display:flex;gap:10px;padding:10px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.nav button{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.nav .go{flex:2;background:var(--acc);color:var(--onacc);border-color:var(--acc);font-size:18px}
+.nav button:disabled{opacity:.4;cursor:default}.nav[hidden],.nav button[hidden]{display:none}
+.mute{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;font-weight:500}.mute[hidden]{display:none}.mute svg{width:20px;height:20px;color:var(--gtext)}.mute[aria-pressed=true] svg{color:var(--mute)}.mute.wait{border-color:var(--acc);animation:ring 1.6s ease-in-out infinite}@keyframes ring{50%{box-shadow:0 0 0 5px var(--glow)}}@media(prefers-reduced-motion:reduce){.mute.wait{animation:none}}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.part.pop:first-child{animation:slideR .45s ease-out}.part.pop:last-child{animation:slideL .45s ease-out}
+@keyframes slideR{from{opacity:.3;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:.3;transform:translateX(30px)}to{opacity:1;transform:none}}
+@media(min-width:760px){
+  body{background:var(--desk)}
+  .app{width:min(720px,calc(100vw - 48px));height:min(880px,calc(100svh - 48px));margin:24px auto;border-radius:24px;border:1px solid var(--line);overflow:hidden}
+  .top{padding:18px 32px 8px}.screen{padding:12px 40px 20px}.nav{padding:14px 32px 18px}
+  h2{font-size:28px}.w{font-size:36px}
+  .nav button{flex:0 0 150px}.nav .go{flex:0 0 220px;margin-inline-start:auto}
+}
+@media(prefers-reduced-motion:reduce){.pop,.part.pop:first-child,.part.pop:last-child{animation:none}.medal i{display:none}.bar i b{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="row"><button class="brand" id="brand" aria-haspopup="dialog">Maani</button><span class="rt"><button class="srcbtn" id="srcbtn" hidden>Sources</button><span class="count" id="count"></span><button class="mute" id="mute" hidden></button></span></div>
+    <div class="bar" aria-hidden="true"><i><b id="s0"></b></i><i><b id="s1"></b></i><i><b id="s2"></b></i></div>
+    <div class="stage" id="stage"></div>
+  </div>
+  <div class="screen" id="screen" aria-live="polite"><div class="inner" id="inner"><h2>Loading…</h2></div></div>
+  <div class="nav" id="nav"><button id="back">Back</button><button id="next" class="go">Continue</button></div>
+  <div class="sheet" id="sheet" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="shh"><b id="shT">Where this comes from</b><button class="link" id="shx">Close</button></div><div id="shb"></div></div></div>
+</div>
+<script>
+{
+const DATA={"ayahs": {"1:2": {"ar": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ", "name": "Al-Fātiḥah", "en": "[All] praise is [due] to Allāh, Lord of the worlds", "wbw": ["the praise", "for Allah", "Lord", "the worlds"]}, "1:5": {"ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "name": "Al-Fātiḥah", "en": "It is You we worship and You we ask for help.", "wbw": ["You", "we worship", "and You", "we ask for help"]}}, "lessons": [{"id": "lesson-01", "version": "v2", "title": "Ism and ḥarf: naming words and linking words", "hook": "Two kinds of words, then the ayah you say 17 times a day", "goal": "Spot an ism by its signs (al-, the -i ending after a ḥarf) and a ḥarf as a linking word, then find them in Al-Fātiḥah 1:2", "minutes": 5, "stages": ["Learn it", "Find it in the ayah", "Quick practice"], "cards": [{"stage": 0, "type": "tiles", "title": "Two kinds of words to start", "prompt": "Tap each one.", "tiles": [{"role": "ism", "name": "Ism", "mean": "a naming word", "ar": "كِتَاب", "en": "kitāb, a book", "note": ""}, {"role": "harf", "name": "Ḥarf", "mean": "a linking word", "ar": "فِي", "en": "fī, in", "note": ""}], "takeaway": "An **ism** names. A **ḥarf** links.", "sources": ["ajurrumiyya"]}, {"stage": 0, "type": "build", "title": "Sign 1: only an ism can take al-", "from": {"parts": [{"ar": "كِتَاب", "role": "ism"}], "en": "kitāb, a book"}, "button": "Add al- (the)", "to": {"parts": [{"ar": "ٱلْكِتَاب", "role": "ism"}], "en": "al-kitāb, the book"}, "reveal": "**al-** means *the*. It never goes on a linking word.", "takeaway": "Starts with al- → **ism**.", "sources": ["ajurrumiyya"]}, {"stage": 0, "type": "build", "title": "Sign 2: after a ḥarf, an ism ends in -i", "from": {"parts": [{"ar": "ٱلْمَسْجِدُ", "role": "ism"}], "en": "al-masjidu, the masjid"}, "button": "Put فِي (in) in front", "to": {"parts": [{"ar": "فِي", "role": "harf"}, {"ar": "ٱلْمَسْجِدِ", "role": "ism"}], "en": "fil-masjidi, in the masjid"}, "reveal": "The end changed: -u became **-i**. fī didn't change.", "takeaway": "After a **ḥarf**, an **ism** ends in **-i**.", "sources": ["ajurrumiyya"]}, {"stage": 0, "type": "quiz", "title": "Quick check", "q": "Which word could take al-?", "options": [{"t": "fī, in", "ar": "فِي", "ok": false, "fb": "fī is a linking word, a ḥarf. A ḥarf never takes al-."}, {"t": "masjid", "ar": "مَسْجِد", "ok": true, "fb": "Yes. masjid is a naming word, an ism: al-masjid, the masjid."}, {"t": "min, from", "ar": "مِنْ", "ok": false, "fb": "min is a linking word, a ḥarf. A ḥarf never takes al-."}], "sources": ["ajurrumiyya"]}, {"stage": 1, "type": "tap", "title": "Now, the ayah you say 17 times a day", "ayah": "1:2", "prompt": "Two words start with al-. Tap both.", "targets": [0, 3], "fb": {"1": "Good eye: Allāh is an ism too. But here li- sits in front of it. Next card!", "2": "No al- on this one. Look at the others."}, "reveal": "**al-ḥamdu**, *the* praise. **al-ʿālamīn**, *the* worlds.", "takeaway": "Both start with al- → **isms**.", "label": "ism · naming word", "sources": ["qf-1-2", "corpus-1-2"]}, {"stage": 1, "type": "split", "title": "لِلَّهِ is really two words", "whole": "لِلَّهِ", "button": "Tap to split it", "parts": [{"ar": "لِـ", "label": "li- · for", "role": "harf"}, {"ar": "ٱللَّهِ", "label": "Allāh", "role": "ism"}], "reveal": "**li-**, for, is a ḥarf. Hear the end: lillāh**i**, like fil-masjid**i**.", "takeaway": "**Ḥarf**, then **ism** ending in -i.", "sources": ["ajurrumiyya", "corpus-1-2"]}, {"stage": 1, "type": "compare", "title": "Why not just say \"I praise\"?", "first": {"label": "An action word (not the Quran's wording)", "ar": "أَحْمَدُ ٱللَّهَ", "en": "I praise Allah", "note": "One person, one moment."}, "button": "Now see the Quran's wording", "second": {"label": "The Quran's wording", "ar": "ٱلْحَمْدُ لِلَّهِ", "en": "The praise is for Allah", "note": "A fact, true always."}, "takeaway": "Starting with an **ism** makes it a fact: all praise, always.", "quote": {"ar": "وَالرَّفْعُ أَجْوَدُ؛ لِأَنَّ فِيهِ عُمُومًا فِي الْمَعْنَى", "en": "The -u ending [al-ḥamdu] is better, because it carries generality in meaning.", "source": "ukbari"}, "sources": ["ukbari"]}, {"stage": 2, "type": "sort", "title": "Sort the words", "prompt": "Naming word or linking word?", "items": [{"ar": "ٱلْحَمْدُ", "gloss": "the praise", "ans": "ism", "fb": "It takes al-."}, {"ar": "لِـ", "gloss": "for", "ans": "harf", "fb": "It only links words."}, {"ar": "رَبِّ", "gloss": "Lord", "ans": "ism", "fb": "Its ending changed to -i."}, {"ar": "وَ", "gloss": "and (from 1:5)", "ans": "harf", "fb": "'And' only links words."}, {"ar": "ٱلْعَـٰلَمِينَ", "gloss": "the worlds", "ans": "ism", "fb": "It takes al-."}, {"ar": "بِـ", "gloss": "with (from بِسْمِ ٱللَّهِ)", "ans": "harf", "fb": "Like li-, it only links."}], "sources": ["corpus-1-2", "corpus-1-5", "ajurrumiyya"]}, {"stage": 2, "type": "challenge", "title": "Quick challenge", "qs": [{"q": "How can you tell ٱلْعَـٰلَمِينَ is an ism?", "options": [{"t": "It's a long word", "ok": false, "fb": "Length doesn't tell you. Look at the start: al-."}, {"t": "It starts with al-", "ok": true, "fb": "Exactly. Only an ism takes al-."}, {"t": "It ends in -n", "ok": false, "fb": "Not that. Look at the start: al-."}]}, {"q": "In لِلَّهِ, which part is the ḥarf?", "options": [{"t": "Allāh", "ar": "ٱللَّهِ", "ok": false, "fb": "Allāh is a naming word, an ism. The linking part is li-."}, {"t": "li-, for", "ar": "لِـ", "ok": true, "fb": "Yes. li- only links."}]}, {"q": "A word's ending changed to -i after li-. What kind of word is it?", "options": [{"t": "Ism", "role": "ism", "ok": true, "fb": "Right. Only an ism's ending changes like that."}, {"t": "Ḥarf", "role": "harf", "ok": false, "fb": "A ḥarf's ending never changes. It's an ism."}]}], "sources": ["ajurrumiyya"]}, {"stage": 2, "type": "done", "title": "Lesson complete!", "body": "You can now spot an **ism** and a **ḥarf**.", "prayer": "Say **al-ḥamdu lillāh** knowing: all praise belongs to Allah, always.", "next": "This ayah has no **action word**. That's the third kind of word, and it's next."}], "sources": {"ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām' (signs of the ism, the ḥurūf al-khafḍ including fī, min, al-bāʾ and al-lām, and the ḥarf as a word that takes none of the ism's or fiʿl's signs). Shamela book 11371, page 1. Public domain.", "ukbari": "Abū al-Baqāʾ al-ʿUkbarī (d. 616 AH), at-Tibyān fī Iʿrāb al-Qurʾān, on Al-Fātiḥah 1:2. Shamela book 22928, page 6. Public domain.", "qf-1-2": "Al-Fātiḥah 1:2, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered, except that the closing dash is left off (the sentence carries on into the next ayah).", "corpus-1-2": "Word-by-word grammar of 1:2 (nouns, the -i ending, the prefixed li-). From the Quranic Arabic Corpus data, via quran.ai.", "corpus-1-5": "Word-by-word grammar of 1:5 (wa: a joining word). From the Quranic Arabic Corpus data, via quran.ai."}, "num": 1, "key": "l1"}, {"id": "lesson-02", "version": "v2", "title": "Fiʿl: the action word", "hook": "The third kind of word, then the ayah where you speak to Allah", "goal": "Spot a fiʿl by its signs (it comes with a time; it can take sa-, will), see that one fiʿl can carry 'we', then find the two fiʿls in Al-Fātiḥah 1:5", "minutes": 5, "stages": ["Learn it", "Find it in the ayah", "Quick practice"], "cards": [{"stage": 0, "type": "tiles", "title": "The third kind: the action word", "calm": "No need to memorise these words. Just notice the pattern.", "prompt": "Tap each one.", "tiles": [{"role": "ism", "name": "Ism", "mean": "a naming word", "ar": "كِتَاب", "en": "kitāb, a book", "note": ""}, {"role": "fiil", "name": "Fiʿl", "mean": "an action word", "ar": "كَتَبَ", "en": "kataba, he wrote", "note": ""}], "takeaway": "An **ism** names. A **fiʿl** tells an action.", "sources": ["ajurrumiyya"]}, {"stage": 0, "type": "build", "title": "Sign 1: a fiʿl comes with a time", "from": {"parts": [{"ar": "كَتَبَ", "role": "fiil"}], "en": "kataba, he wrote (done)"}, "button": "Make it happen now", "to": {"parts": [{"ar": "يَكْتُبُ", "role": "fiil"}], "en": "yaktubu, he writes (now)"}, "reveal": "Same action, new time. A naming word like *kitāb* has no time in it.", "takeaway": "Has a time (done or now) → **fiʿl**.", "sources": ["qatr"]}, {"stage": 0, "type": "build", "title": "Sign 2: only a fiʿl can take sa- (will)", "from": {"parts": [{"ar": "يَكْتُبُ", "role": "fiil"}], "en": "yaktubu, he writes"}, "button": "Add sa- (will)", "to": {"parts": [{"ar": "سَيَكْتُبُ", "role": "fiil"}], "en": "sayaktubu, he will write"}, "reveal": "**sa-** means *will*. It never goes on a naming word.", "takeaway": "Takes sa- (will) → **fiʿl**.", "sources": ["ajurrumiyya"]}, {"stage": 0, "type": "quiz", "title": "Quick check", "q": "Which one is a fiʿl, an action word?", "options": [{"t": "kitāb, a book", "ar": "كِتَاب", "ok": false, "fb": "kitāb names a thing, and it takes al-. It's an ism."}, {"t": "yaktubu, he writes", "ar": "يَكْتُبُ", "ok": true, "fb": "Yes. An action, happening now. It can even take sa-: sayaktubu."}, {"t": "fī, in", "ar": "فِي", "ok": false, "fb": "fī only links words. It's a ḥarf."}], "sources": ["ajurrumiyya"]}, {"stage": 1, "type": "tap", "title": "Now, the ayah where you speak to Allah", "ayah": "1:5", "role": "fiil", "prompt": "Two words are actions. Tap both.", "targets": [1, 3], "fb": {"0": "iyyāka means *You*. No action there. Look again.", "2": "wa-iyyāka: *and You*. No action there."}, "reveal": "**naʿbudu**, *we worship*. **nastaʿīnu**, *we ask for help*.", "takeaway": "Actions happening now → **fiʿls**.", "label": "fiʿl · action word", "sources": ["qf-1-5", "corpus-1-5"]}, {"stage": 1, "type": "split", "title": "One word, a whole sentence", "whole": "نَعْبُدُ", "button": "Tap to split it", "parts": [{"ar": "نَـ", "label": "na- · we", "role": "fiil"}, {"ar": "ـعْبُدُ", "label": "worship", "role": "fiil"}], "reveal": "The **na-** at the start tells you who: *we*. nastaʿīnu works the same way.", "takeaway": "One **fiʿl** can tell you the action, the time and who.", "sources": ["corpus-1-5"]}, {"stage": 1, "type": "compare", "title": "Why \"we\", and not \"I\"?", "first": {"label": "Not the Quran's wording", "ar": "إِيَّاكَ أَعْبُدُ", "en": "It is You I worship", "note": "Just me."}, "button": "Now see the Quran's wording", "second": {"label": "The Quran's wording", "ar": "إِيَّاكَ نَعْبُدُ", "en": "It is You we worship", "note": "Me, and every believer with me."}, "takeaway": "In prayer, you speak for yourself **and** for the believers with you.", "quote": {"ar": "فَأَخْبَرَ عَنْ نَفْسِهِ وَعَنْ إِخْوَانِهِ الْمُؤْمِنِينَ", "en": "So he speaks for himself and for his believing brothers [and sisters].", "source": "ibnkathir"}, "sources": ["ibnkathir"]}, {"stage": 2, "type": "sort", "title": "Sort the words", "prompt": "Ism, fiʿl or ḥarf?", "buckets": [["ism", "Ism · naming"], ["fiil", "Fiʿl · action"], ["harf", "Ḥarf · linking"]], "items": [{"ar": "نَعْبُدُ", "gloss": "we worship", "ans": "fiil", "fb": "An action, happening now."}, {"ar": "ٱلْحَمْدُ", "gloss": "the praise", "ans": "ism", "fb": "It takes al-."}, {"ar": "سَيَكْتُبُ", "gloss": "he will write", "ans": "fiil", "fb": "It takes sa- (will)."}, {"ar": "وَ", "gloss": "and", "ans": "harf", "fb": "It only links words."}, {"ar": "كِتَاب", "gloss": "a book", "ans": "ism", "fb": "It names a thing, and can take al-."}, {"ar": "نَسْتَعِينُ", "gloss": "we ask for help", "ans": "fiil", "fb": "An action, with na- (we) at the start."}], "sources": ["ajurrumiyya", "corpus-1-2", "corpus-1-5"]}, {"stage": 2, "type": "challenge", "title": "Quick challenge", "qs": [{"q": "In نَعْبُدُ, what does the na- tell you?", "options": [{"t": "Who: we", "ok": true, "fb": "Exactly. na- means we: we worship."}, {"t": "The time: the past", "ok": false, "fb": "Not the time. na- tells you who: we."}]}, {"q": "Which word can take sa- (will)?", "options": [{"t": "kitāb, a book", "ar": "كِتَاب", "ok": false, "fb": "kitāb is an ism. sa- only goes on a fiʿl."}, {"t": "yaktubu, he writes", "ar": "يَكْتُبُ", "ok": true, "fb": "Yes. sayaktubu, he will write."}]}, {"q": "A word starts with al-. What kind of word is it?", "options": [{"t": "Ism", "role": "ism", "ok": true, "fb": "Right. al- only goes on an ism, never on a fiʿl."}, {"t": "Fiʿl", "role": "fiil", "ok": false, "fb": "A fiʿl never takes al-. It's an ism."}]}], "sources": ["ajurrumiyya"]}, {"stage": 2, "type": "done", "title": "Lesson complete!", "body": "You know all three now: **ism**, **fiʿl**, **ḥarf**.", "prayer": "Say **iyyāka naʿbudu** for every believer with you.", "next": "Why do word endings change? That's next."}], "sources": {"ajurrumiyya": "Ibn Ājurrūm (d. 723 AH), al-Muqaddimah al-Ājurrūmiyyah, chapter 'Anwāʿ al-kalām': the three kinds of word, and the signs of the fiʿl (qad, al-sīn, sawfa, the tāʾ of the feminine). Shamela book 11371, page 1. Public domain.", "qatr": "Ibn Hishām (d. 761 AH), Sharḥ Qaṭr al-Nadā, 'Aqsām al-fiʿl wa-ʿalāmātuh': the fiʿl is past (māḍī), present (muḍāriʿ) or command (amr). Shamela book 6970, page 14. Public domain.", "ibnkathir": "Ibn Kathīr (d. 774 AH), Tafsīr al-Qurʾān al-ʿAẓīm, on Al-Fātiḥah 1:5 (on the nūn of naʿbudu). Via quran.com. Public domain.", "qf-1-5": "Al-Fātiḥah 1:5, Uthmani (Ḥafṣ) text, and Sahih International translation via quran.com. Shown unaltered.", "corpus-1-2": "Word-by-word grammar of 1:2. From the Quranic Arabic Corpus data, via quran.ai.", "corpus-1-5": "Word-by-word grammar of 1:5 (naʿbudu and nastaʿīnu: present-tense verbs, 1st person plural; wa: a joining word). From the Quranic Arabic Corpus data, via quran.ai."}, "num": 2, "key": "l2"}], "audio": [{"0": "audio/c0.mp3?v=419c255193e051e3", "1": "audio/c1.mp3?v=a14936c8e388331e", "2": "audio/c2.mp3?v=ef8088cecde1fabd", "3": "audio/c3.mp3?v=18c4cff3406ff2b6", "4": "audio/c4.mp3?v=7c9b89466528c467", "5": "audio/c5.mp3?v=294326610bd0be7a", "6": "audio/c6.mp3?v=9e97a7137d9ec685", "7": "audio/c7.mp3?v=4b2f474ec7f6cf7d", "8": "audio/c8.mp3?v=e11981716be4cc0d", "9": "audio/c9.mp3?v=72cfdf98ace150bd"}, {"0": "audio/l2/c0.mp3?v=266bc9598fed1d76", "1": "audio/l2/c1.mp3?v=3a7700e354dbfdb5", "2": "audio/l2/c2.mp3?v=474164bf3e0a3380", "3": "audio/l2/c3.mp3?v=5ff3be9299d8a7da", "4": "audio/l2/c4.mp3?v=de81b33a73ab140b", "5": "audio/l2/c5.mp3?v=4c53fbdc493e87d5", "6": "audio/l2/c6.mp3?v=7a9f32660a618618", "7": "audio/l2/c7.mp3?v=764dc07163442641", "8": "audio/l2/c8.mp3?v=e11981716be4cc0d", "9": "audio/l2/c9.mp3?v=d2abc8fa09cc20fb"}]};
+const AY=DATA.ayahs,LS=DATA.lessons,KP="maani-v2-";let LI=0,L,C,N,KEY,AUD,st;
+let au=null,blocked=false,muted=false;try{muted=localStorage.getItem("maani-v2-muted")==="1"}catch(e){}
+const ICON={on:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',off:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'};
+function stopAudio(){if(au){au.pause();au=null}}
+function playCard(){stopAudio();blocked=false;if(muted||!AUD[st.i]){paintMute();return}au=new Audio(AUD[st.i]);au.play().then(paintMute).catch(()=>{blocked=true;paintMute()});paintMute()}
+function paintMute(){const b=$("mute");b.hidden=!Object.keys(AUD).length;b.innerHTML=muted?ICON.off:ICON.on;b.classList.toggle("wait",blocked&&!muted);b.title=muted?"Voice off":"Voice on (AI voice)";b.setAttribute("aria-pressed",muted);b.setAttribute("aria-label",muted?"Turn the teacher's voice on (AI voice)":"Mute the teacher's voice (AI voice)")}
+function toggleMute(){if(!muted&&blocked){playCard();return}muted=!muted;try{localStorage.setItem("maani-v2-muted",muted?"1":"0")}catch(e){}if(muted)stopAudio();else playCard();paintMute()}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR=/[؀-ۿࢠ-ࣿﭐ-﷿ﹰ-﻿]+(?:\s+[؀-ۿࢠ-ࣿﭐ-﷿ﹰ-﻿]+)*/g;
+const roleOf=t=>/^ism/i.test(t)?"ism":/^ḥarf/i.test(t)?"harf":/^fiʿl/i.test(t)?"fiil":"";
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(m,t)=>`<b${roleOf(t)?` class="t-${roleOf(t)}"`:""}>${t}</b>`).replace(/\*(.+?)\*/g,"<i>$1</i>").replace(AR,m=>`<span class="ar" lang="ar" dir="rtl" translate="no">${m}</span>`);
+const arx=s=>`lang="ar" dir="rtl" translate="no"`;
+const $=id=>document.getElementById(id);
+function loadSt(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Number.isInteger(x.i)&&x.i>=0&&x.i<N&&x.ans&&x.first)return x}catch(e){}return{i:0,ans:{},first:{}}}
+function useLesson(n){LI=n;L=LS[n];C=L.cards;N=C.length;KEY=KP+L.key;AUD=DATA.audio[n]||{};st=loadSt();try{localStorage.setItem(KP+"cur",String(n))}catch(e){}$("brand").textContent=`Maani · Lesson ${L.num} ▾`}
+try{const n=Number(localStorage.getItem(KP+"cur"));if(Number.isInteger(n)&&n>=0&&n<LS.length)LI=n}catch(e){}useLesson(LI);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const A=i=>st.ans[i]||(st.ans[i]={});
+const okIdx=q=>q.options.findIndex(o=>o.ok);
+const solved=(q,p)=>(p||[]).includes(okIdx(q));
+function complete(i){const c=C[i],a=st.ans[i]||{};
+  switch(c.type){case"tap":return(a.found||[]).length===c.targets.length;case"tiles":return(a.seen||[]).length===c.tiles.length;case"split":case"compare":case"build":return!!a.open;case"quiz":return solved(c,a.p);
+    case"sort":return(a.p||[]).length===c.items.length;case"challenge":return(a.k||0)===c.qs.length-1&&solved(c.qs[c.qs.length-1],(a.p||{})[c.qs.length-1]);default:return true}}
+const keyBox=(t,lab="Key takeaway")=>t?`<div class="key pop"><span>${lab}</span><p>${inl(t)}</p></div>`:"";
+function srcBody(c){if(c.type==="done")return`<p>A draft lesson from Maani for pioneer testing, written with AI help from the classical sources below and checked by Maani's founder. Quran text: Uthmani script (Ḥafṣ). Translation: Sahih International, via quran.com. The teacher's voice is AI-generated (Gemini).</p><ul>${Object.values(L.sources).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`;
+  const q=c.quote?`<p class="qt"><span class="ar" ${arx()}>${esc(c.quote.ar)}</span>${inl(c.quote.en)}</p>`:"";
+  const tr=c.ayah?`<li>Meanings under the words: Maani's own short wording, checked against quran.com's word-by-word. Full translation of ${esc(AY[c.ayah].name)} ${esc(c.ayah)} (Sahih International, via quran.com): &ldquo;${esc(AY[c.ayah].en)}&rdquo;</li>`:"";
+  return q+`<ul>${(c.sources||[]).map(k=>`<li>${esc(L.sources[k])}</li>`).join("")}${tr}</ul>`}
+function openSheet(){$("shT").textContent=C[st.i].type==="done"?"About this lesson":"Where this comes from";$("shb").innerHTML=srcBody(C[st.i]);$("sheet").hidden=false;$("shx").focus()}
+function closeSheet(){if(!$("sheet").hidden){$("sheet").hidden=true;$("srcbtn").focus()}}
+function quizHTML(q,p,qi,just){p=p||[];const s=solved(q,p),last=p[p.length-1],two=q.options.length===2&&q.options.every(o=>o.role);
+  let h=`<p class="q">${inl(q.q)}</p>${q.ar?`<div class="qar" ${arx()}>${esc(q.ar)}</div>`:""}<div class="opts${two?" two":""}">`;
+  h+=q.options.map((o,k)=>{const cl=p.includes(k)?(o.ok?" ok":" no"):"";return`<button class="opt${o.role?" ctr":""}${cl}" data-o="${k}" data-q="${qi}" ${s?"disabled":""}><span>${esc(o.t)}</span>${o.ar?`<span class="ar" ${arx()}>${esc(o.ar)}</span>`:""}</button>`}).join("")+"</div>";
+  if(last!=null)h+=`<div class="fb${q.options[last].ok?" good":""}${just?" pop":""}">${inl(q.options[last].fb)}</div>`;
+  return h}
+function body(c,i,just){const a=st.ans[i]||{};let h=`<h2>${inl(c.title)}</h2>${c.calm?`<p class="calm">${inl(c.calm)}</p>`:""}`;
+  if(c.type==="tap"){const ws=AY[c.ayah].ar.split(" "),f=a.found||[],all=f.length===c.targets.length;
+    h+=`<div class="aw" ${arx()}>${ws.map((w,k)=>`<button class="w${f.includes(k)?" r-"+(c.role||"ism"):""}" data-w="${k}" aria-label="word ${k+1}: ${esc(AY[c.ayah].wbw[k])}" ${all?"disabled":""}>${esc(w)}<small class="wg" lang="en" dir="ltr">${esc(AY[c.ayah].wbw[k])}</small></button>`).join("")}</div>`;
+    h+=`<p class="tr"><span class="ref">${esc(AY[c.ayah].name)} ${esc(c.ayah)}</span></p>`;
+    if(!all){h+=`<p class="prompt">${inl(c.prompt)}</p>`;if(a.miss!=null)h+=`<p class="hint${just?" pop":""}">${inl((c.fb||{})[a.miss]||"Not that one. Look again.")}</p>`;else if(f.length)h+=`<p class="hint${just?" pop":""}">Yes! ${f.length} of ${c.targets.length} found.</p>`}
+    else h+=`<div class="${just?"pop":""}"><span class="chip r-${c.role||"ism"}">${esc(c.label)}</span><p>${inl(c.reveal)}</p></div>${keyBox(c.takeaway)}`}
+  else if(c.type==="tiles"){const s=a.seen||[];
+    h+=`<p class="prompt">${inl(c.prompt)}</p><div class="tiles">${c.tiles.map((x,k)=>{const o=s.includes(k);return`<button class="tile r-${x.role}${o&&just==="t"+k?" pop":""}" data-t="${k}" aria-expanded="${o}"><b>${esc(x.name)}</b><span class="ar" ${arx()}>${esc(x.ar)}</span>${o?`<small class="m">${esc(x.mean)}</small><small>${esc(x.en)}</small>${x.note?`<small class="nt">${esc(x.note)}</small>`:""}`:`<small class="nt">Tap to open</small>`}</button>`}).join("")}</div>`;
+    if(s.length===c.tiles.length)h+=keyBox(c.takeaway)}
+  else if(c.type==="build"){const pp=(x,cl)=>`<div class="big${cl}"><div class="phr" ${arx()}>${x.parts.map(p=>`<span class="t-${p.role}">${esc(p.ar)}</span>`).join(" ")}</div><small class="ben">${esc(x.en)}</small></div>`;
+    if(!a.open)h+=pp(c.from,"")+`<div class="big"><button class="act" data-split>${esc(c.button)}</button></div>`;
+    else h+=`<div class="faded">${pp(c.from,"")}</div><div class="arrow" aria-hidden="true">↓</div>`+pp(c.to,just?" pop":"")+`<p class="${just?"pop":""}">${inl(c.reveal)}</p>${keyBox(c.takeaway)}`}
+  else if(c.type==="split"){
+    if(!a.open)h+=`<div class="big"><div class="whole" ${arx()}>${esc(c.whole)}</div></div><div class="big"><button class="act" data-split>${esc(c.button)}</button></div>`;
+    else h+=`<div class="big parts">${c.parts.map(p=>`<div class="part${just?" pop":""}"><div class="whole r-${p.role}" ${arx()}>${esc(p.ar)}</div><small class="t-${p.role}">${esc(p.label)}</small></div>`).join("")}</div><p class="${just?"pop":""}">${inl(c.reveal)}</p>${keyBox(c.takeaway)}`}
+  else if(c.type==="quiz"){h+=quizHTML(c,a.p,-1,just);if(solved(c,a.p))h+=keyBox(c.takeaway)}
+  else if(c.type==="compare"){const f=c.first,s=c.second;
+    h+=`<div class="cmp"><small>${esc(f.label)}</small><span class="ar" ${arx()}>${esc(f.ar)}</span><div class="en">${esc(f.en)}</div><div class="nt">${esc(f.note)}</div></div>`;
+    if(!a.open)h+=`<div class="big"><button class="act" data-cmp>${esc(c.button)}</button></div>`;
+    else h+=`<div class="cmp q2${just?" pop":""}"><small>${esc(s.label)}</small><span class="ar" ${arx()}>${esc(s.ar)}</span><div class="en">${esc(s.en)}</div><div class="nt">${esc(s.note)}</div></div>${keyBox(c.takeaway)}`}
+  else if(c.type==="sort"){const p=a.p||[],k=Math.min(a.k||0,c.items.length-1),it=c.items[k],picked=p[k]!=null;
+    h+=`<div class="dots">${c.items.map((x,j)=>`<i class="${p[j]==null?"":p[j]===x.ans?"y":"n"}"></i>`).join("")}</div>`;
+    h+=`<p class="prompt">${inl(c.prompt)}</p><div class="sortw"><div class="whole${picked?" r-"+it.ans:""}" ${arx()}>${esc(it.ar)}</div><small>${esc(it.gloss)}</small></div>`;
+    const B=c.buckets||[["ism","Ism · naming"],["harf","Ḥarf · linking"]],three=B.length>2;
+    h+=`<div class="opts ${three?"three":"two"}">${B.map(([r,t])=>`<button class="opt r-${r}${picked&&p[k]===r?(r===it.ans?" ok":" no"):""}" data-s="${r}" ${picked?"disabled":""}>${three?t.split(" · ").map((x,j)=>j?`<small>${x}</small>`:`<span>${x}</span>`).join(""):t}</button>`).join("")}</div>`;
+    if(picked){const good=p[k]===it.ans;h+=`<div class="fb${good?" good":""}${just?" pop":""}">${good?"Yes. ":"It's "+({ism:'an <b class="t-ism">ism</b>',harf:'a <b class="t-harf">ḥarf</b>',fiil:'a <b class="t-fiil">fiʿl</b>'}[it.ans])+". "}${inl(it.fb)}</div>`;
+      h+=k<c.items.length-1?`<div class="big"><button class="act" data-nx>Next word</button></div>`:`<p class="prompt pop">All ${c.items.length} sorted!</p>`}}
+  else if(c.type==="challenge"){const k=a.k||0,q=c.qs[k],p=(a.p||{})[k];
+    h+=`<div class="dots">${c.qs.map((x,j)=>`<i class="${j<k||solved(x,(a.p||{})[j])?"y":""}"></i>`).join("")}</div>`+quizHTML(q,p,k,just);
+    if(solved(q,p)&&k<c.qs.length-1)h+=`<div class="big"><button class="act" data-nx>Next question</button></div>`}
+  else if(c.type==="done"){const ks=Object.keys(st.first),sc=ks.filter(k=>st.first[k]).length;
+    h=`<div class="done"><div class="medal" aria-hidden="true">${just?Array.from({length:16},(_,k)=>`<i style="--a:${k*22.5}deg;--d:${58+(k%3)*16}px"></i>`).join(""):""}✓</div><h2>${inl(c.title)}</h2>
+      <p>${inl(c.body)}</p>${ks.length?`<p class="score">${sc} of ${ks.length} right first time</p>`:""}${keyBox(c.prayer,"In your next prayer")}<p>${inl(c.next)}</p>
+      <p class="ask">Feedback? Share it in the pioneers' group (mention <b>v2, Lesson ${L.num}</b>). JazakAllahu khayran!</p>
+      </div>`;
+    return h}
+  return h}
+function render(just){const i=st.i,c=C[i],stg=c.stage;
+  $("inner").innerHTML=body(c,i,just);if(!just)$("screen").scrollTop=0;
+  $("count").textContent=c.type==="done"?"Done":`${i+1} of ${N-1}`;
+  $("stage").innerHTML=`Stage ${stg+1} of 3 · <b>${esc(L.stages[stg])}</b>`;
+  for(let s=0;s<3;s++){const idx=C.map((x,j)=>x.stage===s?j:-1).filter(j=>j>=0),done=idx.filter(j=>j<i||(j===i&&complete(j))).length;$("s"+s).style.width=(c.type==="done"?100:Math.round(done/idx.length*100))+"%"}
+  const dn=c.type==="done",nx=!!LS[LI+1];$("back").hidden=dn&&!nx;$("back").disabled=!dn&&i===0;$("back").textContent=dn?"Repeat":"Back";$("next").disabled=!dn&&!complete(i);
+  $("next").textContent=dn?(LS[LI+1]?`Start Lesson ${LS[LI+1].num}`:"Go through it again"):C[i+1]&&C[i+1].type==="done"?"Finish":"Continue";$("srcbtn").hidden=!(c.sources||c.quote||c.type==="done");paintMute()}
+function go(d){const j=st.i+d;if(j<0||j>=N||(d>0&&!complete(st.i)))return;closeSheet();st.i=j;save();render(C[j].type==="done"?"done":"");playCard()}
+function firstTry(key,ok){if(!(key in st.first))st.first[key]=ok}
+$("inner").addEventListener("click",e=>{const i=st.i,c=C[i],a=A(i),t=e.target.closest("button");let tok="x";if(!t)return;
+  if(t.id==="again"){st={i:0,ans:{},first:{}};save();render();playCard();return}
+  if(t.dataset.w!=null){const k=+t.dataset.w,f=a.found=a.found||[],hit=c.targets.includes(k);if(hit){if(!f.includes(k))f.push(k);a.miss=null}else a.miss=k;firstTry(i+"",hit)}
+  else if(t.dataset.t!=null){const k=+t.dataset.t,s=a.seen=a.seen||[];if(!s.includes(k))s.push(k);tok="t"+k}
+  else if(t.hasAttribute("data-split")||t.hasAttribute("data-cmp"))a.open=true;
+  else if(t.dataset.o!=null){const qi=+t.dataset.q,k=+t.dataset.o;
+    if(qi<0){a.p=a.p||[];if(!a.p.includes(k))a.p.push(k);firstTry(i+"",!!c.options[k].ok)}
+    else{a.p=a.p||{};const p=a.p[qi]=a.p[qi]||[];if(!p.includes(k))p.push(k);firstTry(i+"."+qi,!!c.qs[qi].options[k].ok)}}
+  else if(t.dataset.s){a.p=a.p||[];const k=Math.min(a.k||0,c.items.length-1);if(a.p[k]==null){a.p[k]=t.dataset.s;firstTry(i+"."+k,t.dataset.s===c.items[k].ans)}}
+  else if(t.hasAttribute("data-nx")){a.k=(a.k||0)+1;save();render();return}
+  else return;
+  save();render(tok)});
+$("mute").onclick=toggleMute;$("srcbtn").onclick=openSheet;$("shx").onclick=closeSheet;$("sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet()};$("next").onclick=()=>{if(C[st.i].type==="done"){if(LS[LI+1]){useLesson(LI+1);if(C[st.i].type==="done")st={i:0,ans:{},first:{}};save()}else{st={i:0,ans:{},first:{}};save()}render();playCard()}else go(1)};
+$("brand").onclick=()=>{$("shT").textContent="Lessons";$("shb").innerHTML=LS.map((l,n)=>`<button class="lsn${n===LI?" cur":""}" data-l="${n}"><b>Lesson ${l.num}</b><small>${esc(l.title)}</small></button>`).join("");$("sheet").hidden=false;$("shx").focus()};
+$("shb").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;const n=+b.dataset.l;closeSheet();if(n!==LI){useLesson(n);render(C[st.i].type==="done"?"done":"");playCard()}});$("back").onclick=()=>{if(C[st.i].type==="done"){st={i:0,ans:{},first:{}};save();render();playCard()}else go(-1)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();return}if(!$("sheet").hidden)return;if(e.target.closest&&e.target.closest("button,summary"))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+render(C[st.i].type==="done"?"done":"");playCard();
+const unblock=e=>{if(blocked&&!muted&&!(e.target&&e.target.closest&&e.target.closest("#mute")))playCard()};for(const ev of ["click","touchend","keydown"])document.addEventListener(ev,unblock,true);
+}
+</script>
+</body>
+</html>

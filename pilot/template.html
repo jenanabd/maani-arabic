@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maani · Pilot lessons</title>
+<meta name="claude:search" content="Short interactive Quranic Arabic grammar lessons built on ayahs of Al-Fatihah, one for beginners and one for learners who know some grammar. The learner picks a lesson, steps through short screens, taps words to see what kind they are, answers quick quizzes, and ends each lesson with a request for feedback. Looks like a calm mobile learning app in charcoal with an orange accent, full screen on a phone and a centred column on a computer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Scheherazade+New:wght@400;700&display=swap">
+<style>
+/* VOICE calm and warm: a teacher sitting beside you for five minutes
+   IDEA a learning app screen: one idea per screen, the ayah at the centre
+   PICTURE the lesson itself, full screen on a phone, a centred column on a computer
+   COLOUR Maani brand: one orange accent (#e86b43, #f37c4a at night) on #f6f5fb / #121013 with a soft orange glow
+   TYPE Lexend for English (built for reading ease; draws ḥ ā ʿ itself), Scheherazade New for Arabic (clearest vowel marks)
+   CONTRAST dark text on orange buttons (5.6:1 light, 7:1 dark); accent text #b94a26 on light (4.7:1), #f37c4a on dark (7:1) */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5fb,#121013);--panel:light-dark(#ffffff,#1c191d);--ink:light-dark(#0f0d13,#f4f1f6);--mute:light-dark(#5e5866,#a9a2ac);
+--line:light-dark(#e4e1ec,#2c282e);--desk:light-dark(#eceaf3,#0b0a0c);
+--green:light-dark(#e86b43,#f37c4a);--green2:light-dark(#fdeee8,#2b1b15);--gtext:light-dark(#b94a26,#f37c4a);--onacc:light-dark(#1a0f0a,#16110f);
+--glow:light-dark(rgba(232,107,67,.07),rgba(243,124,74,.13))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:18px/1.65 Lexend,"Noto Sans",system-ui,sans-serif;overflow:hidden}
+.ar{font-family:"Scheherazade New","Noto Naskh Arabic",serif;font-size:1.3em;line-height:1.6;font-weight:400}
+.q{font-family:"Scheherazade New",serif}
+b,strong{font-weight:600}
+button,a.btn{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.app{height:100svh;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% -10%,var(--glow),transparent 70%),var(--bg)}
+.top{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 18px 10px}
+.brand{font-weight:600;color:var(--gtext);font-size:15px;white-space:nowrap;border:0;background:none;padding:8px 0;min-height:44px}
+.top[data-home] .prog,.top[data-home] .count{visibility:hidden}
+.home h1{font-size:clamp(28px,6vw,38px);line-height:1.1;margin:12px 0 8px;text-wrap:balance}
+.pick{display:block;width:100%;text-align:start;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px 18px;margin:12px 0}
+.pick b{display:block;font-size:19px;line-height:1.3;margin:2px 0 4px}
+.pick .who{color:var(--gtext);font-weight:600;font-size:15px}
+.pick .st{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.ex{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 12px;margin:4px 0 16px}.ex .ar{display:block;font-size:36px;line-height:1.8;direction:rtl}.ex .en{display:block;color:var(--mute);font-size:16px}
+.note{background:var(--panel);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--mute);margin:0 0 12px}
+.prog{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.count{font-size:13px;color:var(--mute);white-space:nowrap}
+.screen{flex:1;overflow-y:auto;padding:8px 22px 20px;-webkit-overflow-scrolling:touch}
+.inner{max-width:600px;margin:0 auto}
+.screen h2{font-size:25px;line-height:1.25;font-weight:600;margin:8px 0 12px;text-wrap:balance}
+.screen p{margin:0 0 12px}
+.nav{display:flex;gap:10px;padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.nav button{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.nav button.go{flex:2;background:var(--green);color:var(--onacc);border-color:var(--green);font-weight:600;font-size:18px}
+.nav[hidden]{display:none}
+.nav button:disabled{opacity:.4;cursor:default}
+.ayah{direction:rtl;text-align:center;font-size:32px;line-height:2.1;margin:8px 0 4px}
+.tr{font-size:16px;color:var(--mute);text-align:center;margin:0 0 4px}
+.attr{font-size:13px;color:var(--mute);text-align:center;margin:0 0 12px}
+.cards{display:grid;gap:8px;margin:8px 0 12px}
+.card{border-radius:14px;padding:12px 14px;border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.card .ar{grid-row:span 2;font-size:30px;direction:rtl;color:var(--ink)}
+.card b{font-size:16px}.card span{font-size:15px;color:var(--mute)}
+.card[class*=k-]{background:var(--panel);border-color:var(--line)}.card[class*=k-] b{color:var(--gtext);font-weight:600}
+.quote{border-inline-start:3px solid var(--green);padding:6px 0 6px 12px;margin:8px 0 12px;font-size:15px;color:var(--mute)}
+.quote .ar{display:block;direction:rtl;text-align:right;color:var(--ink);font-size:20px}
+.words{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.wbtn{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:6px 14px;min-height:56px;font-family:"Scheherazade New",serif;font-size:30px;line-height:1.5}
+.wbtn[aria-pressed=true]{border-color:var(--green);background:var(--green2);color:var(--gtext)}
+.why{min-height:88px;border-radius:12px;background:var(--panel);padding:10px 12px;font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin-inline-end:6px;background:var(--green2);color:var(--gtext)}
+.qa{font-family:"Scheherazade New",serif;direction:rtl;text-align:center;font-size:28px;line-height:2;margin:6px 0}
+.focus{text-align:center;margin:8px 0 14px}
+.focus .q{font-size:56px;line-height:1.7;display:block}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:start;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.opt .ar{font-size:24px}
+.opt.ok{border-color:var(--green);background:var(--green2)}
+.opt.no{border-style:dashed}
+.opt.ok::after{content:"✓";color:var(--gtext);font-weight:600}.opt.no::after{content:"✗";color:var(--mute)}
+.fb{font-size:16px;border-radius:12px;padding:10px 12px;background:var(--panel)}
+.insight{background:var(--green2);border-radius:14px;padding:12px 14px}
+.done{text-align:center;padding-top:12px}
+.done .big{font-size:56px;line-height:1;color:var(--gtext);margin:8px 0}
+.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;min-height:56px;padding:8px 16px;border-radius:14px;font-weight:600;background:var(--green);color:var(--onacc);margin:18px 0 10px;font-size:18px}
+.ask{font-weight:600;color:var(--gtext);font-size:18px;margin:16px 0 8px}
+.link{background:none;border:0;color:var(--gtext);font-weight:600;min-height:44px;text-decoration:underline}
+.small{font-size:14px;color:var(--mute);text-align:start}
+details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+@media(min-width:760px){
+  body{background:var(--desk)}
+  .app{width:min(720px,calc(100vw - 48px));height:min(900px,calc(100svh - 48px));margin:24px auto;border-radius:24px;border:1px solid var(--line);overflow:hidden}
+  .top{padding:18px 28px 12px}.screen{padding:12px 40px 28px}.nav{padding:14px 28px 18px}
+  .screen h2{font-size:30px}.ayah{font-size:40px}.qa{font-size:32px}.focus .q{font-size:64px}
+  .nav button{flex:0 0 160px}.nav button.go{flex:0 0 220px;margin-inline-start:auto}
+}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top" id="top"><button class="brand" id="brand" aria-label="All lessons">Maani</button><div class="prog" aria-hidden="true"><i id="progi"></i></div><span class="count" id="count"></span></div>
+  <div class="screen" id="screen" aria-live="polite"><div class="inner" id="inner"><h2>Loading…</h2></div></div>
+  <div class="nav" id="nav"><button id="back">Back</button><button id="next" class="go">Continue</button></div>
+</div>
+<script>
+{
+/*__DATA__*/
+const AY=DATA.ayahs, LES=DATA.lessons;
+const KIND={ism:"Ism",fiil:"Fiʿl",harf:"Ḥarf",fail:"Fāʿil (doer)",mafool:"Mafʿūl bihi (done-to)"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR=/[؀-ۿࢠ-ࣿﭐ-﷿ﹰ-﻿]+(?:\s+[؀-ۿࢠ-ࣿﭐ-﷿ﹰ-﻿]+)*/g;
+const arw=s=>s.replace(AR,m=>`<span class="ar" lang="ar" dir="rtl">${m}</span>`);
+const inl=s=>arw(s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>"));
+const md=s=>esc(s).split(/\n\n/).map(p=>{const ls=p.split("\n");return ls.every(l=>l.startsWith("- "))?"<ul>"+ls.map(l=>"<li>"+inl(l.slice(2))+"</li>").join("")+"</ul>":"<p>"+inl(p)+"</p>"}).join("");
+const kc=k=>"k-"+esc(String(k).split("+").pop());
+const $=id=>document.getElementById(id);
+const sk=key=>"maani-pilot-"+key;
+const fresh=(les,v)=>{const vs=Object.keys(les.variants);return {v:vs.includes(v)?v:vs.length>1?(Math.random()<.5?vs[0]:vs[1]):vs[0],i:0,ans:{},ms:0,done:false}};
+function loadSt(les){let x=null;try{x=JSON.parse(localStorage.getItem(sk(les.key)))}catch(e){}return x&&les.variants[x.v]?x:null}
+const ST={};LES.forEach(l=>ST[l.key]=loadSt(l));
+let view=null, last=Date.now();
+const les=()=>LES.find(l=>l.key===view), st=()=>ST[view], L=()=>les().variants[st().v];
+const save=()=>{if(view)try{localStorage.setItem(sk(view),JSON.stringify(st()))}catch(e){}};
+const tick=()=>{const n=Date.now();if(view)st().ms+=Math.min(n-last,300000);last=n};
+
+function srcName(id){const m={ajurrumiyya:"al-Ājurrūmiyya",ukbari:"al-ʿUkbarī, at-Tibyān",kashaf:"al-Zamakhsharī, al-Kashshāf",ibnkathir:"Ibn Kathīr",abuhayyan:"Abū Ḥayyān, al-Baḥr al-Muḥīṭ",qf:"Quran text",corpus:"Word morphology"};return m[id]||m[id.split("-")[0]]||id}
+function cards(cs){return cs?`<div class="cards">${cs.map(c=>`<div class="card ${kc(c.kind)}"><b>${esc(c.label)}</b><span class="ar" lang="ar" dir="rtl">${esc(c.ar)}</span>${c.note?`<span>${esc(c.note)}</span>`:"<span></span>"}</div>`).join("")}</div>`:""}
+function quote(q){return q?`<div class="quote"><span class="ar" lang="ar" dir="rtl">${esc(q.ar)}</span>${esc(q.en)} <i>(${esc(srcName(q.source))})</i></div>`:""}
+function ayahBlock(ref,tr){const a=AY[ref];return `<div class="ayah q" lang="ar" translate="no">${esc(a.ar)}</div>${tr?`<p class="tr">${esc(tr.text)}</p><p class="attr">${esc(tr.source)} · ${esc(a.name)} ${esc(ref)}</p>`:`<p class="attr">${esc(a.name)} ${esc(ref)}</p>`}`}
+function screen(s){
+  let x=`<h2>${arw(esc(s.title))}</h2>`;
+  if(st().i===0&&les().note) x+=`<p class="note">${esc(les().note)}</p>`;
+  x+=`${s.example?`<div class="ex"><span class="ar" lang="ar" dir="rtl" translate="no">${esc(s.example.ar)}</span><span class="en">${esc(s.example.en)}</span></div>`:""}`;
+  if(s.type==="ayah") x+=ayahBlock(s.ayah,s.translation);
+  if(s.type==="focus") x+=`<div class="focus"><span class="q" lang="ar" translate="no">${esc(s.focus.ar)}</span>${s.focus.kind.split("+").map(k=>`<span class="tag ${kc(k)}">${esc(KIND[k]||k)}</span>`).join(" + ")}<div class="attr">${esc(s.focus.gloss)}</div></div>`;
+  if(s.type==="insight") x+=`<div class="insight">${md(s.body)}</div>`+quote(s.quote);
+  else if(s.body) x+=md(s.body);
+  if(s.type!=="insight") x+=cards(s.cards)+quote(s.quote);
+  if(s.type==="words") x+=`<div class="words">${s.words.map((w,n)=>`<button class="wbtn" data-w="${n}" aria-pressed="false" lang="ar" translate="no">${esc(w.ar)}</button>`).join("")}</div><div class="why" id="why">Tap a word to see its job.</div><p class="attr">Word meanings: quran.com word by word</p>`;
+  if(s.type==="quiz"){const q=s.quiz;x+=(q.ar?(q.ar.length>20?`<div class="qa" lang="ar" translate="no">${esc(q.ar)}</div>`:`<div class="focus"><span class="q" lang="ar" translate="no">${esc(q.ar)}</span></div>`):"")+`<p>${arw(esc(q.q))}</p><div class="opts">${q.options.map((o,n)=>`<button class="opt" data-o="${n}"><span>${esc(o.t)}</span>${o.ar?`<span class="ar" lang="ar" dir="rtl">${esc(o.ar)}</span>`:""}</button>`).join("")}</div><div class="fb" id="fb" hidden></div>`}
+  return x;
+}
+function stateLine(l){const x=ST[l.key];if(!x)return `About ${l.minutes} minutes`;if(x.done)return "Finished ✓ · tap to see it again";const n=l.variants[x.v].steps.length;return `In progress: screen ${x.i+1} of ${n} · tap to continue`}
+function setHash(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){}}
+function home(){
+  tick();view=null;setHash("");$("top").dataset.home="";$("nav").hidden=true;$("brand").textContent="Maani";$("screen").scrollTop=0;
+  $("inner").innerHTML=`<div class="home"><h1>Two short lessons from Al-Fātiḥah</h1><p>Thank you for helping us test. Pick the lesson that fits you. When you finish, please share your feedback in the pioneers' WhatsApp group.</p>
+  ${LES.map(l=>`<button class="pick" data-k="${esc(l.key)}"><span class="who">${esc(l.who)}</span><b>Lesson ${esc(l.num)}: ${arw(esc(l.title))}</b><span class="st">${esc(stateLine(l))}</span></button>`).join("")}
+  <p class="small">Your place in each lesson is saved on this device.</p></div>`;
+}
+function openL(key,v){const l=LES.find(x=>x.key===key);if(!l)return home();tick();view=key;
+  if(!ST[key]||(v&&ST[key].v!==v&&l.variants[v]))ST[key]=fresh(l,v);
+  last=Date.now();setHash(key);delete $("top").dataset.home;$("brand").textContent="‹ Maani · Lesson "+l.num;save();render()}
+function render(){
+  const n=L().steps.length;$("screen").scrollTop=0;
+  if(st().done){
+    $("progi").style.width="100%";$("count").textContent="Done";$("nav").hidden=true;
+    const other=LES.find(x=>x.key!==view&&!(ST[x.key]&&ST[x.key].done));
+    $("inner").innerHTML=`<div class="done"><div class="big" aria-hidden="true">✓</div><h2>You've finished Lesson ${esc(les().num)}</h2><p>${esc(les().doneLine)}</p>
+      <p class="ask">Please leave your feedback in the pioneers' WhatsApp group${Object.keys(les().variants).length>1?`, and mention that you saw <b>version ${esc(st().v)}</b>`:""}. JazakumAllahu khayran!</p>
+      ${other?`<button class="link" data-k="${esc(other.key)}">Try Lesson ${esc(other.num)} too</button><br>`:""}
+      <button class="link" id="again">Go through this lesson again</button>
+      <details class="small"><summary>About this lesson</summary><p>This is a draft lesson from Maani, made for pioneer testing. It was written with AI help from the classical sources it quotes, and checked by Maani's founder. Quran text: Uthmani script (Ḥafṣ). Translation: Sahih International, via quran.com.</p><ul>${Object.values(L().sources).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details></div>`;
+    return;
+  }
+  $("nav").hidden=false;
+  $("inner").innerHTML=screen(L().steps[st().i]);
+  $("progi").style.width=((st().i+1)/n*100)+"%";
+  $("count").textContent=`${st().i+1} of ${n}`;
+  $("back").disabled=false;$("back").textContent=st().i===0?"All lessons":"Back";
+  $("next").textContent=st().i===n-1?"Finish":"Continue";
+}
+function next(){if(!view||st().done)return;tick();if(st().i<L().steps.length-1)st().i++;else st().done=true;save();render()}
+function back(){if(!view||st().done)return;tick();if(st().i>0){st().i--;save();render()}else home()}
+$("next").addEventListener("click",next);
+$("back").addEventListener("click",back);
+$("brand").addEventListener("click",()=>{if(view){save();home()}});
+$("inner").addEventListener("click",e=>{
+  const pk=e.target.closest("[data-k]");if(pk){openL(pk.dataset.k);return}
+  if(!view)return;
+  if(e.target.closest("#again")){ST[view]={...fresh(les(),st().v),v:st().v};last=Date.now();save();render();return}
+  if(st().done)return;
+  const s=L().steps[st().i], w=e.target.closest(".wbtn"), o=e.target.closest(".opt");
+  if(w){const d=s.words[+w.dataset.w];document.querySelectorAll(".wbtn").forEach(b=>b.setAttribute("aria-pressed","false"));w.setAttribute("aria-pressed","true");w.classList.add(kc(d.kind));
+    $("why").innerHTML=`<span class="tag ${kc(d.kind)}">${esc(d.label||KIND[d.kind]||d.kind)}</span><span class="ar" lang="ar" dir="rtl">${esc(d.ar)}</span> · ${esc(d.gloss)}<br>${esc(d.why)}`}
+  if(o){const d=s.quiz.options[+o.dataset.o];if(st().ans[st().i]===undefined){st().ans[st().i]=!!d.ok;save()}
+    document.querySelectorAll(".opt").forEach(b=>b.classList.remove("ok","no"));o.classList.add(d.ok?"ok":"no");const fb=$("fb");fb.hidden=false;fb.innerHTML=arw(esc(d.fb))}
+});
+document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==="ArrowRight"){e.preventDefault();next()}else if(e.key==="ArrowLeft"){e.preventDefault();back()}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){tick();save()}else last=Date.now()});
+function route(){const h=location.hash.slice(1).toLowerCase();
+  if(h==="a"||h==="b")return openL("l1",h.toUpperCase());
+  const [k,x]=h.split("-");if(LES.some(l=>l.key===k))return openL(k,(x||"").toUpperCase()||undefined);home()}
+route();
+}
+</script>
+</body>
+</html>

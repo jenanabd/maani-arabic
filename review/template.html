@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson drafts</title>
+<meta name="claude:search" content="A review page for draft Quranic Arabic grammar lessons. Switch between lessons and between version A and B, step through each one on a phone-style preview with working quizzes, and read every step with its classical sources, open questions for the reviewer and a notes box. Looks like a printer's proof: the app screen beside the editor's margin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday: a teacher checking a lesson before it goes to learners
+   IDEA a printer's proof: the learner's screen beside the editor's margin with sources and checks
+   PICTURE a live phone preview of the lesson, stepping through with working quizzes
+   COLOUR white ground, deep mushaf green band, word-kind colours: ism blue, fiʿl coral, ḥarf amber
+   TYPE Figtree for English, Amiri Quran for ayahs, Amiri for other Arabic
+   LAYOUT laptop: phone sticky left, proof list right; phone: title, phone, then proof list */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1412);--ink:light-dark(#141a18,#e8eeeb);--mute:light-dark(#56615d,#9fb0aa);
+--line:light-dark(#dfe6e3,#24302c);--panel:light-dark(#f4f8f6,#141e1b);
+--green:light-dark(#0d5c46,#0b4a39);--green2:light-dark(#e3f1ec,#16302a);
+--ism:light-dark(#2257c9,#7ea4ff);--fiil:light-dark(#c8432a,#ff8a70);--harf:light-dark(#9a6a00,#e9b84a);
+--ismbg:light-dark(#e8effd,#17223d);--fiilbg:light-dark(#fdeae6,#3a1c16);--harfbg:light-dark(#fbf1da,#352a12);
+--check:light-dark(#fff6d6,#2e2812);--fail:light-dark(#0b6f78,#5fd0d8);--mafool:light-dark(#9a2f6b,#f08cc4);--failbg:light-dark(#e2f4f5,#10292b);--mafoolbg:light-dark(#f8e6f0,#33162a);--checkline:light-dark(#e8c95a,#6d5a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.25em;line-height:1.6}
+.q{font-family:"Amiri Quran",Amiri,serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--ism);outline-offset:2px}
+header{background:var(--green);color:#fff;padding:20px max(4vw,16px) 18px}
+.hrow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.sub{margin:0;opacity:.88;max-width:62ch}
+.seg[hidden]{display:none}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:#fff;padding:10px 16px;border-radius:9px;min-height:44px;font-weight:600;text-align:start}
+.seg button[aria-pressed=true]{background:#fff;color:#0d5c46}
+.seg small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.order{max-width:1240px;margin:16px auto 0;display:grid;gap:6px}
+.orow{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.orow b{width:2.2em;font-size:13px}
+.chip{font-size:13px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.14);white-space:nowrap}
+.chip.hit{background:#fff;color:#0d5c46;font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.phonewrap{position:sticky;top:16px}
+@media(max-width:860px){.phonewrap{position:static;display:flex;justify-content:center}}
+.phone{width:min(380px,100%);height:min(720px,calc(100svh - 40px));min-height:560px;border:10px solid light-dark(#1b211f,#000);border-radius:38px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.pbar{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+.prog{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--green);transition:width .3s}
+.pcount{font-size:13px;color:var(--mute);white-space:nowrap}
+.screen{flex:1;overflow-y:auto;padding:8px 20px 16px}
+.screen h2{font-size:22px;line-height:1.2;margin:6px 0 10px}
+.screen p{margin:0 0 12px}
+.pnav{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line)}
+.pnav button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.pnav button.go{background:var(--green);color:#fff;border-color:var(--green)}
+.pnav button:disabled{opacity:.4;cursor:default}
+.ayah{direction:rtl;text-align:center;font-size:30px;line-height:2.1;margin:8px 0 4px}
+.tr{font-size:15px;color:var(--mute);text-align:center;margin:0 0 4px}
+.attr{font-size:13px;color:var(--mute);text-align:center;margin:0 0 12px}
+.cards{display:grid;gap:8px;margin:8px 0 12px}
+.card{border-radius:12px;padding:10px 12px;border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.card .ar{grid-row:span 2;font-size:28px;direction:rtl}
+.card b{font-size:15px}.card span{font-size:14px;color:var(--mute)}
+.k-ism{background:var(--ismbg);border-color:color-mix(in srgb,var(--ism) 35%,transparent)}.k-ism b{color:var(--ism)}
+.k-fiil{background:var(--fiilbg);border-color:color-mix(in srgb,var(--fiil) 35%,transparent)}.k-fiil b{color:var(--fiil)}
+.k-harf{background:var(--harfbg);border-color:color-mix(in srgb,var(--harf) 35%,transparent)}.k-harf b{color:var(--harf)}
+.k-fail{background:var(--failbg);border-color:color-mix(in srgb,var(--fail) 35%,transparent)}.k-fail b{color:var(--fail)}
+.k-mafool{background:var(--mafoolbg);border-color:color-mix(in srgb,var(--mafool) 35%,transparent)}.k-mafool b{color:var(--mafool)}
+.ex{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 12px;margin:4px 0 14px}.ex .ar{display:block;font-size:34px;line-height:1.8;direction:rtl}.ex .en{display:block;color:var(--mute);font-size:15px}
+.quote{border-inline-start:3px solid var(--green);padding:6px 0 6px 12px;margin:8px 0 12px;font-size:14px;color:var(--mute)}
+.quote .ar{display:block;direction:rtl;text-align:right;color:var(--ink);font-size:20px}
+.words{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.wbtn{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:6px 12px;min-height:52px;font-family:"Amiri Quran",Amiri,serif;font-size:26px;line-height:1.5}
+.wbtn.k-ism{color:var(--ism)}.wbtn.k-harf{color:var(--harf)}.wbtn.k-fiil{color:var(--fiil)}.wbtn.k-fail{color:var(--fail)}.wbtn.k-mafool{color:var(--mafool)}
+.wbtn[aria-pressed=true]{outline:3px solid currentColor;outline-offset:-1px}
+.why{min-height:84px;border-radius:12px;background:var(--panel);padding:10px 12px;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;margin-inline-end:6px}
+.tag.k-ism{color:var(--ism)}.tag.k-fiil{color:var(--fiil)}.tag.k-harf{color:var(--harf)}.tag.k-fail{color:var(--fail)}.tag.k-mafool{color:var(--mafool)}
+.qa{font-family:"Amiri Quran",Amiri,serif;direction:rtl;text-align:center;font-size:26px;line-height:2;margin:6px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+.focus{text-align:center;margin:8px 0 14px}
+.focus .q{font-size:52px;line-height:1.7;display:block}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:start;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;min-height:52px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.opt .ar{font-size:24px}
+.opt.ok{border-color:var(--green);background:var(--green2)}
+.opt.no{border-color:var(--fiil);background:var(--fiilbg)}
+.fb{font-size:15px;border-radius:12px;padding:10px 12px;background:var(--panel)}
+.insight{background:var(--green2);border-radius:14px;padding:12px 14px}
+.proof h2{font-size:24px;margin:0 0 4px;line-height:1.15}
+.meta{color:var(--mute);margin:0 0 16px;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tools button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600}
+.step{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:2.5em minmax(0,1fr);gap:0 12px}
+.step.cur .num{background:var(--green);color:#fff}
+.num{width:2em;height:2em;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:800;font-size:15px;border:0}
+.step h3{margin:2px 0 6px;font-size:18px;line-height:1.3}
+.step h3 small{font-weight:400;color:var(--mute);font-size:13px;margin-inline-start:6px}
+.step p{margin:0 0 8px}
+.src{font-size:13px;color:var(--mute);margin:4px 0 8px}
+.chk{background:var(--check);border:1px solid var(--checkline);border-radius:10px;padding:8px 12px;font-size:15px;margin:6px 0 8px}
+.chk b{display:block;font-size:13px}
+textarea{width:100%;min-height:44px;font:16px/1.4 Figtree,system-ui,sans-serif;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);resize:vertical}
+.srclist{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+.srclist li{margin-bottom:6px}
+#copyout{display:none;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div>
+      <h1>Lesson drafts</h1>
+      <p class="sub" id="lsub"></p>
+    </div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Lesson" id="lessons"></div>
+      <div class="seg" role="group" aria-label="Version" id="variants"></div>
+    </div>
+  </div>
+  <div class="order" id="order"></div>
+</header>
+<main>
+  <div class="phonewrap">
+    <div class="phone" aria-label="Learner preview">
+      <div class="pbar"><div class="prog"><i id="progi"></i></div><span class="pcount" id="pcount"></span></div>
+      <div class="screen" id="screen" aria-live="polite"></div>
+      <div class="pnav"><button id="back">Back</button><button id="next" class="go">Continue</button></div>
+    </div>
+  </div>
+  <section class="proof" aria-label="Proof">
+    <h2 id="ptitle"></h2>
+    <p class="meta" id="pmeta"></p>
+    <div class="tools">
+      <button id="copy">Copy my notes</button>
+      <button id="clear">Clear notes for this version</button>
+    </div>
+    <textarea id="copyout" readonly aria-label="Your notes as text"></textarea>
+    <div id="steps"></div>
+    <div class="srclist"><b>Sources</b><ul id="srcs"></ul>
+    <p>Ayah text, translations and tafsir in these drafts came from quran.ai (quran.com data). In the app they will come from the Quran Foundation Content API, shown unaltered. Notes stay in this browser only; use Copy to send them.</p></div>
+  </section>
+</main>
+<script>
+{
+/*__DATA__*/
+const AY=DATA.ayahs, LS=DATA.lessons;
+const KIND={ism:"Ism",fiil:"Fiʿl",harf:"Ḥarf",fail:"Fāʿil",mafool:"Mafʿūl bihi"};
+const TYPE={intro:"Opening",concept:"Concept",quiz:"Quiz",words:"Tap the words",insight:"The aha",wrap:"Wrap-up",ayah:"Ayah",focus:"One word"};
+const VN={A:"Version A",B:"Version B"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR=/[\u0600-\u06FF\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?:\s+[\u0600-\u06FF\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+)*/g;
+const arw=s=>s.replace(AR,m=>`<span class="ar" lang="ar" dir="rtl">${m}</span>`);
+const inl=s=>arw(s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>"));
+const md=s=>esc(s).split(/\n\n/).map(p=>{const ls=p.split("\n");return ls.every(l=>l.startsWith("- "))?"<ul>"+ls.map(l=>"<li>"+inl(l.slice(2))+"</li>").join("")+"</ul>":"<p>"+inl(p)+"</p>"}).join("");
+const kcls=k=>"k-"+k.split("+").pop();
+let li=0, v="A", i=0;
+const cur=()=>LS[li].variants[v];
+const store={get(k){try{return localStorage.getItem(k)||""}catch(e){return""}},set(k,x){try{localStorage.setItem(k,x)}catch(e){}}};
+const nk=n=>`notes:${cur().id}:${v||"main"}:${n}`;
+
+function cards(cs){return cs?`<div class="cards">${cs.map(c=>`<div class="card ${kcls(c.kind)}"><b>${esc(c.label)}</b><span class="ar" lang="ar" dir="rtl">${esc(c.ar)}</span>${c.note?`<span>${esc(c.note)}</span>`:"<span></span>"}</div>`).join("")}</div>`:""}
+function quote(q,srcs){return q?`<div class="quote"><span class="ar" lang="ar" dir="rtl">${esc(q.ar)}</span>${esc(q.en)} <i>(${esc(srcName(q.source))})</i></div>`:""}
+function srcName(id){const m={ajurrumiyya:"al-Ājurrūmiyya",ukbari:"al-ʿUkbarī, at-Tibyān",kashaf:"al-Zamakhsharī, al-Kashshāf",ibnkathir:"Ibn Kathīr",abuhayyan:"Abū Ḥayyān, al-Baḥr al-Muḥīṭ",qf:"Quran text",corpus:"Word morphology"};return m[id]||m[id.split("-")[0]]||id}
+function ayahBlock(ref,tr){const a=AY[ref];return `<div class="ayah q" lang="ar" translate="no">${esc(a.ar)}</div>${tr?`<p class="tr">${esc(tr.text)}</p><p class="attr">${esc(tr.source)} · ${esc(a.name)} ${esc(ref)}</p>`:`<p class="attr">${esc(a.name)} ${esc(ref)}</p>`}`}
+
+function screen(s){
+  let h=`<h2>${arw(esc(s.title))}</h2>`;
+  h+=`${s.example?`<div class="ex"><span class="ar" lang="ar" dir="rtl" translate="no">${esc(s.example.ar)}</span><span class="en">${esc(s.example.en)}</span></div>`:""}`;
+  if(s.type==="ayah") h+=ayahBlock(s.ayah,s.translation);
+  if(s.type==="focus") h+=`<div class="focus"><span class="q" lang="ar" translate="no">${esc(s.focus.ar)}</span>${s.focus.kind.split("+").map(k=>`<span class="tag k-${k}">${KIND[k]}</span>`).join(" + ")}<div class="attr">${esc(s.focus.gloss)}</div></div>`;
+  if(s.type==="insight") h+=`<div class="insight">${md(s.body)}</div>`+quote(s.quote);
+  else if(s.body) h+=md(s.body);
+  if(s.type!=="insight") h+=cards(s.cards)+quote(s.quote);
+  if(s.type==="words") h+=`<div class="words" id="wds">${s.words.map((w,n)=>`<button class="wbtn" data-w="${n}" aria-pressed="false" lang="ar">${esc(w.ar)}</button>`).join("")}</div><div class="why" id="why">Tap a word to see what kind it is.</div><p class="attr">Glosses: quran.com word by word</p>`;
+  if(s.type==="quiz"){const q=s.quiz;h+=(q.ar?(q.ar.length>20?`<div class="qa" lang="ar" translate="no">${esc(q.ar)}</div>`:`<div class="focus"><span class="q" lang="ar">${esc(q.ar)}</span></div>`):"")+`<p>${arw(esc(q.q))}</p><div class="opts">${q.options.map((o,n)=>`<button class="opt" data-o="${n}"><span>${esc(o.t)}</span>${o.ar?`<span class="ar" lang="ar" dir="rtl">${esc(o.ar)}</span>`:""}</button>`).join("")}</div><div class="fb" id="fb" hidden></div>`}
+  return h;
+}
+function renderPhone(){
+  const les=cur(), s=les.steps[i], n=les.steps.length;
+  document.getElementById("screen").innerHTML=screen(s);
+  document.getElementById("screen").scrollTop=0;
+  document.getElementById("progi").style.width=((i+1)/n*100)+"%";
+  document.getElementById("pcount").textContent=`${i+1} of ${n}`;
+  document.getElementById("back").disabled=i===0;
+  document.getElementById("next").textContent=i===n-1?"Finish":"Continue";
+  document.querySelectorAll(".step").forEach((e,k)=>e.classList.toggle("cur",k===i));
+}
+function renderProof(){
+  const les=cur();
+  document.getElementById("ptitle").textContent=`${LS[li].name}${v?", "+VN[v]:""}: ${les.title}`;
+  document.getElementById("pmeta").textContent=`${les.approach}. About ${les.minutes} minutes. Goal: ${les.goal}.${les.prerequisites?" Assumes: "+les.prerequisites+".":""} Status: ${les.status}.`;
+  document.getElementById("steps").innerHTML=les.steps.map((s,n)=>{
+    let h=`<div class="step" id="s${n}"><button class="num" data-go="${n}" aria-label="Show step ${n+1} in the preview">${n+1}</button><div>`;
+    h+=`<h3>${arw(esc(s.title))}<small>${TYPE[s.type]||s.type}</small></h3>`;
+    h+=`${s.example?`<div class="ex"><span class="ar" lang="ar" dir="rtl" translate="no">${esc(s.example.ar)}</span><span class="en">${esc(s.example.en)}</span></div>`:""}`;
+    if(s.ayah) h+=`<p class="ar q" lang="ar" dir="rtl" translate="no">${esc(AY[s.ayah].ar)} <small>(${esc(s.ayah)})</small></p>`;
+    if(s.quiz&&s.quiz.ar&&s.quiz.ar.length>20) h+=`<p class="ar q" lang="ar" dir="rtl" translate="no">${esc(s.quiz.ar)}</p>`;
+    if(s.focus) h+=`<p><span class="ar" lang="ar" dir="rtl">${esc(s.focus.ar)}</span> · ${esc(s.focus.kind.split("+").map(k=>KIND[k]).join(" + "))}</p>`;
+    if(s.body) h+=md(s.body);
+    h+=cards(s.cards)+quote(s.quote);
+    if(s.words) h+=`<div class="cards">${s.words.map(w=>`<div class="card k-${w.kind}"><b>${esc(w.label||KIND[w.kind])}: ${esc(w.gloss)}</b><span class="ar" lang="ar" dir="rtl">${esc(w.ar)}</span><span>${esc(w.why)}</span></div>`).join("")}</div>`;
+    if(s.quiz) h+=`<p>${arw(esc(s.quiz.q))}</p><ul>${s.quiz.options.map(o=>`<li>${o.ok?"<b>✓ ":""}${esc(o.t)}${o.ar?` <span class="ar" lang="ar" dir="rtl">${esc(o.ar)}</span>`:""}${o.ok?"</b>":""}. <span style="color:var(--mute)">${esc(o.fb)}</span></li>`).join("")}</ul>`;
+    if(s.sources) h+=`<p class="src">Sources: ${s.sources.map(x=>esc(srcName(x))).join(", ")}</p>`;
+    if(s.reviewer) h+=`<div class="chk"><b>For the reviewer</b>${arw(esc(s.reviewer))}</div>`;
+    h+=`<textarea data-n="${n}" rows="1" placeholder="Your note on step ${n+1}" aria-label="Your note on step ${n+1}">${esc(store.get(nk(n)))}</textarea></div></div>`;
+    return h;
+  }).join("");
+  document.getElementById("srcs").innerHTML=Object.entries(les.sources).map(([k,x])=>`<li>${esc(x)}</li>`).join("");
+}
+function renderOrder(){
+  const vs=LS[li].variants;document.getElementById("order").innerHTML=Object.keys(vs).map(x=>`<div class="orow"><b>${x||"·"}</b>${vs[x].steps.map(s=>`<span class="chip${s.type==="insight"?" hit":""}">${TYPE[s.type]}</span>`).join("")}</div>`).join("");
+}
+function renderNav(){
+  document.getElementById("lessons").innerHTML=LS.map((l,k)=>`<button data-l="${k}" aria-pressed="${k===li}">${esc(l.name)}<small>${esc(l.sub)}</small></button>`).join("");
+  const vs=Object.keys(LS[li].variants), vEl=document.getElementById("variants");
+  vEl.hidden=vs.length<2;
+  vEl.innerHTML=vs.length<2?"":vs.map(x=>`<button data-v="${x}" aria-pressed="${x===v}">${VN[x]}<small>${esc(LS[li].variants[x].approach.split(":")[0])}</small></button>`).join("");
+  document.getElementById("lsub").textContent=LS[li].blurb;
+}
+function go(l,x){li=l;const vs=Object.keys(LS[li].variants);v=vs.includes(x)?x:vs[0];i=0;
+  history.replaceState(null,"","#"+LS[li].key+(vs.length>1?"-"+v.toLowerCase():""));
+  renderNav();renderOrder();renderProof();renderPhone();document.getElementById("copyout").style.display="none"}
+function fromHash(){const h=location.hash.slice(1).toLowerCase();if(h==="a"||h==="b")return[0,h.toUpperCase()];
+  const [k,x]=h.split("-");const n=LS.findIndex(l=>l.key===k);return n<0?[0,"A"]:[n,(x||"").toUpperCase()]}
+
+document.getElementById("lessons").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b)go(+b.dataset.l,"A")});
+document.getElementById("variants").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)go(li,b.dataset.v)});
+window.addEventListener("hashchange",()=>{const [n,x]=fromHash();if(n!==li||(x&&x!==v))go(n,x)});
+document.getElementById("back").addEventListener("click",()=>{if(i>0){i--;renderPhone()}});
+document.getElementById("next").addEventListener("click",()=>{if(i<cur().steps.length-1){i++;renderPhone()}else{i=0;renderPhone()}});
+document.getElementById("screen").addEventListener("click",e=>{
+  const s=cur().steps[i], w=e.target.closest(".wbtn"), o=e.target.closest(".opt");
+  if(w){const d=s.words[+w.dataset.w];document.querySelectorAll(".wbtn").forEach(b=>b.setAttribute("aria-pressed","false"));w.setAttribute("aria-pressed","true");w.classList.add("k-"+d.kind);
+    const why=document.getElementById("why");why.innerHTML=`<span class="tag k-${d.kind}">${KIND[d.kind]}</span><span class="ar" lang="ar" dir="rtl">${esc(d.ar)}</span> · ${esc(d.gloss)}<br>${esc(d.why)}`}
+  if(o){const d=s.quiz.options[+o.dataset.o];document.querySelectorAll(".opt").forEach(b=>b.classList.remove("ok","no"));o.classList.add(d.ok?"ok":"no");const fb=document.getElementById("fb");fb.hidden=false;fb.innerHTML=arw(esc(d.fb))}
+});
+document.getElementById("steps").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){i=+b.dataset.go;renderPhone()}});
+document.getElementById("steps").addEventListener("input",e=>{const t=e.target;if(t.dataset.n!==undefined)store.set(nk(t.dataset.n),t.value)});
+document.getElementById("clear").addEventListener("click",()=>{cur().steps.forEach((s,n)=>store.set(nk(n),""));renderProof();renderPhone()});
+document.getElementById("copy").addEventListener("click",async()=>{
+  const lines=cur().steps.map((s,n)=>{const x=store.get(nk(n)).trim();return x?`Step ${n+1} (${s.title}): ${x}`:""}).filter(Boolean);
+  const txt=`${LS[li].name}${v?", version "+v:""} notes:\n`+(lines.length?lines.join("\n"):"(no notes yet)");
+  const out=document.getElementById("copyout");out.value=txt;
+  try{await navigator.clipboard.writeText(txt);document.getElementById("copy").textContent="Copied"}catch(err){out.style.display="block";out.select()}
+  setTimeout(()=>document.getElementById("copy").textContent="Copy my notes",1800);
+});
+{const [n,x]=fromHash();go(n,x)}
+}
+</script>
+</body>
+</html>
