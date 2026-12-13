@@ -219,3 +219,40 @@ p{margin:0 0 10px}
 .screen{text-wrap:pretty}
 .about{font-size:17px;line-height:1.6;margin:4px 0 12px}
 .inls{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 16px 6px}.inls>span{display:block;font-size:12px;font-weight:600;color:var(--gtext)}.inls ul{margin:6px 0 0;padding-inline-start:20px;list-style:disc}.inls li::marker{color:var(--gtext)}.inls li{margin:0 0 6px}
+
+/* Path screen [2026-12-14]: next lesson, gentle streak, salah meter, modules */
+.today{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:6px 0 12px}
+.eyebrow{margin:0;font-size:13px;font-weight:600;color:var(--gtext)}
+.today h2{margin:2px 0 10px}
+.cta{display:block;width:100%;min-height:52px;border-radius:14px;border:0;background:var(--acc);color:var(--onacc);font-weight:600;font-size:18px}
+.streak{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.streak small{display:block;color:var(--mute);font-size:13px}
+.streak ol{display:flex;gap:6px;list-style:none;margin:0;padding:0;font-size:11px;color:var(--mute);text-align:center}
+.streak li i{display:block;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);margin:0 auto 2px}
+.streak li.on i{background:var(--acc);border-color:var(--acc)}.streak li.now{color:var(--ink);font-weight:600}
+.meter{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 14px}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.mh span{color:var(--gtext);font-weight:600;white-space:nowrap}
+.ms{margin:4px 0 8px;font-size:14px;color:var(--mute);line-height:1.45}
+.fat{font-family:"Scheherazade New","Noto Naskh Arabic",serif;font-size:22px;line-height:1.9;color:var(--mute)}
+.fat p{margin:0}.fat .lit{color:var(--gtext);font-weight:700}.fat small{font-family:Lexend,system-ui,sans-serif;font-size:11px;margin-inline-start:2px;color:var(--mute)}
+.pathh{font-size:17px;margin:4px 0 2px}
+.modh{margin:12px 0 0;font-size:13px;font-weight:600;color:var(--mute)}
+.lsn.fin b::after{content:" ✓";color:var(--gtext)}
+.soon{margin:8px 0;padding:10px 14px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mute);font-size:15px}.soon small{display:block;font-size:13px}
+
+/* AI tutor [F, MVP] */
+.askbtn{display:block;width:100%;margin:14px 0 4px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:14px;background:none;color:var(--mute);font-size:14px;text-align:center}
+.askbtn b{color:var(--gtext)}
+.tu{display:flex;flex-direction:column;max-height:85%}
+.tunote{margin:2px 0 8px;font-size:13px;color:var(--mute)}
+.tulog{overflow-y:auto;flex:1;min-height:0}
+.tulog p{margin:6px 0;padding:10px 12px;border-radius:14px;font-size:15px;line-height:1.5;white-space:pre-wrap}
+.tuq{background:var(--ism2);margin-inline-start:15%!important}
+.tua{background:var(--bg);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{border:1.5px solid var(--acc);background:none;color:var(--gtext);border-radius:99px;padding:8px 12px;font-size:14px;min-height:40px}
+.tuin{display:flex;gap:8px;margin-top:8px}
+.tuin input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+.tuin input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.tuin button{border:0;border-radius:12px;background:var(--acc);color:var(--onacc);font-weight:600;padding:0 16px;min-height:46px}
+.tuin button:disabled{opacity:.45}

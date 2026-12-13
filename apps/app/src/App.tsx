@@ -3,7 +3,9 @@
  */
 import type { BundledLesson, Manifest } from "@maani-arabic/content";
 import { useEffect, useState } from "react";
+import { FATIHA, litWords, TOTAL_WORDS } from "./lib/fatiha";
 import { getAll, markComplete, progressKey, resumeState, saveState } from "./lib/progress";
+import { recordToday, streak } from "./lib/streak";
 import { setSetting, useSettings, type Settings } from "./lib/settings";
 import { Player } from "./player/Player";
 
@@ -46,7 +48,10 @@ export function App() {
         base={BASE}
         initial={resumeState(LANG, open)}
         onSave={(s) => saveState(LANG, open, s)}
-        onComplete={(sc) => markComplete(LANG, open, sc)}
+        onComplete={(sc) => {
+          markComplete(LANG, open, sc);
+          recordToday();
+        }}
         onExit={() => {
           setOpen(null);
           bump((n) => n + 1);
@@ -60,6 +65,14 @@ export function App() {
   if (!settings.modeChosen) return <ChooseMode />;
 
   const prog = getAll();
+  const lessons = manifest?.lessons.filter((l) => l.course || import.meta.env.DEV) ?? [];
+  const isDone = (id: string) => prog[progressKey(LANG, id)]?.status === "completed";
+  const done = new Set(lessons.filter((l) => isDone(l.id)).map((l) => l.id));
+  const next = lessons.find((l) => !isDone(l.id));
+  const nextStarted = next && prog[progressKey(LANG, next.id)];
+  const lit = litWords(done);
+  const st = streak();
+  const modules = [...new Set(lessons.map((l) => l.course?.module ?? -1))];
   return (
     <div className="app">
       <div className="top">
@@ -72,30 +85,103 @@ export function App() {
       </div>
       <div className="screen">
         <div className="inner">
-          <h2>Your path</h2>
           {error && <p className="fb">Couldn't load lessons ({error}). Check your connection and try again.</p>}
           {!manifest && !error && <p className="hint">Loading…</p>}
-          {manifest?.lessons.filter((l) => l.course || import.meta.env.DEV).map((l, n) => {
-            const p = prog[progressKey(LANG, l.id)];
-            const state = p?.status === "completed" ? "Done" : p ? "In progress" : `${l.minutes} min`;
-            return (
-              <button key={l.id} className={`lsn${p?.status === "completed" ? " cur" : ""}`} onClick={() => void start(l.id)}>
-                <b>
-                  {l.course ? `Lesson ${l.course.lesson}` : `Preview ${n + 1}`} · {l.title}
-                </b>
-                <small>
-                  {state}
-                  {p?.bestScore ? ` · best ${p.bestScore.right} of ${p.bestScore.total}` : ""}
-                </small>
-              </button>
-            );
-          })}
+          {manifest && (
+            <>
+              <section className="today">
+                <p className="eyebrow">{next ? (nextStarted ? "Pick up where you left off" : done.size ? "Your next lesson" : "Start here") : "All lessons done"}</p>
+                {next ? (
+                  <>
+                    <h2>
+                      {next.course ? `Lesson ${next.course.lesson}: ` : ""}
+                      {next.title}
+                    </h2>
+                    <button className="cta" onClick={() => void start(next.id)}>
+                      {nextStarted ? "Continue" : "Start"} · {next.minutes} min
+                    </button>
+                  </>
+                ) : (
+                  <h2>You've finished every lesson so far. New lessons are on the way.</h2>
+                )}
+                <div className="streak" aria-label={`${st.days} day streak`}>
+                  <span>
+                    <b>{st.days}</b> {st.days === 1 ? "day" : "days"} in a row
+                    <small>{st.today ? "Today's done. See you tomorrow." : st.days ? "One short lesson keeps it going." : "Learn a little most days. Missing one is fine."}</small>
+                  </span>
+                  <ol>
+                    {st.week.map((d, k) => (
+                      <li key={k} className={`${d.done ? "on" : ""}${d.isToday ? " now" : ""}`}>
+                        <i />
+                        {d.label}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </section>
+
+              <section className="meter" aria-labelledby="meterT">
+                <div className="mh">
+                  <b id="meterT">Your salah, word by word</b>
+                  <span>
+                    {lit.size} of {TOTAL_WORDS}
+                  </span>
+                </div>
+                <p className="ms">The words of Al-Fātiḥah you can now explain: what kind of word each is, and why it's there. Each lesson lights up more.</p>
+                <div className="fat" lang="ar" dir="rtl" translate="no">
+                  {FATIHA.map((a) => (
+                    <p key={a.ayah}>
+                      {a.words.map((w, i) => (
+                        <span key={i} className={lit.has(`${a.ayah}#${i}`) ? "lit" : undefined}>
+                          {w}{" "}
+                        </span>
+                      ))}
+                      <small>{a.ayah.split(":")[1]}</small>
+                    </p>
+                  ))}
+                </div>
+              </section>
+
+              <h3 className="pathh">Your path · Stage 1: Al-Fātiḥah</h3>
+              {modules.map((m) => (
+                <section key={m} className="mod">
+                  <p className="modh">{MODULES[m] ?? "Previews"}</p>
+                  {lessons
+                    .filter((l) => (l.course?.module ?? -1) === m)
+                    .map((l, n) => {
+                      const p = prog[progressKey(LANG, l.id)];
+                      const state = p?.status === "completed" ? "Done" : p ? "In progress" : `${l.minutes} min`;
+                      return (
+                        <button key={l.id} className={`lsn${p?.status === "completed" ? " fin" : ""}${next?.id === l.id ? " cur" : ""}`} onClick={() => void start(l.id)}>
+                          <b>
+                            {l.course ? `Lesson ${l.course.lesson}` : `Preview ${n + 1}`} · {l.title}
+                          </b>
+                          <small>
+                            {state}
+                            {p?.bestScore ? ` · best ${p.bestScore.right} of ${p.bestScore.total}` : ""}
+                          </small>
+                        </button>
+                      );
+                    })}
+                </section>
+              ))}
+              {COMING.map((m) => (
+                <p key={m} className="soon">
+                  {m} <small>Coming next</small>
+                </p>
+              ))}
+            </>
+          )}
         </div>
       </div>
       {showSettings && <SettingsSheet onClose={() => setShowSettings(false)} />}
     </div>
   );
 }
+
+/** Module names from syllabus.md, Stage 1. */
+const MODULES: Record<number, string> = { 0: "Module 0 · Start here", 1: "Module 1 · Naming words", 2: "Module 2 · Linking words" };
+const COMING = ["Module 3 · Action words", "Module 4 · Endings that change", "Module 5 · One, two, many"];
 
 /** First launch [F, 2026-12-14]: some learners prefer reading, others listening. Changeable any time. */
 function ChooseMode() {

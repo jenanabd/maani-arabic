@@ -5,6 +5,7 @@ import { cue, type Cue } from "../lib/feedback";
 import { Rich } from "../lib/Rich";
 import { reducedMotion, useSettings } from "../lib/settings";
 import { track } from "../lib/track";
+import { context, SUGGESTIONS, tutorError, useTutor, type Msg, type Sample } from "../lib/tutor";
 import { BuildBody, ChallengeBody, CompareBody, FillBody, IntroBody, MatchBody, MissingBody, OrderBody, PatternBody, QuizBody, SortBody, SplitBody, SpotBody, TapBody, TilesBody } from "./Cards";
 import { complete, score, stageProgress, step, type Action, type LessonState } from "./state";
 import { useTeacherVoice } from "./useTeacherVoice";
@@ -27,6 +28,8 @@ export function Player({ lesson: L, base, initial, onSave, onComplete, onExit, n
   const [st, setSt] = useState(initial);
   const [just, setJust] = useState("");
   const [sheet, setSheet] = useState(false);
+  const [ask, setAsk] = useState(false);
+  const tutor = useTutor();
   const settings = useSettings();
   const c = L.cards[st.i]!;
   const isDone = c.type === "done";
@@ -78,8 +81,11 @@ export function Player({ lesson: L, base, initial, onSave, onComplete, onExit, n
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") return setSheet(false);
-      if (sheet || (e.target as Element | null)?.closest?.("button")) return;
+      if (e.key === "Escape") {
+        setAsk(false);
+        return setSheet(false);
+      }
+      if (sheet || ask || (e.target as Element | null)?.closest?.("button")) return;
       if (e.key === "ArrowRight" && canGo && !waiting) act({ t: "go", d: 1 });
       if (e.key === "ArrowLeft") act({ t: "go", d: -1 });
     };
@@ -147,6 +153,11 @@ export function Player({ lesson: L, base, initial, onSave, onComplete, onExit, n
       <div className="screen" ref={screenRef} aria-live="polite">
         <div className="inner">
           {isDone ? <Done c={c} st={st} burst={just === "done"} /> : <CardView c={c} st={st} just={just} act={act} ayahs={L.ayahs} reading={reading} />}
+          {tutor && !isDone && (
+            <button className="askbtn" onClick={() => setAsk(true)}>
+              Question about this card? <b>Ask the tutor</b>
+            </button>
+          )}
         </div>
       </div>
 
@@ -169,6 +180,16 @@ export function Player({ lesson: L, base, initial, onSave, onComplete, onExit, n
           {waiting && canGo ? "Listening…" : nextText}
         </button>
       </div>
+
+      {ask && tutor && (
+        <Tutor
+          key={st.i}
+          sample={tutor}
+          ctx={context(L, c, canGo)}
+          onClose={() => setAsk(false)}
+          onAsk={(q) => ev("tutor_asked", { suggested: SUGGESTIONS.includes(q) })}
+        />
+      )}
 
       {sheet && (
         <div className="sheet" onClick={(e) => e.target === e.currentTarget && setSheet(false)}>
@@ -354,5 +375,92 @@ function SpeakerIcon({ off }: { off: boolean }) {
         <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
       )}
     </svg>
+  );
+}
+
+/** The tutor sheet: suggested questions, a free question, and the answer, streamed. One short conversation per card. */
+function Tutor({ sample, ctx, onClose, onAsk }: { sample: Sample; ctx: string; onClose: () => void; onAsk: (q: string) => void }) {
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [draft, setDraft] = useState("");
+  const [live, setLive] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const endRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    closeRef.current?.focus();
+  }, []);
+  useEffect(() => {
+    endRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [msgs, live]);
+
+  const send = async (q: string) => {
+    const question = q.trim().slice(0, 500);
+    if (!question || busy) return;
+    onAsk(question);
+    const history: Msg[] = [...msgs, { role: "user", content: question }];
+    setMsgs(history);
+    setDraft("");
+    setErr("");
+    setBusy(true);
+    setLive("");
+    // The first message carries the lesson and card; follow-ups keep the thread.
+    const input: Msg[] = history.map((m, i) => (i === 0 ? { role: "user", content: `${ctx}\n\nLEARNER'S QUESTION: ${m.content}` } : m));
+    try {
+      const r = await sample(input, { onText: ({ text }) => setLive(text), modelTier: "default", cache: false });
+      setMsgs([...history, { role: "assistant", content: r.text.trim() }]);
+    } catch (e) {
+      setErr(tutorError(e));
+      setMsgs(msgs);
+      setDraft(question);
+    } finally {
+      setLive("");
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="sheet" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="sh tu" role="dialog" aria-modal="true" aria-labelledby="tuT">
+        <div className="shh">
+          <b id="tuT">Ask the tutor</b>
+          <button ref={closeRef} className="link" onClick={onClose}>
+            Close
+          </button>
+        </div>
+        <p className="tunote">AI answers about this card. They can be wrong: check anything important with a teacher.</p>
+        <div className="tulog" aria-live="polite">
+          {msgs.map((m, i) => (
+            <p key={i} className={m.role === "user" ? "tuq" : "tua"}>
+              {m.role === "user" ? m.content : <Rich text={m.content} />}
+            </p>
+          ))}
+          {busy && <p className="tua">{live ? <Rich text={live} /> : "Thinking…"}</p>}
+          {err && <p className="fb">{err}</p>}
+          <div ref={endRef} />
+        </div>
+        {!msgs.length && !busy && (
+          <div className="chips">
+            {SUGGESTIONS.map((q) => (
+              <button key={q} className="chip" onClick={() => void send(q)}>
+                {q}
+              </button>
+            ))}
+          </div>
+        )}
+        <form
+          className="tuin"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void send(draft);
+          }}
+        >
+          <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Ask in any language…" aria-label="Your question" maxLength={500} disabled={busy} />
+          <button type="submit" disabled={busy || !draft.trim()}>
+            Ask
+          </button>
+        </form>
+      </div>
+    </div>
   );
 }
