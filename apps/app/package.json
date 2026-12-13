@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test",
-    "review": "playwright test -c playwright.review.config.ts"
+    "review": "playwright test -c playwright.review.config.ts",
+    "live": "playwright test -c playwright.live.config.ts"
   },
   "dependencies": {
     "@maani-arabic/content": "*",

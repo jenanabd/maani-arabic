@@ -16,3 +16,5 @@ content/voice/board.html
 # Private notes, kept off the public repo: correspondence with Bayyinah and the competitor teardown
 bayyinah-permission-email.md
 bayyinah-teardown.md
+# Vercel CLI link (per machine)
+.vercel

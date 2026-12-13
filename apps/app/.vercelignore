@@ -1,0 +1,18 @@
+# Upload only the built app (dist/), the tutor function (api/) and vercel.json. Build first: npm run build (repo root).
+# Patterns start with / so they only match this folder's top level, not files inside dist/.
+/node_modules
+/src
+/test
+/e2e
+/review
+/review-results
+/e2e-results
+/public
+/index.html
+/*.config.ts
+/tsconfig.json
+/package.json
+/dist/content/en/lessons/demo-*
+/dist/content/en/audio/demo-*
+.env*
+.vercel

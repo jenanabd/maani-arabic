@@ -5,7 +5,7 @@ import { cue, type Cue } from "../lib/feedback";
 import { Rich } from "../lib/Rich";
 import { reducedMotion, useSettings } from "../lib/settings";
 import { track } from "../lib/track";
-import { context, SUGGESTIONS, tutorError, useTutor, type Msg, type Sample } from "../lib/tutor";
+import { context, SUGGESTIONS, tutorError, useTutor, type Ask, type Msg } from "../lib/tutor";
 import { BuildBody, ChallengeBody, CompareBody, FillBody, IntroBody, MatchBody, MissingBody, OrderBody, PatternBody, QuizBody, SortBody, SplitBody, SpotBody, TapBody, TilesBody } from "./Cards";
 import { complete, score, stageProgress, step, type Action, type LessonState } from "./state";
 import { useTeacherVoice } from "./useTeacherVoice";
@@ -184,7 +184,7 @@ export function Player({ lesson: L, base, initial, onSave, onComplete, onExit, n
       {ask && tutor && (
         <Tutor
           key={st.i}
-          sample={tutor}
+          ask={tutor}
           ctx={context(L, c, canGo)}
           onClose={() => setAsk(false)}
           onAsk={(q) => ev("tutor_asked", { suggested: SUGGESTIONS.includes(q) })}
@@ -379,7 +379,7 @@ function SpeakerIcon({ off }: { off: boolean }) {
 }
 
 /** The tutor sheet: suggested questions, a free question, and the answer, streamed. One short conversation per card. */
-function Tutor({ sample, ctx, onClose, onAsk }: { sample: Sample; ctx: string; onClose: () => void; onAsk: (q: string) => void }) {
+function Tutor({ ask, ctx, onClose, onAsk }: { ask: Ask; ctx: string; onClose: () => void; onAsk: (q: string) => void }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [draft, setDraft] = useState("");
   const [live, setLive] = useState("");
@@ -404,11 +404,9 @@ function Tutor({ sample, ctx, onClose, onAsk }: { sample: Sample; ctx: string; o
     setErr("");
     setBusy(true);
     setLive("");
-    // The first message carries the lesson and card; follow-ups keep the thread.
-    const input: Msg[] = history.map((m, i) => (i === 0 ? { role: "user", content: `${ctx}\n\nLEARNER'S QUESTION: ${m.content}` } : m));
     try {
-      const r = await sample(input, { onText: ({ text }) => setLive(text), modelTier: "default", cache: false });
-      setMsgs([...history, { role: "assistant", content: r.text.trim() }]);
+      const text = await ask(ctx, history, setLive);
+      setMsgs([...history, { role: "assistant", content: text.trim() }]);
     } catch (e) {
       setErr(tutorError(e));
       setMsgs(msgs);

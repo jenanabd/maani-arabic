@@ -51,3 +51,23 @@ test("no tutor button without the host", async ({ page }) => {
   await page.locator(".lsn", { hasText: "Words that name things" }).click();
   await expect(page.locator(".askbtn")).toHaveCount(0);
 });
+
+test("tutor through the server function (Vercel)", async ({ page }) => {
+  const sent: unknown[] = [];
+  await page.route("**/api/tutor", async (route) => {
+    if (route.request().method() === "GET") return route.fulfill({ json: { ready: true } });
+    sent.push(route.request().postDataJSON());
+    return route.fulfill({ json: { text: "An **ism** names something. Here, *Lord* names Allah." } });
+  });
+  await page.addInitScript(() => localStorage.setItem("maani-ar:settings", JSON.stringify({ lessonMode: "read", modeChosen: true })));
+  await page.goto("/");
+  await page.locator(".lsn", { hasText: "Words that name things" }).click();
+  await page.locator(".askbtn").click();
+  await page.locator(".tuin input").fill("Is mercy really a naming word?");
+  await page.locator(".tuin button").click();
+  await expect(page.locator(".tua")).toContainText("names Allah");
+  const body = sent[0] as { context: string; messages: { role: string; content: string }[] };
+  expect(body.messages).toEqual([{ role: "user", content: "Is mercy really a naming word?" }]);
+  expect(body.context).toContain("LESSON: Words that name things");
+  expect(body.context).not.toContain("You are the tutor"); // the rules live on the server
+});
