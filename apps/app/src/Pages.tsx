@@ -7,6 +7,7 @@
  */
 import type { Manifest, ManifestEntry } from "@maani-arabic/content";
 import type { ReactNode } from "react";
+import { STAGE1_MODULES, STAGES } from "./lib/course";
 import { FATIHA, TOTAL_WORDS } from "./lib/fatiha";
 import type { LessonProgress } from "./lib/progress";
 import type { Account } from "./lib/quranid";
@@ -43,12 +44,7 @@ const Flame = () => (
 );
 
 /** Module names from syllabus.md, Stage 1. */
-export const MODULES: Record<number, string> = { 0: "Start here", 1: "Naming words", 2: "Linking words" };
-const COMING = [
-  ["Module 3", "Action words"],
-  ["Module 4", "Endings that change"],
-  ["Module 5", "One, two, many"],
-];
+export const MODULES: Record<number, string> = Object.fromEntries(STAGE1_MODULES.map((m) => [m.n, m.title]));
 
 export type Data = {
   manifest: Manifest;
@@ -184,66 +180,119 @@ export function TodayPage(d: Data) {
 }
 
 export function LearnPage(d: Data) {
-  const modules = [...new Set(d.lessons.map((l) => l.course?.module ?? -1))];
+  const total = STAGE1_MODULES.reduce((n, m) => n + m.lessons, 0);
+  const ready = new Set(d.lessons.map((l) => l.course?.module ?? -1));
+  const s1 = STAGES[0]!;
+  const previews = d.lessons.filter((l) => !l.course);
+  const lessonRows = (ls: ManifestEntry[]) => (
+    <ol className="path">
+      {ls.map((l) => {
+        const p = d.prog[d.pkey(l.id)];
+        const isDone = p?.status === "completed";
+        const cur = d.next?.id === l.id;
+        const meta = isDone ? `Done${p?.bestScore ? ` · best ${p.bestScore.right} of ${p.bestScore.total}` : ""}` : p ? "In progress" : `${l.minutes} min`;
+        return (
+          <li key={l.id} className={isDone ? "fin" : cur ? "cur" : undefined}>
+            <button className={`lsn${isDone ? " fin" : ""}${cur ? " cur" : ""}`} onClick={() => d.start(l.id)}>
+              <span className="node">{isDone ? <Check /> : (l.course?.lesson ?? "•")}</span>
+              <span className="lt">
+                <b>{l.title}</b>
+                <small>
+                  {lessonLabel(l)} · {meta}
+                </small>
+              </span>
+              {cur && <span className="go2">{p ? "Continue" : "Start"}</span>}
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
   return (
     <>
-      <Header title="Learn" sub="Stage 1 · Your salah: Al-Fātiḥah" right={<span className="pcount">{d.done.size}/{d.lessons.length}</span>} />
-      <div className="mbar big" aria-hidden="true">
-        <i style={{ width: `${Math.round((d.done.size / Math.max(1, d.lessons.length)) * 100)}%` }} />
-      </div>
-      {modules.map((m) => {
-        const ls = d.lessons.filter((l) => (l.course?.module ?? -1) === m);
+      <Header title="Learn" sub="6 stages: from your salah to reading on your own" />
+      <section className="hero s1">
+        <p className="eyebrow">Stage 1 · Now learning</p>
+        <h2>{s1.title}</h2>
+        <p className="meta">
+          {s1.subject} · {STAGE1_MODULES.length} modules · {total} lessons
+        </p>
+        <div className="mbar" aria-hidden="true">
+          <i style={{ width: `${Math.max(2, Math.round((d.done.size / total) * 100))}%` }} />
+        </div>
+        <p className="hnote">
+          {d.done.size} of {total} lessons done · {d.lessons.filter((l) => l.course).length} open now
+        </p>
+      </section>
+
+      {STAGE1_MODULES.filter((m) => ready.has(m.n)).map((m) => {
+        const ls = d.lessons.filter((l) => l.course?.module === m.n);
         const fin = ls.filter((l) => d.done.has(l.id)).length;
         return (
-          <section key={m} className="mod">
+          <section key={m.n} className="mod">
             <div className="modh">
               <span>
-                <small>{m >= 0 ? `Module ${m}` : "Previews"}</small>
-                <b>{MODULES[m] ?? "Lesson previews"}</b>
+                <small>
+                  Module {m.n} · {m.ayahs}
+                </small>
+                <b>{m.title}</b>
               </span>
               <span className="modc">
                 {fin}/{ls.length}
               </span>
             </div>
-            <ol className="path">
-              {ls.map((l) => {
-                const p = d.prog[d.pkey(l.id)];
-                const isDone = p?.status === "completed";
-                const cur = d.next?.id === l.id;
-                const meta = isDone ? `Done${p?.bestScore ? ` · best ${p.bestScore.right} of ${p.bestScore.total}` : ""}` : p ? "In progress" : `${l.minutes} min`;
-                return (
-                  <li key={l.id} className={isDone ? "fin" : cur ? "cur" : undefined}>
-                    <button className={`lsn${isDone ? " fin" : ""}${cur ? " cur" : ""}`} onClick={() => d.start(l.id)}>
-                      <span className="node">{isDone ? <Check /> : (l.course?.lesson ?? "•")}</span>
-                      <span className="lt">
-                        <b>{l.title}</b>
-                        <small>
-                          {lessonLabel(l)} · {meta}
-                        </small>
-                      </span>
-                      {cur && <span className="go2">{p ? "Continue" : "Start"}</span>}
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
+            {lessonRows(ls)}
           </section>
         );
       })}
-      <section className="mod">
-        <div className="modh">
-          <span>
-            <small>Coming next</small>
-            <b>More of Stage 1</b>
-          </span>
-        </div>
-        {COMING.map(([k, t]) => (
-          <p key={k} className="soon">
-            <small>{k}</small>
-            {t}
-          </p>
+
+      <h3 className="sech">Still to come in Stage 1</h3>
+      <ul className="cmods card">
+        {STAGE1_MODULES.filter((m) => !ready.has(m.n)).map((m) => (
+          <li key={m.n}>
+            <span className="cn">{m.n}</span>
+            <span className="lt">
+              <b>{m.title}</b>
+              <small>
+                <span className="tag">Coming soon</span> {m.lessons} lessons · {m.ayahs}
+              </small>
+            </span>
+          </li>
         ))}
-      </section>
+      </ul>
+
+      <h3 className="sech">The next stages</h3>
+      {STAGES.slice(1).map((s) => (
+        <details key={s.n} className="stagec card">
+          <summary>
+            <span className="sn">{s.n}</span>
+            <span className="lt">
+              <b>{s.title}</b>
+              <small>
+                <span className="tag">Coming soon</span> {s.subject}
+              </small>
+            </span>
+          </summary>
+          <p className="books">Classical books: {s.books}</p>
+          <ul>
+            {s.topics.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </details>
+      ))}
+
+      {previews.length > 0 && (
+        <section className="mod">
+          <div className="modh">
+            <span>
+              <small>Only on this computer (dev)</small>
+              <b>Lesson previews</b>
+            </span>
+          </div>
+          {lessonRows(previews)}
+        </section>
+      )}
     </>
   );
 }
