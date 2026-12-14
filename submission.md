@@ -4,7 +4,7 @@
 **Code and history:** https://github.com/jenanabd/maani-arabic
 **Demo video:** [add the link]
 
-No sign-in is needed. Open the link on a phone or a laptop. Your progress is saved in your browser (there are no accounts and no database, so we collect no personal data). Questions you ask the tutor go to Google's Gemini so it can answer; we don't store them.
+No sign-in is needed. Open the link on a phone or a laptop. Your progress is saved in your browser (there's no database, so we collect no personal data). Questions you ask the tutor go to Google's Gemini so it can answer; we don't store them.
 
 **Quran track requirement (Quran Foundation's MCP server):** all Quranic text in the app comes from Quran Foundation's MCP server, [quran.ai](https://mcp.quran.ai) ([github.com/quran/quran-mcp](https://github.com/quran/quran-mcp), data from quran.com). `npm run content:quran` fetches again every ayah that the lessons and the salah meter show, with its Sahih International translation, and checks our copy letter for letter. The latest record is `content/quran-check.json`: 19 of 19 checks match, with 0 differences.
 
@@ -29,7 +29,8 @@ You say *al-ḥamdu lillāhi rabbi l-ʿālamīn* at least 17 times a day. A word
 - 13 kinds of exercise: tap the ayah, split a word, build the ayah, sort, match, fill the gap, compare, and more.
 - Read or Listen: a teacher's voice explains each card, or the full explanation is written on it. Lesson 1 is fully voiced.
 - **The salah meter:** Al-Fātiḥah's 29 words light up as lessons teach you to explain them. Progress is measured in your salah, not in points.
-- A gentle day streak that never scolds, following Quran Foundation's guidance.
+- **Daily review with flashcards:** the words and terms each lesson teaches come back as flashcards. Each card shows the word's meaning and its job (naming word or linking word), spaced from 1 to 30 days so they stick. There's also a word bank, and every finished lesson's key takeaways in one place.
+- A gentle day streak that never scolds, following Quran Foundation's guidance. A lesson or a review counts for the day.
 - **An AI tutor on every card** ("Ask the AI tutor"). It answers in the learner's own language, is grounded in that card, gives hints before answers, and is told never to write Quranic text that isn't on the card. It runs on Gemini 3.8 Flash through one small server function, so the AI key never reaches the browser. Anyone with the link can use it, with a fair-use limit (20 questions an hour per person).
 
 **How it deepens the connection with the Quran:** every lesson ends inside an ayah from your salah, with a line to carry into your next prayer ("Say *al-ḥamdu lillāh* knowing: all praise, always.").
