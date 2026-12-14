@@ -28,7 +28,7 @@ export function recordToday() {
 }
 
 /** Days in a row ending today, or ending yesterday if today isn't done yet. */
-export function streak(): { days: number; today: boolean; week: { label: string; done: boolean; isToday: boolean }[] } {
+export function streak(): { days: number; today: boolean; total: number; week: { label: string; done: boolean; isToday: boolean }[] } {
   const set = new Set(load());
   const d = new Date();
   const today = set.has(localDay(d));
@@ -43,5 +43,5 @@ export function streak(): { days: number; today: boolean; week: { label: string;
     x.setDate(x.getDate() - back);
     return { label: x.toLocaleDateString("en", { weekday: "narrow" }), done: set.has(localDay(x)), isToday: back === 0 };
   });
-  return { days, today, week };
+  return { days, today, total: set.size, week };
 }

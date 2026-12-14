@@ -29,7 +29,8 @@ for (const [name, vp, scheme] of [
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     const rev = page.locator(".rev");
-    await expect(rev).toContainText("8 due");
+    await expect(rev).toContainText("8 cards due");
+    await expect(page.locator(".tabbar .badge")).toHaveText("8");
     await rev.screenshot({ path: join(OUT, `home-card-${name}.png`) });
 
     await page.getByRole("button", { name: /Review 8 cards/ }).click();
@@ -50,10 +51,11 @@ for (const [name, vp, scheme] of [
     await page.screenshot({ path: join(OUT, `done-${name}.png`) });
 
     await page.locator(".nav .go").click(); // Back to the path
-    await expect(rev).toContainText("All done");
-    await expect(page.locator(".streak b").first()).toHaveText("1"); // the review counted for today
+    await expect(rev).toContainText("All done for today");
+    await expect(page.locator(".schip")).toContainText("1"); // the review counted for today
 
-    await page.getByRole("button", { name: "Word bank and takeaways" }).click();
+    await page.locator(".tabbar button", { hasText: "Review" }).click();
+    await expect(page.locator(".rv h2")).toHaveText("All caught up");
     await expect(page.locator(".wb li")).toHaveCount(8);
     await page.screenshot({ path: join(OUT, `bank-${name}.png`), fullPage: true });
     await page.getByRole("tab", { name: "Key takeaways" }).click();

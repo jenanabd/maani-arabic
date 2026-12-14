@@ -30,7 +30,7 @@ test("tutor on a small phone", async ({ browser }) => {
           : null,
     };
   });
-  await page.goto("/");
+  await page.goto("/#/learn");
   await page.locator(".lsn", { hasText: "Words that name things" }).click();
   await page.getByRole("button", { name: /Continue/ }).click();
   await expect(page.locator(".askbtn")).toBeVisible();
@@ -47,7 +47,7 @@ test("tutor on a small phone", async ({ browser }) => {
 
 test("no tutor button without the host", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("maani-ar:settings", JSON.stringify({ lessonMode: "read", modeChosen: true })));
-  await page.goto("/");
+  await page.goto("/#/learn");
   await page.locator(".lsn", { hasText: "Words that name things" }).click();
   await expect(page.locator(".askbtn")).toHaveCount(0);
 });
@@ -60,7 +60,7 @@ test("tutor through the server function (Vercel)", async ({ page }) => {
     return route.fulfill({ json: { text: "An **ism** names something. Here, *Lord* names Allah." } });
   });
   await page.addInitScript(() => localStorage.setItem("maani-ar:settings", JSON.stringify({ lessonMode: "read", modeChosen: true })));
-  await page.goto("/");
+  await page.goto("/#/learn");
   await page.locator(".lsn", { hasText: "Words that name things" }).click();
   await page.locator(".askbtn").click();
   await page.locator(".tuin input").fill("Is mercy really a naming word?");

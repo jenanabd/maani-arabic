@@ -6,10 +6,10 @@ import type { BundledLesson, Manifest } from "@maani-arabic/content";
 import { useEffect, useMemo, useState } from "react";
 import { cue } from "./lib/feedback";
 import { Ar, Rich } from "./lib/Rich";
-import { recordToday, streak } from "./lib/streak";
+import { recordToday } from "./lib/streak";
 import { dueItems, grade, ITEMS, roleLabel, unlocked, whenDue, type Item } from "./lib/wordbank";
 
-type Props = { done: Set<string>; manifest: Manifest; base: string; onExit: () => void };
+type Props = { done: Set<string>; manifest: Manifest; onExit: () => void };
 
 const lessonName = (m: Manifest, id: string) => {
   const e = m.lessons.find((l) => l.id === id);
@@ -137,12 +137,12 @@ export function ReviewSession({ done, manifest, onExit }: Props) {
   );
 }
 
-export function WordBank({ done, manifest, base, onExit }: Props) {
+/** The word bank and key takeaways, as a section of the Review tab. */
+export function WordBankBody({ done, manifest, base }: { done: Set<string>; manifest: Manifest; base: string }) {
   const [tab, setTab] = useState<"words" | "takeaways">("words");
   const [lessons, setLessons] = useState<BundledLesson[] | null>(null);
   const items = unlocked(done);
   const ids = manifest.lessons.filter((l) => done.has(l.id)).map((l) => l.id).join(",");
-  const st = streak();
 
   useEffect(() => {
     if (tab !== "takeaways" || lessons) return;
@@ -151,82 +151,65 @@ export function WordBank({ done, manifest, base, onExit }: Props) {
   }, [tab, lessons, ids, base]);
 
   return (
-    <div className="app">
-      <div className="top">
-        <div className="row">
-          <button className="brand" onClick={onExit} aria-label="Back to the path">
-            ‹ Word bank
-          </button>
-        </div>
-        <div className="tabs" role="tablist">
-          <button role="tab" aria-selected={tab === "words"} onClick={() => setTab("words")}>
-            Words and terms
-          </button>
-          <button role="tab" aria-selected={tab === "takeaways"} onClick={() => setTab("takeaways")}>
-            Key takeaways
-          </button>
-        </div>
+    <section className="wbs" aria-label="Word bank and key takeaways">
+      <div className="seg" role="tablist">
+        <button role="tab" aria-selected={tab === "words"} onClick={() => setTab("words")}>
+          Word bank · {items.length}
+        </button>
+        <button role="tab" aria-selected={tab === "takeaways"} onClick={() => setTab("takeaways")}>
+          Key takeaways
+        </button>
       </div>
-      <div className="screen">
-        <div className="inner">
-          <p className="stats">
-            <span>
-              <b>{done.size}</b> lessons
-            </span>
-            <span>
-              <b>{items.length}</b> cards
-            </span>
-            <span>
-              <b>{st.days}</b> {st.days === 1 ? "day" : "days"} in a row
-            </span>
-          </p>
-          {tab === "words" ? (
-            <>
-              {items.length === 0 && <p className="hint">Finish a lesson, and its words and terms appear here.</p>}
-              <ul className="wb">
-                {items.map((it) => {
-                  const role = roleLabel(it.role, done);
-                  return (
-                    <li key={it.id}>
-                      <Ar className="wba">{it.ar}</Ar>
-                      <span>
-                        <b>
-                          {it.latin ? `${it.latin}: ` : ""}
-                          <Rich text={it.back} />
-                        </b>
-                        <small>
-                          {role ? `${role} · ` : ""}
-                          {whenDue(it.id)}
-                        </small>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-              {items.length < ITEMS.length && <p className="hint">{ITEMS.length - items.length} more unlock as you learn.</p>}
-            </>
-          ) : !lessons ? (
-            <p className="hint">Loading…</p>
-          ) : lessons.length === 0 ? (
-            <p className="hint">Finish a lesson, and its key takeaways appear here.</p>
-          ) : (
-            lessons.map((L) => (
-              <section key={L.id} className="inls tk">
-                <span>{lessonName(manifest, L.id)}</span>
-                <ul>
-                  {L.cards
-                    .filter((c) => c.takeaway)
-                    .map((c, k) => (
-                      <li key={k}>
-                        <Rich text={c.takeaway!} />
-                      </li>
-                    ))}
-                </ul>
-              </section>
-            ))
+      {tab === "words" ? (
+        <>
+          {items.length > 0 && (
+            <ul className="wb card">
+              {items.map((it) => {
+                const role = roleLabel(it.role, done);
+                return (
+                  <li key={it.id}>
+                    <Ar className="wba">{it.ar}</Ar>
+                    <span>
+                      <b>
+                        {it.latin ? `${it.latin}: ` : ""}
+                        <Rich text={it.back} />
+                      </b>
+                      <small>
+                        {role ? `${role} · ` : ""}
+                        {whenDue(it.id)}
+                      </small>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           )}
-        </div>
-      </div>
-    </div>
+          {items.length < ITEMS.length && (
+            <p className="hint">
+              {items.length ? `${ITEMS.length - items.length} more unlock as you learn.` : "Finish a lesson, and its words and terms appear here."}
+            </p>
+          )}
+        </>
+      ) : !lessons ? (
+        <p className="hint">Loading…</p>
+      ) : lessons.length === 0 ? (
+        <p className="hint">Finish a lesson, and its key takeaways appear here.</p>
+      ) : (
+        lessons.map((L) => (
+          <section key={L.id} className="inls tk">
+            <span>{lessonName(manifest, L.id)}</span>
+            <ul>
+              {L.cards
+                .filter((c) => c.takeaway)
+                .map((c, k) => (
+                  <li key={k}>
+                    <Rich text={c.takeaway!} />
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))
+      )}
+    </section>
   );
 }

@@ -18,7 +18,7 @@ for (const entry of manifest.lessons.filter((e) => e.course)) {
     await page.addInitScript(() =>
       localStorage.setItem("maani-ar:settings", JSON.stringify({ lessonMode: "read", modeChosen: true, soundEffects: false, haptics: false })),
     );
-    await page.goto("/");
+    await page.goto("/#/learn");
     await page.locator(".lsn", { hasText: L.title }).click();
 
     const bad: string[] = [];

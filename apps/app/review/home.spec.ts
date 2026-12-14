@@ -38,10 +38,16 @@ for (const [name, vp, scheme] of [
       await page.goto("/");
       await page.locator(".meter").waitFor();
       await page.evaluate(() => document.fonts.ready);
-      // The whole scrolling screen, top to bottom.
-      const h = await page.locator(".screen").evaluate((el) => el.scrollHeight);
-      await page.setViewportSize({ width: vp.width, height: Math.min(vp.height + h, 4000) });
-      await page.screenshot({ path: join(OUT, `${who}-${name}.png`), fullPage: true });
+      for (const tab of ["Today", "Learn", "Review", "Profile"]) {
+        await page.locator(".tabbar button", { hasText: tab }).click();
+        await page.locator(".ph h1", { hasText: tab }).waitFor();
+        // First what a visitor sees, then the whole scrolling page.
+        await page.setViewportSize(vp);
+        await page.screenshot({ path: join(OUT, `${who}-${name}-${tab.toLowerCase()}.png`) });
+        const h = await page.locator(".screen").evaluate((el) => el.scrollHeight);
+        await page.setViewportSize({ width: vp.width, height: Math.min(vp.height + h, 4000) });
+        await page.screenshot({ path: join(OUT, `${who}-${name}-${tab.toLowerCase()}-full.png`), fullPage: true });
+      }
       await ctx.close();
     });
   }

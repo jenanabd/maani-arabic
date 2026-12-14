@@ -139,7 +139,7 @@ for (const persona of PERSONAS) {
       const ctx = await browser.newContext({ viewport: persona.viewport, colorScheme: persona.scheme, hasTouch: persona.viewport.width < 600 });
       const p = await ctx.newPage();
       await p.addInitScript((mode) => localStorage.setItem("maani-ar:settings", JSON.stringify({ lessonMode: mode, modeChosen: true, soundEffects: false, haptics: false })), persona.mode);
-      await p.goto("/");
+      await p.goto("/#/learn");
       await p.locator(".lsn", { hasText: L.title }).click();
       for (let i = 0; i < L.cards.length; i++) {
         const c = L.cards[i]!;

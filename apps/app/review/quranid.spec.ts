@@ -43,7 +43,10 @@ test("sign in with Quran ID on a small phone", async ({ browser }) => {
   await page.screenshot({ path: join(OUT, "signed-out.png") });
 
   await btn.click();
-  await expect(page.locator(".acct")).toContainText("Signed in with Quran ID as Amina");
+  await expect(page.locator(".phs")).toHaveText("As-salāmu ʿalaykum, Amina");
+  await page.locator(".tabbar button", { hasText: "Profile" }).click();
+  await expect(page.locator(".acct")).toContainText("Signed in with Quran ID");
+  await expect(page.locator(".acct")).toContainText("Amina");
   const a = s.authorize()!;
   expect(a.origin + a.pathname).toBe("https://oauth2.quran.foundation/oauth2/auth");
   expect(a.searchParams.get("client_id")).toBe("client-1");
@@ -55,13 +58,13 @@ test("sign in with Quran ID on a small phone", async ({ browser }) => {
   const verifier = s.posted[0].verifier as string;
   expect(createHash("sha256").update(verifier).digest("base64url")).toBe(a.searchParams.get("code_challenge"));
   expect(s.posted[0]).toMatchObject({ code: "the-code", redirectUri: "http://localhost:5181/", env: "production" });
-  expect(page.url()).toBe("http://localhost:5181/"); // the code is cleared from the address bar
+  expect(page.url()).toBe("http://localhost:5181/#/profile"); // the code is cleared from the address bar
   await page.screenshot({ path: join(OUT, "signed-in.png") });
 
   await page.reload();
-  await expect(page.locator(".acct")).toContainText("as Amina"); // remembered
+  await expect(page.locator(".acct")).toContainText("Amina"); // remembered
   await page.getByRole("button", { name: "Sign out" }).click();
-  await expect(page.getByRole("button", { name: "Sign in with Quran ID" })).toBeVisible();
+  await expect(page.locator(".acct").getByRole("button", { name: "Sign in with Quran ID" })).toBeVisible();
   expect(errors).toEqual([]);
   await ctx.close();
 });
@@ -78,6 +81,6 @@ test("a cancelled sign-in says so, and nothing is saved", async ({ page }) => {
 test("no Quran ID button until the client id is set", async ({ page }) => {
   await setup(page, "");
   await page.goto("/");
-  await expect(page.locator(".today")).toBeVisible();
+  await expect(page.locator(".hero")).toBeVisible();
   await expect(page.getByRole("button", { name: "Sign in with Quran ID" })).toHaveCount(0);
 });
