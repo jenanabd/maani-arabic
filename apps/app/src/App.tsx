@@ -8,6 +8,8 @@ import { getAll, markComplete, progressKey, resumeState, saveState } from "./lib
 import { recordToday, streak } from "./lib/streak";
 import { setSetting, useSettings, type Settings } from "./lib/settings";
 import { Player } from "./player/Player";
+import { ReviewSession, WordBank } from "./Review";
+import { dueItems, unlocked } from "./lib/wordbank";
 
 const LANG = "en";
 const BASE = `${import.meta.env.BASE_URL}content/${LANG}`;
@@ -23,6 +25,7 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState<BundledLesson | null>(null);
   const [showSettings, setShowSettings] = useState(false);
+  const [view, setView] = useState<"review" | "bank" | null>(null);
   const [, bump] = useState(0);
   const settings = useSettings();
 
@@ -68,6 +71,17 @@ export function App() {
   const lessons = manifest?.lessons.filter((l) => l.course || import.meta.env.DEV) ?? [];
   const isDone = (id: string) => prog[progressKey(LANG, id)]?.status === "completed";
   const done = new Set(lessons.filter((l) => isDone(l.id)).map((l) => l.id));
+
+  if (view && manifest) {
+    const exit = () => {
+      setView(null);
+      bump((n) => n + 1);
+    };
+    const V = view === "review" ? ReviewSession : WordBank;
+    return <V done={done} manifest={manifest} base={BASE} onExit={exit} />;
+  }
+  const bank = unlocked(done);
+  const due = dueItems(done);
   const next = lessons.find((l) => !isDone(l.id));
   const nextStarted = next && prog[progressKey(LANG, next.id)];
   const lit = litWords(done);
@@ -119,6 +133,30 @@ export function App() {
                   </ol>
                 </div>
               </section>
+
+              {bank.length > 0 && (
+                <section className="rev" aria-labelledby="revT">
+                  <div className="mh">
+                    <b id="revT">Daily review</b>
+                    <span>{due.length ? `${due.length} due` : "All done"}</span>
+                  </div>
+                  <p className="ms">
+                    {due.length
+                      ? `Flashcards of the words and terms you've learned, spaced so they stick. About ${Math.max(1, Math.round(due.length / 4))} min.`
+                      : `Nothing due today. Your ${bank.length} cards come back when it's time.`}
+                  </p>
+                  <div className="revb">
+                    {due.length > 0 && (
+                      <button className="cta2" onClick={() => setView("review")}>
+                        Review {due.length} {due.length === 1 ? "card" : "cards"}
+                      </button>
+                    )}
+                    <button className="link" onClick={() => setView("bank")}>
+                      Word bank and takeaways
+                    </button>
+                  </div>
+                </section>
+              )}
 
               <section className="meter" aria-labelledby="meterT">
                 <div className="mh">
@@ -172,7 +210,8 @@ export function App() {
               ))}
               <p className="credit">
                 Quran data provided by Quran Foundation (quran.com): Uthmani text (Ḥafṣ) and the Sahih International translation. Lessons draw on
-                classical public-domain grammar works; the teacher's voice and the tutor are AI.
+                classical public-domain grammar works; the teacher's voice and the tutor are AI.{" "}
+                <a href={`${import.meta.env.BASE_URL}privacy.html`}>Privacy</a> · <a href={`${import.meta.env.BASE_URL}terms.html`}>Terms</a>
               </p>
             </>
           )}

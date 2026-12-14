@@ -155,7 +155,7 @@ export function Player({ lesson: L, base, initial, onSave, onComplete, onExit, n
           {isDone ? <Done c={c} st={st} burst={just === "done"} /> : <CardView c={c} st={st} just={just} act={act} ayahs={L.ayahs} reading={reading} />}
           {tutor && !isDone && (
             <button className="askbtn" onClick={() => setAsk(true)}>
-              Question about this card? <b>Ask the tutor</b>
+              Question about this card? <b>Ask the AI tutor</b>
             </button>
           )}
         </div>
@@ -421,7 +421,7 @@ function Tutor({ ask, ctx, onClose, onAsk }: { ask: Ask; ctx: string; onClose: (
     <div className="sheet" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="sh tu" role="dialog" aria-modal="true" aria-labelledby="tuT">
         <div className="shh">
-          <b id="tuT">Ask the tutor</b>
+          <b id="tuT">Ask the AI tutor</b>
           <button ref={closeRef} className="link" onClick={onClose}>
             Close
           </button>
