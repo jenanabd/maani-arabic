@@ -31,9 +31,17 @@ You say *al-ḥamdu lillāhi rabbi l-ʿālamīn* at least 17 times a day. A word
 - **The salah meter:** Al-Fātiḥah's 29 words light up as lessons teach you to explain them. Progress is measured in your salah, not in points.
 - **Daily review with flashcards:** the words and terms each lesson teaches come back as flashcards. Each card shows the word's meaning and its job (naming word or linking word), spaced from 1 to 30 days so they stick. There's also a word bank, and every finished lesson's key takeaways in one place.
 - A gentle day streak that never scolds, following Quran Foundation's guidance. A lesson or a review counts for the day.
+- **A clear structure:** four tabs. **Today** has your next lesson, today's review and the salah meter. **Learn** has the path. **Review** has the flashcards, word bank and takeaways. **Profile** has Quran ID, progress and settings.
+- **Sign in with Quran ID (optional).** It uses the authorization-code flow with PKCE, and the client secret stays on the server. Quran Foundation reviews production sign-in before a new app may use it. Until that review is done, the app uses Quran ID's test environment (pre-live), labelled as such. It then moves to production by itself, with no code change.
 - **An AI tutor on every card** ("Ask the AI tutor"). It answers in the learner's own language, is grounded in that card, gives hints before answers, and is told never to write Quranic text that isn't on the card. It runs on Gemini 3.8 Flash through one small server function, so the AI key never reaches the browser. Anyone with the link can use it, with a fair-use limit (20 questions an hour per person).
 
 **How it deepens the connection with the Quran:** every lesson ends inside an ayah from your salah, with a line to carry into your next prayer ("Say *al-ḥamdu lillāh* knowing: all praise, always.").
+
+## Technical execution
+- **Two small server functions on Vercel, and no database.** One is the AI tutor, which keeps the Gemini key server-side. It has the tutor's rules, input size limits, 20 questions an hour per visitor and a daily ceiling. The other is the Quran ID code exchange, which keeps the client secret server-side, accepts only exact redirect URIs and checks the token's audience and nonce.
+- **Quran text is checked, not trusted:** `npm run content:quran` compares every ayah the app shows with Quran Foundation's MCP server, letter for letter. The lesson schema and content checks run before every build (`npm run build`).
+- **About 100 automated tests.** There are 39 unit tests: the lesson engine, spaced review, the word bank against the Quran text, and the Quran ID function. There are 45 browser reviews: three test learners walk every lesson on phone and laptop, plus the tabs, flashcards, tutor and a stubbed Quran ID round trip. There are also 22 lesson walks on two phone sizes. The same walk runs against the live site after each deploy.
+- **Privacy by design:** progress stays on the device. The privacy and terms pages are at /privacy.html and /terms.html.
 
 ## Tools, services and datasets
 - **Claude Code (Claude Opus 5.5):** wrote the code, the tests and the first drafts of the lessons, which the founder edits and approves.
@@ -53,5 +61,10 @@ You say *al-ḥamdu lillāhi rabbi l-ʿālamīn* at least 17 times a day. A word
 
 ## Honest limits
 - Lessons 2–11 are new this week. Lesson 1 has the teacher's voice; for the other lessons, Listen mode shows the text.
-- Progress stays on your device: no accounts or sync yet.
+- Progress stays on your device. Signing in with Quran ID doesn't sync progress yet.
 - English only for now. Bangla, Indonesian, Malay, Urdu and Farsi come next.
+
+## What's next
+- Lessons in Bangla, Indonesian, Malay, Urdu and Farsi, and the rest of Stage 1 (action words, endings, one-two-many).
+- Progress that follows you across devices, through Quran Foundation's User APIs once their scopes are approved.
+- **Halaqa rooms:** teachers open a room for their class or halaqa, assign lessons, and the AI tutor helps students between sessions, through Quran Foundation's rooms. We'll talk to teachers first, as we did with learners.

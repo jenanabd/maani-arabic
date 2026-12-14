@@ -18,10 +18,11 @@ For the founder to read while recording. Record on your phone's screen recorder,
 | 1:50 | The compare card | Reveal it. "*I praise* is one person, at one moment. *The praise* is all praise, always. That's the classical scholar al-ʿUkbarī's point, in a 3-minute lesson." |
 | 2:10 | Tap **Listen** to switch to **Read** | "Some people prefer to read: one tap, and the full explanation is on the card." |
 | 2:20 | **Ask the AI tutor**, then "Why does this matter in my salah?" | "Stuck? Ask about this card, in any language. The AI tutor only uses this card's content, says it's AI, and is told never to make up Quranic text." |
-| 2:45 | Finish the lesson, then go back to the path | "Every lesson ends with a line to take into your next prayer." |
-| 3:00 | The path screen: the salah meter | "Progress isn't points. It's your salah: Al-Fātiḥah's 29 words light up as you learn to explain them." Scroll through Modules 1 and 2. "11 lessons so far, from naming words to linking words." Scroll to the footer: "Every ayah comes from Quran Foundation, through its MCP server, and we check our copy letter for letter." |
-| 3:20 | The **Daily review** card on the path: tap Review, then tap the flashcard | "And what you learn comes back. A daily review of flashcards, each showing the word's meaning and its job, spaced so it sticks. It counts for your day, just like a lesson." |
-| 3:35 | A slide or text: the pilot results | "We tested it with our pioneers in two rounds. Round 1, seven testers, said it was too much text, so we rebuilt it. In round 2, 8 out of 9 liked it: one called it 'night and day'." |
-| 3:50 | The app icon or the path screen | "Next: the action word, endings, and lessons in Bangla, Indonesian, Malay, Urdu and Farsi. Maani Arabic: understand the Quran you pray." |
+| 2:45 | Finish the lesson, then **Back to the path**. You land on the **Today** tab | "Every lesson ends with a line to take into your next prayer." |
+| 3:00 | **Today:** scroll to the salah meter | "Progress isn't points. It's your salah: Al-Fātiḥah's 29 words light up as you learn to explain them." |
+| 3:10 | **Today:** the Daily review card, tap **Review**, then tap the flashcard | "And what you learn comes back: flashcards with each word's meaning and its job, spaced so they stick. A review counts for your day, just like a lesson." |
+| 3:25 | Tap the **Learn** tab, scroll the path. Then **Profile**, scroll to About | "11 lessons so far, from naming words to linking words." On Profile: "Sign in with Quran ID, and every ayah comes from Quran Foundation, checked letter for letter." |
+| 3:40 | A slide or text: the pilot results | "We tested it with our pioneers in two rounds. Round 1, seven testers, said it was too much text, so we rebuilt it. In round 2, 8 out of 9 liked it: one called it 'night and day'." |
+| 3:52 | The app icon or the Today tab | "Next: the action word, endings, and lessons in Bangla, Indonesian, Malay, Urdu and Farsi. Maani Arabic: understand the Quran you pray." |
 
 **After recording:** keep it under 4:00. Upload it (YouTube unlisted or Loom), then paste the link into submission.md and the form.
