@@ -54,7 +54,7 @@ test("sign in with Quran ID on a small phone", async ({ browser }) => {
   // The verifier sent to our server must hash to the challenge sent to Quran ID.
   const verifier = s.posted[0].verifier as string;
   expect(createHash("sha256").update(verifier).digest("base64url")).toBe(a.searchParams.get("code_challenge"));
-  expect(s.posted[0]).toMatchObject({ code: "the-code", redirectUri: "http://localhost:5181/" });
+  expect(s.posted[0]).toMatchObject({ code: "the-code", redirectUri: "http://localhost:5181/", env: "production" });
   expect(page.url()).toBe("http://localhost:5181/"); // the code is cleared from the address bar
   await page.screenshot({ path: join(OUT, "signed-in.png") });
 

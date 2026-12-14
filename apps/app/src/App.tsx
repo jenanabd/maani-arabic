@@ -110,7 +110,8 @@ export function App() {
                   {qid.account ? (
                     <>
                       <span>
-                        Signed in with Quran ID{qid.account.firstName ? ` as ${qid.account.firstName}` : ""}.
+                        Signed in with Quran ID{qid.account.env === "prelive" ? " (test)" : ""}
+                        {qid.account.firstName ? ` as ${qid.account.firstName}` : ""}.
                         <small>Your progress is saved on this device.</small>
                       </span>
                       <button className="link" onClick={signOut}>
@@ -122,7 +123,11 @@ export function App() {
                       <button className="qid" onClick={() => void signIn()}>
                         Sign in with Quran ID
                       </button>
-                      <small>Optional. One free account for Quran apps, from Quran Foundation.</small>
+                      <small>
+                        {qid.env === "prelive"
+                          ? "Optional. For now this uses Quran ID's test environment (pre-live) while Quran Foundation reviews the app."
+                          : "Optional. One free account for Quran apps, from Quran Foundation."}
+                      </small>
                     </>
                   )}
                 </div>

@@ -78,7 +78,7 @@ export async function finishSignIn(): Promise<{ ok: true; account: Account } | {
     const r = await fetch(API, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ code: q.get("code"), verifier: saved.verifier, redirectUri: redirectUri() }),
+      body: JSON.stringify({ code: q.get("code"), verifier: saved.verifier, redirectUri: redirectUri(), env: saved.env }),
     });
     const j = (await r.json()) as { error?: string; user?: { sub: string; firstName: string; lastName: string }; nonce?: string | null };
     if (!r.ok || !j.user) return { ok: false, error: j.error ?? "Quran ID sign-in failed." };
@@ -96,10 +96,15 @@ export async function finishSignIn(): Promise<{ ok: true; account: Account } | {
 export function useQuranId() {
   const [acc, setAcc] = useState<Account | null>(account);
   const [available, setAvailable] = useState(false);
+  const [env, setEnv] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
-    void config().then((c) => live && setAvailable(!!c));
+    void config().then((c) => {
+      if (!live) return;
+      setAvailable(!!c);
+      setEnv(c?.env ?? null);
+    });
     void finishSignIn().then((r) => {
       if (!live || !r) return;
       setNote(r.ok ? null : r.error);
@@ -111,5 +116,5 @@ export function useQuranId() {
       window.removeEventListener("maani-ar:account", on);
     };
   }, []);
-  return { account: acc, available, note, dismiss: () => setNote(null) };
+  return { account: acc, available, env, note, dismiss: () => setNote(null) };
 }
