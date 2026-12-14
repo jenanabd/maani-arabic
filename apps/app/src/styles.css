@@ -284,3 +284,9 @@ p{margin:0 0 10px}
 .wb b{display:block;font-size:16px;font-weight:600}.wb small{display:block;color:var(--mute);font-size:13px}
 .tk{margin:0 0 10px}
 .credit a{color:var(--gtext)}
+
+/* Sign in with Quran ID [Quran track, 2026-12-14] */
+.acct{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:0 0 10px;font-size:14px}
+.acct small{display:block;color:var(--mute);font-size:12px}
+.acct .link{min-height:36px}
+.qid{min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--acc);background:var(--panel);color:var(--gtext);font-weight:600;font-size:14px}

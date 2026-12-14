@@ -10,6 +10,7 @@ import { setSetting, useSettings, type Settings } from "./lib/settings";
 import { Player } from "./player/Player";
 import { ReviewSession, WordBank } from "./Review";
 import { dueItems, unlocked } from "./lib/wordbank";
+import { signIn, signOut, useQuranId } from "./lib/quranid";
 
 const LANG = "en";
 const BASE = `${import.meta.env.BASE_URL}content/${LANG}`;
@@ -28,6 +29,7 @@ export function App() {
   const [view, setView] = useState<"review" | "bank" | null>(null);
   const [, bump] = useState(0);
   const settings = useSettings();
+  const qid = useQuranId();
 
   useEffect(() => {
     getJson<Manifest>(`${BASE}/index.json`).then(setManifest, (e: Error) => setError(e.message));
@@ -103,6 +105,36 @@ export function App() {
           {!manifest && !error && <p className="hint">Loading…</p>}
           {manifest && (
             <>
+              {(qid.account || qid.available) && (
+                <div className="acct">
+                  {qid.account ? (
+                    <>
+                      <span>
+                        Signed in with Quran ID{qid.account.firstName ? ` as ${qid.account.firstName}` : ""}.
+                        <small>Your progress is saved on this device.</small>
+                      </span>
+                      <button className="link" onClick={signOut}>
+                        Sign out
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button className="qid" onClick={() => void signIn()}>
+                        Sign in with Quran ID
+                      </button>
+                      <small>Optional. One free account for Quran apps, from Quran Foundation.</small>
+                    </>
+                  )}
+                </div>
+              )}
+              {qid.note && (
+                <p className="fb" role="alert">
+                  {qid.note}{" "}
+                  <button className="link" onClick={qid.dismiss}>
+                    OK
+                  </button>
+                </p>
+              )}
               <section className="today">
                 <p className="eyebrow">{next ? (nextStarted ? "Pick up where you left off" : done.size ? "Your next lesson" : "Start here") : "All lessons done"}</p>
                 {next ? (
